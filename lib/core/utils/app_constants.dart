@@ -17,4 +17,9 @@ class AppConstants {
   static const String longitudeKey = "user_longitude";
   static const String cityNameKey = "user_city_name";
   static const String prayerMethodKey = "prayer_method";
+  static const String reciterIdKey = "reciter_id";
+  static const String lastReadKey = "last_read"; // "surah:ayah"
+
+  // القارئ الافتراضي (مشاري العفاسي)
+  static const int defaultReciterId = 1;
 }

@@ -55,6 +55,7 @@ dependencies:
   flutter_compass: ^0.8.1
   geolocator: ^14.1.2
   geocoding: ^5.0.1
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:

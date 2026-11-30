@@ -1,5 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:elbarara/core/injection/injection.dart';
+import 'package:elbarara/core/services/audio_player_service.dart';
+import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
+import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elbarara/core/router/app_routes.dart';
 import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,18 +36,25 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp.router(
-          routerConfig: AppRoutes.router,
-          locale: context.locale,
-          supportedLocales: context.supportedLocales,
-          localizationsDelegates: [
-            ...context.localizationDelegates,
-            ...GlobalMaterialLocalizations.delegates,
-          ],
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightMode,
-          darkTheme: AppTheme.lightMode,
-          themeMode: ThemeMode.light,
+        // مشغّل التلاوة متاح لكل الشاشات (حتى الـ Bottom Sheets)
+        return BlocProvider(
+          create: (context) => QuranAudioCubit(
+            quranRepo: Injection.getIt<QuranRepo>(),
+            audioPlayerService: Injection.getIt<AudioPlayerService>(),
+          ),
+          child: MaterialApp.router(
+            routerConfig: AppRoutes.router,
+            locale: context.locale,
+            supportedLocales: context.supportedLocales,
+            localizationsDelegates: [
+              ...context.localizationDelegates,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightMode,
+            darkTheme: AppTheme.lightMode,
+            themeMode: ThemeMode.light,
+          ),
         );
       },
     );

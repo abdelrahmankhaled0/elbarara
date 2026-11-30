@@ -66,4 +66,37 @@ class UserSettingsService {
     await localStorageService.setString(AppConstants.prayerMethodKey, method);
     _changesController.add(null);
   }
+
+  // ---------------- Quran ----------------
+  // دول مش بيبعتوا onChanged لأن مفيش شاشة محتاجة تعيد تحميل المواقيت عشانهم
+  int get reciterId =>
+      int.tryParse(
+        localStorageService.getString(AppConstants.reciterIdKey) ?? "",
+      ) ??
+      AppConstants.defaultReciterId;
+
+  Future<void> setReciterId(int id) async {
+    await localStorageService.setString(
+      AppConstants.reciterIdKey,
+      id.toString(),
+    );
+  }
+
+  // آخر آية المستخدم وقف عندها (surah, ayah)
+  ({int surah, int ayah})? get lastRead {
+    final value = localStorageService.getString(AppConstants.lastReadKey);
+    final parts = value?.split(":");
+    if (parts == null || parts.length != 2) return null;
+    final surah = int.tryParse(parts[0]);
+    final ayah = int.tryParse(parts[1]);
+    if (surah == null || ayah == null) return null;
+    return (surah: surah, ayah: ayah);
+  }
+
+  Future<void> setLastRead(int surah, int ayah) async {
+    await localStorageService.setString(
+      AppConstants.lastReadKey,
+      "$surah:$ayah",
+    );
+  }
 }

@@ -6,9 +6,16 @@ import 'package:material_ui/material_ui.dart';
 
 // الهيدر اللي فوق الشاشات الفرعية: سهم رجوع + عنوان + عنوان فرعي في النص
 class AppHeader extends StatelessWidget {
-  const AppHeader({super.key, required this.title, this.subtitle});
+  const AppHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+  });
   final String title;
   final String? subtitle;
+  // زرار اختياري في الناحية التانية (زي السماعة في المصحف)
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +56,8 @@ class AppHeader extends StatelessWidget {
               icon: Icon(Icons.arrow_back, color: AppColors.textColorLight),
             ),
           ),
+          if (trailing != null)
+            Align(alignment: AlignmentDirectional.centerEnd, child: trailing),
         ],
       ),
     );
