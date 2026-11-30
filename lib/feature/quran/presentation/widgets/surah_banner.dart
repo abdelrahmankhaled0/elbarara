@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,7 +26,7 @@ class SurahBanner extends StatelessWidget {
               colors: [Color(0XFF0B3D26), Color(0XFF1B6E47)],
             ),
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: AppColors.goldColorLight, width: 1.5),
+            border: Border.all(color: context.colors.gold, width: 1.5),
           ),
           child: Text(
             "سورة $name",
@@ -35,7 +35,7 @@ class SurahBanner extends StatelessWidget {
               fontFamily: AppFonts.amiriFont,
               fontSize: 22.sp,
               fontWeight: FontWeight.bold,
-              color: AppColors.textOnCard,
+              color: context.colors.onCard,
             ),
           ),
         ),
@@ -46,7 +46,7 @@ class SurahBanner extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.amiriFont,
               fontSize: 20.sp,
-              color: AppColors.textColorLight,
+              color: context.colors.text,
             ),
           ),
         ],

@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/quran_verse.dart';
@@ -31,13 +31,11 @@ class StudyAyahCard extends StatelessWidget {
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
         color: isHighlighted
-            ? AppColors.goldColorLight.withValues(alpha: 0.12)
-            : AppColors.cardColorLight,
+            ? context.colors.gold.withValues(alpha: 0.12)
+            : context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: isHighlighted
-              ? AppColors.goldColorLight
-              : AppColors.borderColorLight,
+          color: isHighlighted ? context.colors.gold : context.colors.border,
         ),
       ),
       child: Column(
@@ -50,7 +48,7 @@ class StudyAyahCard extends StatelessWidget {
                 height: 28.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                  color: context.colors.gold.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: Text(
@@ -59,14 +57,14 @@ class StudyAyahCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 11.sp,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.goldColorLight,
+                    color: context.colors.gold,
                   ),
                 ),
               ),
               const Spacer(),
-              _action(Icons.play_arrow_rounded, onPlay),
-              _action(Icons.menu_book_outlined, onDetails),
-              _action(Icons.copy_rounded, () {
+              _action(context, Icons.play_arrow_rounded, onPlay),
+              _action(context, Icons.menu_book_outlined, onDetails),
+              _action(context, Icons.copy_rounded, () {
                 Clipboard.setData(
                   ClipboardData(
                     text: "${verse.arabic?.trim()}\n[سورة $surahName: $ayah]",
@@ -95,7 +93,7 @@ class StudyAyahCard extends StatelessWidget {
                 fontFamily: AppFonts.amiriFont,
                 fontSize: 21.sp,
                 height: 2,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
           ),
@@ -108,7 +106,7 @@ class StudyAyahCard extends StatelessWidget {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 12.sp,
                 height: 1.6,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
           ],
@@ -117,13 +115,13 @@ class StudyAyahCard extends StatelessWidget {
     );
   }
 
-  Widget _action(IconData icon, VoidCallback onTap) {
+  Widget _action(BuildContext context, IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),
       child: Padding(
         padding: EdgeInsets.all(6.r),
-        child: Icon(icon, size: 18.sp, color: AppColors.primaryColorLight),
+        child: Icon(icon, size: 18.sp, color: context.colors.primary),
       ),
     );
   }

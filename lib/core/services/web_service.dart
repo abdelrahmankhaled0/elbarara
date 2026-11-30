@@ -1,4 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:elbarara/feature/azkar/data/models/all_duas/response/all_duas_response/all_duas_response.dart';
+import 'package:elbarara/feature/azkar/data/models/hadith_collections/response/hadith_collections_response/hadith_collections_response.dart';
+import 'package:elbarara/feature/azkar/data/models/hadith_page/response/hadith_page_response/hadith_page_response.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/models/asma_ul_husna/response/asma_ul_husna_response/asma_ul_husna_response.dart';
 import 'package:elbarara/feature/hijri_calendar/data/models/date_conversion/response/date_conversion_response/date_conversion_response.dart';
 import 'package:elbarara/feature/hijri_calendar/data/models/islamic_events/response/islamic_events_response/islamic_events_response.dart';
@@ -190,4 +193,27 @@ abstract class WebService {
 
   @GET('api/moon/phases')
   Future<MoonPhasesResponse> getMoonPhases({@Query('count') int count = 3});
+
+  // ---------------- Azkar & Hadith ----------------
+  // كل الأدعية (١٢٧) والأقسام مرة واحدة، والفلترة بتحصل محليًا
+  @GET('api/duas')
+  Future<AllDuasResponse> getAllDuas();
+
+  @GET('api/hadith/collections')
+  Future<HadithCollectionsResponse> getHadithCollections();
+
+  @GET('api/hadith/{collection}')
+  Future<HadithPageResponse> getHadithPage({
+    @Path('collection') required String collection,
+    @Query('page') required int page,
+    @Query('limit') int limit = 20,
+  });
+
+  // البحث في نص الحديث الإنجليزي (الـ API مبتدعمش البحث بالعربي)
+  @GET('api/hadith/search')
+  Future<HadithPageResponse> searchHadith({
+    @Query('q') required String query,
+    @Query('collection') String? collection,
+    @Query('limit') int limit = 30,
+  });
 }

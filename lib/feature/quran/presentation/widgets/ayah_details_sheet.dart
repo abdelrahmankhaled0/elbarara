@@ -1,5 +1,5 @@
 import 'package:elbarara/core/injection/injection.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/segmented_tabs.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
@@ -28,7 +28,7 @@ void showAyahDetailsSheet(
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.bgColorLight,
+    backgroundColor: context.colors.bg,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
     ),
@@ -69,7 +69,7 @@ class AyahDetailsSheet extends StatelessWidget {
               width: 40.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: AppColors.borderColorLight,
+                color: context.colors.border,
                 borderRadius: BorderRadius.circular(4.r),
               ),
             ),
@@ -82,15 +82,15 @@ class AyahDetailsSheet extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.goldColorLight.withValues(alpha: 0.15),
-                    border: Border.all(color: AppColors.goldColorLight),
+                    color: context.colors.gold.withValues(alpha: 0.15),
+                    border: Border.all(color: context.colors.gold),
                   ),
                   child: Text(
                     toArabicDigits(cubit.ayah.toString()),
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.goldColorLight,
+                      color: context.colors.gold,
                     ),
                   ),
                 ),
@@ -102,7 +102,7 @@ class AyahDetailsSheet extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ),
@@ -130,7 +130,7 @@ class AyahDetailsSheet extends StatelessWidget {
                   icon: Icon(
                     Icons.copy_rounded,
                     size: 20.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
                 // تشغيل الآية دي بس بصوت القارئ المختار
@@ -145,12 +145,12 @@ class AyahDetailsSheet extends StatelessWidget {
                     width: 34.r,
                     height: 34.r,
                     decoration: BoxDecoration(
-                      color: AppColors.primaryColorLight,
+                      color: context.colors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.play_arrow_rounded,
-                      color: AppColors.textOnCard,
+                      color: context.colors.onCard,
                     ),
                   ),
                 ),
@@ -161,7 +161,7 @@ class AyahDetailsSheet extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.shadowColorLight,
+                color: context.colors.tint,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Text(
@@ -171,7 +171,7 @@ class AyahDetailsSheet extends StatelessWidget {
                   fontFamily: AppFonts.amiriFont,
                   fontSize: 22.sp,
                   height: 2,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                 ),
               ),
             ),

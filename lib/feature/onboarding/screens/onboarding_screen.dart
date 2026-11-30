@@ -1,6 +1,6 @@
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/onboarding/widgets/first_onboarding_screen.dart';
 import 'package:elbarara/feature/onboarding/widgets/second_onboarding_screen.dart';
@@ -44,7 +44,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         fontFamily: AppFonts.cairoFont,
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
-                        color: AppColors.lightColorLight,
+                        color: context.colors.muted,
                       ),
                     ),
                   ),
@@ -80,7 +80,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               SmoothPageIndicator(
                 effect: ExpandingDotsEffect(
-                  activeDotColor: AppColors.goldColorLight,
+                  activeDotColor: context.colors.gold,
                   dotHeight: 10,
 
                   dotWidth: 10,
@@ -100,9 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   borderRadius: BorderRadius.circular(16),
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.goldColorLight,
+                      context.colors.gold,
                       Color(0XFF2E7D4F),
-                      AppColors.primaryColorLight,
+                      context.colors.primary,
                     ],
                   ),
                 ),
@@ -114,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     fixedSize: Size(MediaQuery.widthOf(context), 54),
                     elevation: 0,
                     backgroundColor: Colors.transparent,
-                    foregroundColor: AppColors.bgColorLight,
+                    foregroundColor: context.colors.bg,
                   ),
                   onPressed: () {
                     currentPage == 2

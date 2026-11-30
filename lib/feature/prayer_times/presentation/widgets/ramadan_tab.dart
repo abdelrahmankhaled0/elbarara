@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -34,7 +34,7 @@ class RamadanTab extends StatelessWidget {
     if (ramadan == null) {
       return Padding(
         padding: EdgeInsets.only(top: 40.h),
-        child: CircularProgressIndicator(color: AppColors.primaryColorLight),
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
     }
 
@@ -62,7 +62,7 @@ class RamadanTab extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 22.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
               Text(
@@ -70,7 +70,7 @@ class RamadanTab extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12.sp,
-                  color: AppColors.textOnCard,
+                  color: context.colors.onCard,
                 ),
               ),
             ],
@@ -79,9 +79,9 @@ class RamadanTab extends StatelessWidget {
         Gap(12.h),
         Row(
           children: [
-            _headerCell("اليوم", flex: 2),
-            _headerCell("السحور"),
-            _headerCell("الإفطار"),
+            _headerCell(context, "اليوم", flex: 2),
+            _headerCell(context, "السحور"),
+            _headerCell(context, "الإفطار"),
           ],
         ),
         Gap(6.h),
@@ -95,7 +95,7 @@ class RamadanTab extends StatelessWidget {
     );
   }
 
-  Widget _headerCell(String text, {int flex = 1}) {
+  Widget _headerCell(BuildContext context, String text, {int flex = 1}) {
     return Expanded(
       flex: flex,
       child: Text(
@@ -105,7 +105,7 @@ class RamadanTab extends StatelessWidget {
           fontFamily: AppFonts.cairoFont,
           fontSize: 12.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.lightColorLight,
+          color: context.colors.muted,
         ),
       ),
     );
@@ -128,12 +128,10 @@ class _RamadanDayRow extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 6.h),
       padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 8.w),
       decoration: BoxDecoration(
-        color: isToday ? AppColors.shadowColorLight : AppColors.cardColorLight,
+        color: isToday ? context.colors.tint : context.colors.card,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: isToday
-              ? AppColors.primaryColorLight
-              : AppColors.borderColorLight,
+          color: isToday ? context.colors.primary : context.colors.border,
         ),
       ),
       child: Row(
@@ -147,7 +145,7 @@ class _RamadanDayRow extends StatelessWidget {
                   height: 28.r,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                    color: context.colors.gold.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
                   ),
                   child: Text(
@@ -156,7 +154,7 @@ class _RamadanDayRow extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.goldColorLight,
+                      color: context.colors.gold,
                     ),
                   ),
                 ),
@@ -166,20 +164,20 @@ class _RamadanDayRow extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
               ],
             ),
           ),
-          _timeCell(formatPrayerTime(day.fajr)),
-          _timeCell(formatPrayerTime(day.maghrib)),
+          _timeCell(context, formatPrayerTime(day.fajr)),
+          _timeCell(context, formatPrayerTime(day.maghrib)),
         ],
       ),
     );
   }
 
-  Widget _timeCell(String time) {
+  Widget _timeCell(BuildContext context, String time) {
     return Expanded(
       child: Text(
         time,
@@ -188,7 +186,7 @@ class _RamadanDayRow extends StatelessWidget {
           fontFamily: AppFonts.cairoFont,
           fontSize: 13.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.primaryColorLight,
+          color: context.colors.primary,
         ),
       ),
     );

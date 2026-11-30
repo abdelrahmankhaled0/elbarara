@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,7 +14,7 @@ class FirstOnboardingScreen extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 24, vertical: 48).r,
           decoration: BoxDecoration(
-            color: AppColors.primaryColorLight,
+            color: context.colors.primary,
             borderRadius: BorderRadius.circular(16.r),
           ),
           child: Column(
@@ -25,7 +25,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                   fontFamily: AppFonts.amiriFont,
                   fontWeight: FontWeight.normal,
                   fontSize: 30.sp,
-                  color: AppColors.bgColorLight,
+                  color: context.colors.bg,
                   height: 2.h,
                 ),
               ),
@@ -36,9 +36,9 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: AppColors.bgColorLight.withValues(alpha: 0.10),
+                        color: context.colors.bg.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(color: AppColors.borderColorLight),
+                        border: Border.all(color: context.colors.border),
                       ),
 
                       child: Column(
@@ -48,7 +48,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "رَبِّ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: AppColors.bgColorLight,
+                              color: context.colors.bg,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
@@ -58,7 +58,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "المالك المربّي",
                             style: TextStyle(
                               fontFamily: AppFonts.cairoFont,
-                              color: AppColors.goldColorLight,
+                              color: context.colors.gold,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -72,9 +72,9 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: AppColors.bgColorLight.withValues(alpha: 0.10),
+                        color: context.colors.bg.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(color: AppColors.borderColorLight),
+                        border: Border.all(color: context.colors.border),
                       ),
 
                       child: Column(
@@ -84,7 +84,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "ٱلْحَمْدُ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: AppColors.bgColorLight,
+                              color: context.colors.bg,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
@@ -94,7 +94,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "الثناء الكامل",
                             style: TextStyle(
                               fontFamily: AppFonts.cairoFont,
-                              color: AppColors.goldColorLight,
+                              color: context.colors.gold,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -109,9 +109,9 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: AppColors.bgColorLight.withValues(alpha: 0.10),
+                        color: context.colors.bg.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(color: AppColors.borderColorLight),
+                        border: Border.all(color: context.colors.border),
                       ),
 
                       child: Column(
@@ -121,7 +121,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "ٱلْعَٰلَمِينَ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: AppColors.bgColorLight,
+                              color: context.colors.bg,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
@@ -131,7 +131,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "كل المخلوقات",
                             style: TextStyle(
                               fontFamily: AppFonts.cairoFont,
-                              color: AppColors.goldColorLight,
+                              color: context.colors.gold,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.bold,
                             ),
@@ -147,7 +147,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Chip(
-                    backgroundColor: AppColors.goldColorLight.withValues(
+                    backgroundColor: context.colors.gold.withValues(
                       alpha: 0.20,
                     ),
                     padding: EdgeInsets.all(2.r),
@@ -158,7 +158,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     label: Text(
                       "تفسير",
                       style: TextStyle(
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                         fontFamily: AppFonts.cairoFont,
@@ -175,7 +175,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     label: Text(
                       "معاني الكلمات",
                       style: TextStyle(
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                         fontFamily: AppFonts.cairoFont,
@@ -192,7 +192,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     label: Text(
                       "متشابهات",
                       style: TextStyle(
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                         fontFamily: AppFonts.cairoFont,
@@ -208,7 +208,7 @@ class FirstOnboardingScreen extends StatelessWidget {
         Text(
           "القرآن والتدبّر",
           style: TextStyle(
-            color: AppColors.textColorLight,
+            color: context.colors.text,
             fontWeight: FontWeight.bold,
             fontFamily: AppFonts.cairoFont,
             fontSize: 26.sp,
@@ -217,7 +217,7 @@ class FirstOnboardingScreen extends StatelessWidget {
         Text(
           "اقرأ المصحف، وتدبّر معاني الكلمات كلمةً كلمة،",
           style: TextStyle(
-            color: AppColors.lightColorLight,
+            color: context.colors.muted,
             fontSize: 15.sp,
             fontWeight: FontWeight.normal,
             fontFamily: AppFonts.cairoFont,
@@ -227,7 +227,7 @@ class FirstOnboardingScreen extends StatelessWidget {
         Text(
           "وطالع التفسير ومتشابهات الآيات في مكان واحد.",
           style: TextStyle(
-            color: AppColors.lightColorLight,
+            color: context.colors.muted,
             fontSize: 15.sp,
             fontWeight: FontWeight.normal,
             fontFamily: AppFonts.cairoFont,

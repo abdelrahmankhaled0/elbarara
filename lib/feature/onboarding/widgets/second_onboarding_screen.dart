@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/onboarding/widgets/tasbih_ring_painter.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -27,7 +27,10 @@ class SecondOnboardingScreen extends StatelessWidget {
             width: size,
             height: size,
             child: CustomPaint(
-              painter: TasbihRingPainter(),
+              painter: TasbihRingPainter(
+                borderColor: context.colors.border,
+                goldColor: context.colors.gold,
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -35,7 +38,7 @@ class SecondOnboardingScreen extends StatelessWidget {
                     number,
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
-                      color: AppColors.primaryColorLight,
+                      color: context.colors.primary,
                       fontSize: size * 0.25.sp,
                       fontWeight: FontWeight.bold,
                     ),
@@ -46,7 +49,7 @@ class SecondOnboardingScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.amiriFont,
                       fontWeight: FontWeight.normal,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                       fontSize: 18.sp,
                     ),
                   ),
@@ -58,8 +61,8 @@ class SecondOnboardingScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(vertical: 16),
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColorLight),
+              color: context.colors.card,
+              border: Border.all(color: context.colors.border),
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: ListTile(
@@ -69,7 +72,7 @@ class SecondOnboardingScreen extends StatelessWidget {
                   Icons.format_quote_rounded,
                   size: 16.r,
 
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
               title: Text(
@@ -78,7 +81,7 @@ class SecondOnboardingScreen extends StatelessWidget {
                   fontFamily: AppFonts.amiriFont,
                   fontSize: 21.sp,
                   fontWeight: FontWeight.normal,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                 ),
               ),
               trailing: Text(
@@ -87,7 +90,7 @@ class SecondOnboardingScreen extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12.sp,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
             ),
@@ -99,7 +102,7 @@ class SecondOnboardingScreen extends StatelessWidget {
               fontFamily: AppFonts.cairoFont,
               fontSize: 26.sp,
               fontWeight: FontWeight.bold,
-              color: AppColors.textColorLight,
+              color: context.colors.text,
             ),
           ),
           Gap(8),
@@ -107,7 +110,7 @@ class SecondOnboardingScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             "ورد يومي يرافقك، مع مسبحة إلكترونية ومكتبة أحاديث موثقة من أمهات كتب السنة.",
             style: TextStyle(
-              color: AppColors.lightColorLight,
+              color: context.colors.muted,
               fontFamily: AppFonts.cairoFont,
               fontWeight: FontWeight.normal,
               fontSize: 15.sp,

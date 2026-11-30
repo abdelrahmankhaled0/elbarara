@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,13 +30,13 @@ class WaterSourceSelector extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: 10.h),
                 decoration: BoxDecoration(
                   color: selected == options[i].key
-                      ? AppColors.shadowColorLight
-                      : AppColors.cardColorLight,
+                      ? context.colors.tint
+                      : context.colors.card,
                   borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(
                     color: selected == options[i].key
-                        ? AppColors.primaryColorLight
-                        : AppColors.borderColorLight,
+                        ? context.colors.primary
+                        : context.colors.border,
                   ),
                 ),
                 child: Column(
@@ -47,7 +47,7 @@ class WaterSourceSelector extends StatelessWidget {
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textColorLight,
+                        color: context.colors.text,
                       ),
                     ),
                     Text(
@@ -55,7 +55,7 @@ class WaterSourceSelector extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 12.sp,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                     ),
                   ],

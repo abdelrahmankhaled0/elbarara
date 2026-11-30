@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/feature/quran/data/models/ayah_words/response/ayah_words_response/word.dart';
@@ -41,7 +41,7 @@ class WordMeaningsTab extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 11.sp,
-              color: AppColors.lightColorLight,
+              color: context.colors.muted,
             ),
           ),
           Gap(8.h),
@@ -60,8 +60,8 @@ class WordMeaningsTab extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppColors.primaryColorLight
-                          : AppColors.shadowColorLight,
+                          ? context.colors.primary
+                          : context.colors.tint,
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                     child: Text(
@@ -70,8 +70,8 @@ class WordMeaningsTab extends StatelessWidget {
                         fontFamily: AppFonts.amiriFont,
                         fontSize: 18.sp,
                         color: isSelected
-                            ? AppColors.textOnCard
-                            : AppColors.textColorLight,
+                            ? context.colors.onCard
+                            : context.colors.text,
                       ),
                     ),
                   ),
@@ -97,9 +97,9 @@ class _WordDetailsCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Column(
         children: [
@@ -108,18 +108,18 @@ class _WordDetailsCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.amiriFont,
               fontSize: 40.sp,
-              color: AppColors.goldColorLight,
+              color: context.colors.gold,
             ),
           ),
-          Divider(color: AppColors.borderColorLight),
-          _row("النطق", word?.transliteration?.text ?? "rabbi"),
-          _row("المعنى", word?.translation ?? "the Lord"),
+          Divider(color: context.colors.border),
+          _row(context, "النطق", word?.transliteration?.text ?? "rabbi"),
+          _row(context, "المعنى", word?.translation ?? "the Lord"),
         ],
       ),
     );
   }
 
-  Widget _row(String label, String value) {
+  Widget _row(BuildContext context, String label, String value) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 6.h),
       child: Row(
@@ -131,7 +131,7 @@ class _WordDetailsCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 12.sp,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
           ),
@@ -144,7 +144,7 @@ class _WordDetailsCard extends StatelessWidget {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
           ),

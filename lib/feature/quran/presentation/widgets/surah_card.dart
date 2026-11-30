@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surah_info.dart';
@@ -30,9 +30,9 @@ class SurahCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 8.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Row(
           children: [
@@ -49,7 +49,7 @@ class SurahCard extends StatelessWidget {
                       fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
                       height: 1.5,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                   Row(
@@ -61,8 +61,8 @@ class SurahCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: isMakki
-                              ? AppColors.goldColorLight.withValues(alpha: 0.15)
-                              : AppColors.shadowColorLight,
+                              ? context.colors.gold.withValues(alpha: 0.15)
+                              : context.colors.tint,
                           borderRadius: BorderRadius.circular(10.r),
                         ),
                         child: Text(
@@ -72,8 +72,8 @@ class SurahCard extends StatelessWidget {
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
                             color: isMakki
-                                ? AppColors.goldColorLight
-                                : AppColors.primaryColorLight,
+                                ? context.colors.gold
+                                : context.colors.primary,
                           ),
                         ),
                       ),
@@ -85,7 +85,7 @@ class SurahCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 10.sp,
-                            color: AppColors.lightColorLight,
+                            color: context.colors.muted,
                           ),
                         ),
                       ),
@@ -100,12 +100,12 @@ class SurahCard extends StatelessWidget {
                 width: 36.r,
                 height: 36.r,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  color: AppColors.textOnCard,
+                  color: context.colors.onCard,
                 ),
               ),
             ),

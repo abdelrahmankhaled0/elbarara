@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/empty_message.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -36,7 +36,7 @@ class MutashabihatScreen extends StatelessWidget {
                   ),
                 ),
                 Gap(12.h),
-                Expanded(child: _buildBody(cubit, state)),
+                Expanded(child: _buildBody(context, cubit, state)),
               ],
             );
           },
@@ -45,11 +45,15 @@ class MutashabihatScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBody(MutashabihatCubit cubit, MutashabihatStates state) {
+  Widget _buildBody(
+    BuildContext context,
+    MutashabihatCubit cubit,
+    MutashabihatStates state,
+  ) {
     if (state is MutashabihatGetVersesLoadingState ||
         state is MutashabihatInitialState) {
       return Center(
-        child: CircularProgressIndicator(color: AppColors.primaryColorLight),
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
     }
     if (state is MutashabihatGetVersesErrorState && cubit.verses.isEmpty) {
@@ -72,9 +76,7 @@ class MutashabihatScreen extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.all(16.r),
               child: Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryColorLight,
-                ),
+                child: CircularProgressIndicator(color: context.colors.primary),
               ),
             );
           }

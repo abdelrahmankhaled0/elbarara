@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surah_info.dart';
@@ -23,13 +23,13 @@ class SurahSelector extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Row(
         children: [
-          Icon(Icons.search_rounded, color: AppColors.goldColorLight),
+          Icon(Icons.search_rounded, color: context.colors.gold),
           Gap(8.w),
           Expanded(
             child: DropdownButtonHideUnderline(
@@ -43,12 +43,12 @@ class SurahSelector extends StatelessWidget {
                   "اختر السورة...",
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
                 icon: Icon(
                   Icons.keyboard_arrow_down_rounded,
-                  color: AppColors.lightColorLight,
+                  color: context.colors.muted,
                 ),
                 items: surahs
                     .map(
@@ -60,7 +60,7 @@ class SurahSelector extends StatelessWidget {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.textColorLight,
+                            color: context.colors.text,
                           ),
                         ),
                       ),

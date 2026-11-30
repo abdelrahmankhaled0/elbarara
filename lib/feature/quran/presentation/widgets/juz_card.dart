@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/surah_number_badge.dart';
@@ -28,9 +28,9 @@ class JuzCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 8.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Row(
           children: [
@@ -46,7 +46,7 @@ class JuzCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                   Text(
@@ -54,7 +54,7 @@ class JuzCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                 ],
@@ -63,7 +63,7 @@ class JuzCard extends StatelessWidget {
             Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 14.sp,
-              color: AppColors.goldColorLight,
+              color: context.colors.gold,
             ),
           ],
         ),

@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,7 +16,7 @@ class SectionHeader extends StatelessWidget {
           width: 4.w,
           height: 20.h,
           decoration: BoxDecoration(
-            color: AppColors.goldColorLight,
+            color: context.colors.gold,
             borderRadius: BorderRadius.circular(4.r),
           ),
         ),
@@ -27,7 +27,7 @@ class SectionHeader extends StatelessWidget {
             fontFamily: AppFonts.cairoFont,
             fontSize: 18.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.textColorLight,
+            color: context.colors.text,
           ),
         ),
       ],

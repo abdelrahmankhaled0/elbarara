@@ -21,6 +21,7 @@ class AppConstants {
   static const String lastReadKey = "last_read"; // "surah:ayah"
   static const String adhanEnabledKey = "adhan_notifications_enabled";
   static const String adhanPrayersKey = "adhan_notifications_prayers";
+  static const String themeModeKey = "theme_mode";
 
   // القارئ الافتراضي (مشاري العفاسي)
   static const int defaultReciterId = 1;

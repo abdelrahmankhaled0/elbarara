@@ -1,12 +1,13 @@
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_states.dart';
 import 'package:elbarara/feature/more/presentation/widgets/adhan_notifications_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/adhan_prayers_sheet.dart';
 import 'package:elbarara/feature/more/presentation/widgets/more_zakat_card.dart';
+import 'package:elbarara/feature/more/presentation/widgets/theme_toggle_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/tool_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -85,7 +86,7 @@ class MoreScreen extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 24.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                       height: 1.4,
                     ),
                   ),
@@ -94,7 +95,7 @@ class MoreScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                   Gap(16.h),
@@ -127,6 +128,8 @@ class MoreScreen extends StatelessWidget {
                     onChanged: cubit.toggleAdhan,
                     onTap: () => showAdhanPrayersSheet(context),
                   ),
+                  Gap(10.h),
+                  const ThemeToggleCard(),
                 ],
               ),
             );

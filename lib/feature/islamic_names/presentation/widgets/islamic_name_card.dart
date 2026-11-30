@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/islamic_names/data/models/islamic_names/response/islamic_names_response/islamic_name.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -42,17 +42,15 @@ class IslamicNameCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMale = name.gender == "male";
-    final color = isMale
-        ? AppColors.primaryColorLight
-        : AppColors.goldColorLight;
+    final color = isMale ? context.colors.primary : context.colors.gold;
     final arabic = name.arabic ?? "";
     return Container(
       margin: EdgeInsets.only(bottom: 8.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,13 +85,13 @@ class IslamicNameCard extends StatelessWidget {
                         fontFamily: AppFonts.amiriFont,
                         fontSize: 20.sp,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textColorLight,
+                        color: context.colors.text,
                       ),
                     ),
                     Gap(8.w),
                     _badge(isMale ? "ولد" : "بنت", color),
                     Gap(4.w),
-                    _badge(_origin(name.origin), AppColors.lightColorLight),
+                    _badge(_origin(name.origin), context.colors.muted),
                   ],
                 ),
                 Text(
@@ -104,7 +102,7 @@ class IslamicNameCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
                 if (name.root != null)
@@ -113,7 +111,7 @@ class IslamicNameCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                 if (name.note != null)
@@ -124,7 +122,7 @@ class IslamicNameCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
               ],

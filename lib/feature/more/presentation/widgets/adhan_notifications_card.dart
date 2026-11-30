@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,9 +25,9 @@ class AdhanNotificationsCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Row(
           children: [
@@ -35,12 +35,12 @@ class AdhanNotificationsCard extends StatelessWidget {
               width: 42.r,
               height: 42.r,
               decoration: BoxDecoration(
-                color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                color: context.colors.gold.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Icon(
                 Icons.notifications_active_outlined,
-                color: AppColors.goldColorLight,
+                color: context.colors.gold,
               ),
             ),
             Gap(12.w),
@@ -54,7 +54,7 @@ class AdhanNotificationsCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                   Text(
@@ -64,7 +64,7 @@ class AdhanNotificationsCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                 ],
@@ -74,7 +74,7 @@ class AdhanNotificationsCard extends StatelessWidget {
               value: isEnabled,
               onChanged: onChanged,
               activeThumbColor: Colors.white,
-              activeTrackColor: AppColors.primaryColorLight,
+              activeTrackColor: context.colors.primary,
             ),
           ],
         ),

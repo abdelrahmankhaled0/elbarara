@@ -1,9 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:elbarara/core/utils/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TasbihRingPainter extends CustomPainter {
+  // الألوان بتتبعت من الـ widget عشان الـ painter ملوش context
+  TasbihRingPainter({required this.borderColor, required this.goldColor});
+  final Color borderColor;
+  final Color goldColor;
+
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
@@ -27,13 +31,13 @@ class TasbihRingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
-        ..color = AppColors.borderColorLight,
+        ..color = borderColor,
     );
     final paintGold = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = w
       ..strokeCap = StrokeCap.round
-      ..color = AppColors.goldColorLight;
+      ..color = goldColor;
     const sweep = math.pi / 12;
 
     for (var i = 0; i < 4; i++) {
@@ -48,7 +52,7 @@ class TasbihRingPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return false;
-  }
+  bool shouldRepaint(covariant CustomPainter oldDelegate) =>
+      (oldDelegate as TasbihRingPainter).goldColor != goldColor ||
+      oldDelegate.borderColor != borderColor;
 }

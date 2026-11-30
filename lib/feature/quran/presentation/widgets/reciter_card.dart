@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/quran/data/models/reciters/response/reciters_response/reciter.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -26,14 +26,10 @@ class ReciterCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 8.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.shadowColorLight
-              : AppColors.cardColorLight,
+          color: isSelected ? context.colors.tint : context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: isSelected
-                ? AppColors.goldColorLight
-                : AppColors.borderColorLight,
+            color: isSelected ? context.colors.gold : context.colors.border,
           ),
         ),
         child: Row(
@@ -44,15 +40,15 @@ class ReciterCard extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.goldColorLight.withValues(alpha: 0.12),
-                border: Border.all(color: AppColors.goldColorLight),
+                color: context.colors.gold.withValues(alpha: 0.12),
+                border: Border.all(color: context.colors.gold),
               ),
               child: Text(
                 name.isEmpty ? "" : name.characters.first,
                 style: TextStyle(
                   fontFamily: AppFonts.amiriFont,
                   fontSize: 18.sp,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
             ),
@@ -67,7 +63,7 @@ class ReciterCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                   Text(
@@ -75,14 +71,14 @@ class ReciterCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                 ],
               ),
             ),
             if (isSelected)
-              Icon(Icons.check_circle_rounded, color: AppColors.goldColorLight),
+              Icon(Icons.check_circle_rounded, color: context.colors.gold),
           ],
         ),
       ),

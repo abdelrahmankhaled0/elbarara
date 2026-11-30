@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/onboarding/data/third_onboarding_screen_model.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -28,9 +28,9 @@ class ThirdOnboardingScreen extends StatelessWidget {
                 padding: EdgeInsets.all(12.r),
                 decoration: BoxDecoration(
                   color: index == 1 || index == 2
-                      ? Colors.white
-                      : AppColors.primaryColorLight,
-                  border: Border.all(color: AppColors.borderColorLight),
+                      ? context.colors.card
+                      : context.colors.primary,
+                  border: Border.all(color: context.colors.border),
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Column(
@@ -40,7 +40,7 @@ class ThirdOnboardingScreen extends StatelessWidget {
                       item.icon,
                       size: 30.r,
                       color: index == 1 || index == 2
-                          ? AppColors.goldColorLight
+                          ? context.colors.gold
                           : Colors.white,
                     ),
                     Gap(8),
@@ -48,7 +48,7 @@ class ThirdOnboardingScreen extends StatelessWidget {
                       item.lable,
                       style: TextStyle(
                         color: index == 1 || index == 2
-                            ? AppColors.textColorLight
+                            ? context.colors.text
                             : Colors.white,
 
                         fontFamily: AppFonts.cairoFont,
@@ -69,7 +69,7 @@ class ThirdOnboardingScreen extends StatelessWidget {
             fontFamily: AppFonts.cairoFont,
             fontSize: 26.sp,
             fontWeight: FontWeight.bold,
-            color: AppColors.textColorLight,
+            color: context.colors.text,
           ),
         ),
         Gap(8),
@@ -77,7 +77,7 @@ class ThirdOnboardingScreen extends StatelessWidget {
           "مواقيت الصلاة، بوصلة القبلة، حاسبة الزكاة، والتقويم الهجري في تطبيق واحد.",
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: AppColors.lightColorLight,
+            color: context.colors.muted,
             fontFamily: AppFonts.cairoFont,
             fontWeight: FontWeight.normal,
             fontSize: 15.sp,

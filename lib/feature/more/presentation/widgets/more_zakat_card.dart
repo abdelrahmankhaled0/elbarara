@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_data.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
@@ -28,7 +28,7 @@ class MoreZakatCard extends StatelessWidget {
           Icon(
             Icons.calculate_outlined,
             size: 30.sp,
-            color: AppColors.goldColorLight,
+            color: context.colors.gold,
           ),
           Gap(12.w),
           Expanded(
@@ -41,7 +41,7 @@ class MoreZakatCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textOnCard,
+                    color: context.colors.onCard,
                   ),
                 ),
                 Text(
@@ -51,7 +51,7 @@ class MoreZakatCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 11.sp,
-                    color: AppColors.textOnCard.withValues(alpha: 0.85),
+                    color: context.colors.onCard.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -62,7 +62,7 @@ class MoreZakatCard extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: AppColors.goldColorLight,
+                color: context.colors.gold,
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Text(
@@ -71,7 +71,7 @@ class MoreZakatCard extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
             ),

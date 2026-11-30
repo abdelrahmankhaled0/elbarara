@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,7 +44,7 @@ class CalendarMonthGrid extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 10.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
               ),
@@ -71,7 +71,7 @@ class CalendarMonthGrid extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: isToday
-                        ? AppColors.primaryColorLight
+                        ? context.colors.primary
                         : Colors.transparent,
                     shape: BoxShape.circle,
                   ),
@@ -82,8 +82,8 @@ class CalendarMonthGrid extends StatelessWidget {
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
                       color: isToday
-                          ? AppColors.textOnCard
-                          : AppColors.textColorLight,
+                          ? context.colors.onCard
+                          : context.colors.text,
                     ),
                   ),
                 ),
@@ -93,7 +93,7 @@ class CalendarMonthGrid extends StatelessWidget {
                   height: 5.r,
                   decoration: BoxDecoration(
                     color: eventDays.contains(day)
-                        ? AppColors.goldColorLight
+                        ? context.colors.gold
                         : Colors.transparent,
                     shape: BoxShape.circle,
                   ),

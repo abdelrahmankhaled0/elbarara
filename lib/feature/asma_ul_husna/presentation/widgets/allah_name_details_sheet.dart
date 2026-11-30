@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/allah_name.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
@@ -13,7 +13,7 @@ void showAllahNameDetailsSheet(BuildContext context, AllahName name) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.cardColorLight,
+    backgroundColor: context.colors.card,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
     ),
@@ -33,9 +33,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
       width: emblemSize * 0.72,
       height: emblemSize * 0.72,
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.goldColorLight.withValues(alpha: 0.6),
-        ),
+        border: Border.all(color: context.colors.gold.withValues(alpha: 0.6)),
       ),
     );
     return SafeArea(
@@ -48,7 +46,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
               width: 40.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: AppColors.borderColorLight,
+                color: context.colors.border,
                 borderRadius: BorderRadius.circular(4.r),
               ),
             ),
@@ -58,7 +56,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
               height: 34.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                color: context.colors.gold.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Text(
@@ -67,7 +65,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 13.sp,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
             ),
@@ -89,7 +87,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                           fontFamily: AppFonts.amiriFont,
                           fontSize: 38.sp,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.goldColorLight,
+                          color: context.colors.gold,
                         ),
                       ),
                     ),
@@ -105,7 +103,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
             Gap(12.h),
@@ -113,7 +111,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.shadowColorLight,
+                color: context.colors.tint,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Column(
@@ -124,7 +122,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                       Icon(
                         Icons.lightbulb_outline_rounded,
                         size: 18.sp,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                       Gap(6.w),
                       Text(
@@ -133,7 +131,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.goldColorLight,
+                          color: context.colors.gold,
                         ),
                       ),
                     ],
@@ -146,7 +144,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 13.sp,
                       height: 1.8,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ],
@@ -174,22 +172,19 @@ class AllahNameDetailsSheet extends StatelessWidget {
                   );
               },
               style: OutlinedButton.styleFrom(
-                side: BorderSide(color: AppColors.borderColorLight),
+                side: BorderSide(color: context.colors.border),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
               ),
-              icon: Icon(
-                Icons.copy_rounded,
-                color: AppColors.primaryColorLight,
-              ),
+              icon: Icon(Icons.copy_rounded, color: context.colors.primary),
               label: Text(
                 "نسخ",
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
             ),

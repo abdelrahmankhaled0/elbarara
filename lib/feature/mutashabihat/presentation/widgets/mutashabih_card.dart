@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/mutashabihat/data/models/ayah_mutashabihat/response/ayah_mutashabihat_response/mutashabih_verse.dart';
@@ -18,9 +18,9 @@ class MutashabihCard extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,7 +32,7 @@ class MutashabihCard extends StatelessWidget {
                 height: 28.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                  color: context.colors.gold.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
                 child: Text(
@@ -41,7 +41,7 @@ class MutashabihCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.goldColorLight,
+                    color: context.colors.gold,
                   ),
                 ),
               ),
@@ -53,7 +53,7 @@ class MutashabihCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
               ),
@@ -66,7 +66,7 @@ class MutashabihCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
           ),
@@ -106,11 +106,9 @@ class _VerseBox extends StatelessWidget {
       margin: EdgeInsets.only(top: 8.h),
       padding: EdgeInsets.all(12.r),
       decoration: BoxDecoration(
-        color: highlighted
-            ? AppColors.shadowColorLight
-            : AppColors.cardColorLight,
+        color: highlighted ? context.colors.tint : context.colors.card,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +116,7 @@ class _VerseBox extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
             decoration: BoxDecoration(
-              color: AppColors.goldColorLight.withValues(alpha: 0.15),
+              color: context.colors.gold.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Text(
@@ -127,7 +125,7 @@ class _VerseBox extends StatelessWidget {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,
                 fontWeight: FontWeight.bold,
-                color: AppColors.goldColorLight,
+                color: context.colors.gold,
               ),
             ),
           ),
@@ -138,7 +136,7 @@ class _VerseBox extends StatelessWidget {
               fontFamily: AppFonts.amiriFont,
               fontSize: 18.sp,
               height: 2,
-              color: AppColors.textColorLight,
+              color: context.colors.text,
             ),
           ),
         ],

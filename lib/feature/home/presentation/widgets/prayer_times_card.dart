@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_data.dart';
@@ -69,9 +69,9 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 16.h),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +86,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                       Icon(
                         Icons.location_on_outlined,
                         size: 16.sp,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                       Gap(4.w),
                       Text(
@@ -95,7 +95,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 12.sp,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.lightColorLight,
+                          color: context.colors.muted,
                         ),
                       ),
                       const Spacer(),
@@ -105,7 +105,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                           vertical: 2.h,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.shadowColorLight,
+                          color: context.colors.tint,
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Text(
@@ -114,7 +114,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 10.sp,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.primaryColorLight,
+                            color: context.colors.primary,
                           ),
                         ),
                       ),
@@ -126,7 +126,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 13.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                   Row(
@@ -139,7 +139,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                           fontSize: 34.sp,
                           height: 1.3,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.primaryColorLight,
+                          color: context.colors.primary,
                         ),
                       ),
                       const Spacer(),
@@ -151,7 +151,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.goldColorLight,
+                          color: context.colors.gold,
                         ),
                       ),
                     ],
@@ -162,8 +162,8 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 5.h,
-                      color: AppColors.goldColorLight,
-                      backgroundColor: AppColors.borderColorLight,
+                      color: context.colors.gold,
+                      backgroundColor: context.colors.border,
                     ),
                   ),
                 ],

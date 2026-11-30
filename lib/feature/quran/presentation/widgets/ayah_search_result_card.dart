@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -28,9 +28,9 @@ class AyahSearchResultCard extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 8.h),
         padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +38,7 @@ class AyahSearchResultCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
               decoration: BoxDecoration(
-                color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                color: context.colors.gold.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Text(
@@ -47,7 +47,7 @@ class AyahSearchResultCard extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 11.sp,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
             ),
@@ -58,7 +58,7 @@ class AyahSearchResultCard extends StatelessWidget {
                 fontFamily: AppFonts.amiriFont,
                 fontSize: 18.sp,
                 height: 2,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
           ],

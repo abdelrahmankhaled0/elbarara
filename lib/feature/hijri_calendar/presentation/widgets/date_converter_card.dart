@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_card.dart';
 import 'package:elbarara/feature/hijri_calendar/presentation/cubit/hijri_calendar_cubit.dart';
@@ -13,14 +13,18 @@ class DateConverterCard extends StatelessWidget {
   const DateConverterCard({super.key, required this.state});
   final HijriCalendarStates state;
 
-  Widget _field(TextEditingController controller, String hint) {
+  Widget _field(
+    BuildContext context,
+    TextEditingController controller,
+    String hint,
+  ) {
     return Expanded(
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 8.w),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: TextField(
           controller: controller,
@@ -31,7 +35,7 @@ class DateConverterCard extends StatelessWidget {
             fontFamily: AppFonts.cairoFont,
             fontSize: 15.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.textColorLight,
+            color: context.colors.text,
           ),
           decoration: InputDecoration(
             border: InputBorder.none,
@@ -39,7 +43,7 @@ class DateConverterCard extends StatelessWidget {
             hintStyle: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 12.sp,
-              color: AppColors.lightColorLight,
+              color: context.colors.muted,
             ),
           ),
         ),
@@ -65,7 +69,7 @@ class DateConverterCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
               ),
@@ -78,7 +82,7 @@ class DateConverterCard extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.shadowColorLight,
+                    color: context.colors.tint,
                     borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Text(
@@ -87,7 +91,7 @@ class DateConverterCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.primaryColorLight,
+                      color: context.colors.primary,
                     ),
                   ),
                 ),
@@ -97,11 +101,11 @@ class DateConverterCard extends StatelessWidget {
           Gap(12.h),
           Row(
             children: [
-              _field(cubit.dayController, "اليوم"),
+              _field(context, cubit.dayController, "اليوم"),
               Gap(8.w),
-              _field(cubit.monthController, "الشهر"),
+              _field(context, cubit.monthController, "الشهر"),
               Gap(8.w),
-              _field(cubit.yearController, "السنة"),
+              _field(context, cubit.yearController, "السنة"),
             ],
           ),
           Gap(12.h),
@@ -113,7 +117,7 @@ class DateConverterCard extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 12.h),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                color: context.colors.gold.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: isLoading
@@ -122,7 +126,7 @@ class DateConverterCard extends StatelessWidget {
                       height: 18.r,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                     )
                   : Text(
@@ -135,7 +139,7 @@ class DateConverterCard extends StatelessWidget {
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                     ),
             ),

@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,9 +20,9 @@ class CalculationMethodCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Row(
           children: [
@@ -35,7 +35,7 @@ class CalculationMethodCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                   Text(
@@ -44,7 +44,7 @@ class CalculationMethodCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ],
@@ -53,7 +53,7 @@ class CalculationMethodCard extends StatelessWidget {
             Icon(
               Icons.arrow_forward_ios_rounded,
               size: 16.sp,
-              color: AppColors.goldColorLight,
+              color: context.colors.gold,
             ),
           ],
         ),

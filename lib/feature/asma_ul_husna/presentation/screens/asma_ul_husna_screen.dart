@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/app_search_field.dart';
 import 'package:elbarara/core/widgets/empty_message.dart';
@@ -43,7 +43,7 @@ class AsmaUlHusnaScreen extends StatelessWidget {
                   if (cubit.names.isEmpty) {
                     return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     );
                   }
