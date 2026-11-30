@@ -9,6 +9,8 @@ import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/cubit/mutashabihat_cubit.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/screens/mutashabihat_screen.dart';
 import 'package:elbarara/feature/onboarding/screens/onboarding_screen.dart';
+import 'package:elbarara/feature/prayer_times/data/repo/prayer_times_repo.dart';
+import 'package:elbarara/feature/prayer_times/presentation/cubit/prayer_times_cubit.dart';
 import 'package:elbarara/feature/prayer_times/presentation/screens/prayer_time_screen.dart';
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/qibla/presentation/cubit/qibla_cubit.dart';
@@ -84,7 +86,8 @@ class AppRoutes {
                       HomeCubit(homeRepo: Injection.getIt<HomeRepo>())
                         ..getHijriDate()
                         ..getPrayerTimes()
-                        ..getDailyTouches(),
+                        ..getDailyTouches()
+                        ..detectLocationIfNeeded(),
                   child: HomeScreen(),
                 ),
                 routes: [],
@@ -113,7 +116,12 @@ class AppRoutes {
             routes: [
               GoRoute(
                 path: prayerTimes,
-                builder: (context, state) => PrayerTimeScreen(),
+                builder: (context, state) => BlocProvider(
+                  create: (context) => PrayerTimesCubit(
+                    prayerTimesRepo: Injection.getIt<PrayerTimesRepo>(),
+                  )..getToday(),
+                  child: PrayerTimeScreen(),
+                ),
                 routes: [],
               ),
             ],

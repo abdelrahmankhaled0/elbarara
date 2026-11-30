@@ -7,6 +7,9 @@ import 'package:elbarara/feature/home/data/models/random_dua/response/random_dua
 import 'package:elbarara/feature/home/data/models/random_hadith/response/random_hadith_response/random_hadith_response.dart';
 import 'package:elbarara/feature/mutashabihat/data/models/ayah_mutashabihat/response/ayah_mutashabihat_response/ayah_mutashabihat_response.dart';
 import 'package:elbarara/feature/mutashabihat/data/models/surah_mutashabihat/response/surah_mutashabihat_response/surah_mutashabihat_response.dart';
+import 'package:elbarara/feature/prayer_times/data/models/monthly_prayer_times/response/monthly_prayer_times_response/monthly_prayer_times_response.dart';
+import 'package:elbarara/feature/prayer_times/data/models/prayer_methods/response/prayer_methods_response/prayer_methods_response.dart';
+import 'package:elbarara/feature/prayer_times/data/models/ramadan/response/ramadan_response/ramadan_response.dart';
 import 'package:elbarara/feature/qibla/data/models/qibla/response/qibla_response/qibla_response.dart';
 import 'package:elbarara/feature/quran/data/models/ayah_words/response/ayah_words_response/ayah_words_response.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surahs_response.dart';
@@ -33,8 +36,28 @@ abstract class WebService {
     @Query('lat') required double lat,
     @Query('lng') required double lng,
     @Query('method') required String method,
-    @Query('timezone') required String timezone,
   });
+
+  // الـ API بتعرف الـ timezone لوحدها من الإحداثيات
+  @GET('api/prayer-times/month')
+  Future<MonthlyPrayerTimesResponse> getMonthlyPrayerTimes({
+    @Query('lat') required double lat,
+    @Query('lng') required double lng,
+    @Query('method') required String method,
+    @Query('month') required int month,
+    @Query('year') required int year,
+  });
+
+  @GET('api/ramadan/{year}')
+  Future<RamadanResponse> getRamadan({
+    @Path('year') required int year,
+    @Query('lat') required double lat,
+    @Query('lng') required double lng,
+    @Query('method') required String method,
+  });
+
+  @GET('api/prayer-times/methods')
+  Future<PrayerMethodsResponse> getPrayerMethods();
 
   @GET('api/quran/random')
   Future<RandomAyahResponse> getRandomAyah();

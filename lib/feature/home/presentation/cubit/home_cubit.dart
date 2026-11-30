@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_response.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/random_allah_name_response.dart';
@@ -10,10 +12,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeCubit extends Cubit<HomeStates> {
-  HomeCubit({required this.homeRepo}) : super(HomeInitialStates());
+  HomeCubit({required this.homeRepo}) : super(HomeInitialStates()) {
+    // لو الموقع أو طريقة الحساب اتغيروا من أي شاشة، نحدّث المواقيت
+    settingsSubscription = homeRepo.onSettingsChanged.listen(
+      (_) => getPrayerTimes(),
+    );
+  }
   static HomeCubit get(BuildContext context) => BlocProvider.of(context);
 
   final HomeRepo homeRepo;
+  StreamSubscription<void>? settingsSubscription;
+
+  String get cityName => homeRepo.cityName;
+  String get prayerMethodName => homeRepo.prayerMethodName;
   late HijriDateResponse hijriDateResponse;
   PrayerTimesResponse? prayerTimesResponse;
 
@@ -77,5 +88,15 @@ class HomeCubit extends Cubit<HomeStates> {
     if (verseKey == null) return;
     isAyahBookmarked = await homeRepo.toggleAyahBookmark(verseKey);
     emit(HomeToggleAyahBookmarkState(isBookmarked: isAyahBookmarked));
+  }
+
+  Future<void> detectLocationIfNeeded() async {
+    await homeRepo.detectLocationIfNeeded();
+  }
+
+  @override
+  Future<void> close() {
+    settingsSubscription?.cancel();
+    return super.close();
   }
 }

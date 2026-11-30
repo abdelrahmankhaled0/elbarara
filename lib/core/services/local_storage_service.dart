@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-// غلاف بسيط حوالين SharedPreferences عشان نحفظ داتا صغيرة على الجهاز (زي العلامات المرجعية)
+// غلاف بسيط حوالين SharedPreferences عشان نحفظ داتا صغيرة على الجهاز
 class LocalStorageService {
   final SharedPreferences sharedPreferences;
 
@@ -12,5 +12,17 @@ class LocalStorageService {
 
   Future<void> setStringList(String key, List<String> value) async {
     await sharedPreferences.setStringList(key, value);
+  }
+
+  String? getString(String key) => sharedPreferences.getString(key);
+
+  Future<void> setString(String key, String value) async {
+    await sharedPreferences.setString(key, value);
+  }
+
+  double? getDouble(String key) => sharedPreferences.getDouble(key);
+
+  Future<void> setDouble(String key, double value) async {
+    await sharedPreferences.setDouble(key, value);
   }
 }

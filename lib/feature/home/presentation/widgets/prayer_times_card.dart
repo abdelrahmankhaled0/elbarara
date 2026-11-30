@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:elbarara/core/utils/app_colors.dart';
-import 'package:elbarara/core/utils/app_constants.dart';
+import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_data.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -12,7 +12,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class PrayerTimesCard extends StatefulWidget {
-  const PrayerTimesCard({super.key, required this.data});
+  const PrayerTimesCard({
+    super.key,
+    required this.data,
+    required this.cityName,
+    required this.methodName,
+  });
+  final String cityName;
+  final String methodName;
 
   // لو null يبقى لسه بيحمّل فبنعرض Skeleton
   final PrayerTimesData? data;
@@ -44,42 +51,9 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
     final times = widget.data?.prayerTimes;
     final datetimes = widget.data?.prayerDatetimes;
 
-    // الصلوات الخمس بالترتيب (الشروق مش صلاة فمش بنعدّ عليه)
-    final prayers = <({String key, String name, DateTime? at})>[
-      (key: "fajr", name: "الفجر", at: datetimes?.fajr),
-      (key: "dhuhr", name: "الظهر", at: datetimes?.dhuhr),
-      (key: "asr", name: "العصر", at: datetimes?.asr),
-      (key: "maghrib", name: "المغرب", at: datetimes?.maghrib),
-      (key: "isha", name: "العشاء", at: datetimes?.isha),
-    ];
-
-    // نحدد الصلاة الجاية واللي قبلها عشان العداد والـ progress bar
-    final now = DateTime.now();
-    var nextIndex = prayers.indexWhere(
-      (p) => p.at != null && p.at!.isAfter(now),
-    );
-    DateTime? nextAt;
-    DateTime? previousAt;
-    if (nextIndex == -1) {
-      // عدّى العشاء: الجاية فجر بكرة
-      nextIndex = 0;
-      nextAt = prayers.first.at?.add(const Duration(days: 1));
-      previousAt = prayers.last.at;
-    } else {
-      nextAt = prayers[nextIndex].at;
-      previousAt = nextIndex == 0
-          ? prayers.last.at?.subtract(const Duration(days: 1))
-          : prayers[nextIndex - 1].at;
-    }
-    final next = prayers[nextIndex];
-
-    final remaining = nextAt?.difference(now) ?? Duration.zero;
-    double progress = 0;
-    if (nextAt != null && previousAt != null) {
-      final total = nextAt.difference(previousAt).inSeconds;
-      final passed = now.difference(previousAt).inSeconds;
-      progress = total == 0 ? 0 : (passed / total).clamp(0.0, 1.0);
-    }
+    final next = getNextPrayer(datetimes);
+    final remaining = next.remaining;
+    final progress = next.progress;
 
     final chips = [
       (key: "fajr", name: "الفجر", time: times?.fajr),
@@ -116,7 +90,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                       ),
                       Gap(4.w),
                       Text(
-                        AppConstants.cityName,
+                        widget.cityName,
                         style: TextStyle(
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 12.sp,
@@ -135,7 +109,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: Text(
-                          AppConstants.prayerMethodName,
+                          widget.methodName,
                           style: TextStyle(
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 10.sp,

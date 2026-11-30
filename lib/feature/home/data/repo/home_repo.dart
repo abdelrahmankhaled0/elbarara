@@ -1,6 +1,8 @@
 import 'package:elbarara/core/services/local_storage_service.dart';
+import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/core/utils/app_constants.dart';
+import 'package:elbarara/core/utils/prayer_methods.dart';
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_response.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/random_allah_name_response.dart';
@@ -11,8 +13,26 @@ import 'package:elbarara/feature/home/data/models/random_hadith/response/random_
 class HomeRepo {
   final WebService webService;
   final LocalStorageService localStorageService;
+  final UserSettingsService userSettingsService;
 
-  HomeRepo({required this.webService, required this.localStorageService});
+  HomeRepo({
+    required this.webService,
+    required this.localStorageService,
+    required this.userSettingsService,
+  });
+
+  String get cityName => userSettingsService.location.cityName;
+  String get prayerMethodName =>
+      PrayerMethods.nameOf(userSettingsService.prayerMethod);
+  Stream<void> get onSettingsChanged => userSettingsService.onChanged;
+
+  // أول مرة بس: بنطلب إذن الموقع، ولو اترفض بنكمل على الموقع الافتراضي
+  Future<void> detectLocationIfNeeded() async {
+    if (userSettingsService.hasSavedLocation) return;
+    try {
+      await userSettingsService.updateLocation();
+    } catch (_) {}
+  }
 
   Future<HijriDateResponse> getHijriDate() async {
     final response = await webService.getHijriDate();
@@ -20,11 +40,11 @@ class HomeRepo {
   }
 
   Future<PrayerTimesResponse> getPrayerTimes() async {
+    final location = userSettingsService.location;
     final response = await webService.getPrayerTimes(
-      lat: AppConstants.latitude,
-      lng: AppConstants.longitude,
-      method: AppConstants.prayerMethod,
-      timezone: AppConstants.timezone,
+      lat: location.latitude,
+      lng: location.longitude,
+      method: userSettingsService.prayerMethod,
     );
     return response;
   }

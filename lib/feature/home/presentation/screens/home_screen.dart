@@ -53,6 +53,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     }
                     return PrayerTimesCard(
+                      cityName: cubit.cityName,
+                      methodName: cubit.prayerMethodName,
                       data: state is HomeGetPrayerTimesSuccessState
                           ? state.prayerTimesResponse.data
                           : null,
