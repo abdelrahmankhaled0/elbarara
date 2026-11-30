@@ -1,4 +1,5 @@
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -20,6 +21,7 @@ class NextPrayerCard extends StatelessWidget {
           begin: AlignmentGeometry.topRight,
           end: AlignmentGeometry.bottomLeft,
         ),
+        image: AppTheme.greenCardPattern,
         borderRadius: BorderRadius.circular(24.r),
       ),
       child: Row(

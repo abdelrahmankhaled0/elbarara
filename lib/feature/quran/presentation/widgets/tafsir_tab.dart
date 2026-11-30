@@ -1,3 +1,4 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -6,7 +7,6 @@ import 'package:elbarara/feature/quran/presentation/cubit/ayah_details_states.da
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class TafsirTab extends StatelessWidget {
   const TafsirTab({super.key, required this.state});
@@ -65,7 +65,7 @@ class TafsirTab extends StatelessWidget {
         if (state is AyahDetailsGetTafsirErrorState)
           ErrorRetryWidget(onRetry: cubit.getTafsir)
         else
-          Skeletonizer(
+          AppSkeleton(
             enabled: isLoading || cubit.tafsir == null,
             child: Container(
               width: double.infinity,

@@ -34,6 +34,7 @@ class CollectionCard extends StatelessWidget {
                   end: AlignmentGeometry.bottomLeft,
                 )
               : null,
+          image: isSelected ? AppTheme.greenCardPattern : null,
           color: isSelected ? null : context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(

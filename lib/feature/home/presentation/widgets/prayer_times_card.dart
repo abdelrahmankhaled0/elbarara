@@ -1,3 +1,5 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
+
 import 'dart:async';
 
 import 'package:elbarara/core/utils/app_colors_extension.dart';
@@ -9,7 +11,6 @@ import 'package:elbarara/feature/home/presentation/widgets/prayer_time_chip.dart
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class PrayerTimesCard extends StatefulWidget {
   const PrayerTimesCard({
@@ -64,7 +65,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
       (key: "isha", name: "العشاء", time: times?.isha),
     ];
 
-    return Skeletonizer(
+    return AppSkeleton(
       enabled: widget.data == null,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 16.h),

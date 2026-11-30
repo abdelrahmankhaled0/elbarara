@@ -1,3 +1,4 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
@@ -10,7 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class DailyTouchesSection extends StatefulWidget {
@@ -122,7 +122,7 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
           children: [
             SizedBox(
               height: 175.h,
-              child: Skeletonizer(
+              child: AppSkeleton(
                 enabled: isLoading,
                 child: PageView.builder(
                   controller: pageController,

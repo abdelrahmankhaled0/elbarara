@@ -1,4 +1,5 @@
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
@@ -50,6 +51,7 @@ class QuranMiniPlayer extends StatelessWidget {
               begin: AlignmentGeometry.topRight,
               end: AlignmentGeometry.bottomLeft,
             ),
+            image: AppTheme.greenCardPattern,
             borderRadius: BorderRadius.circular(20.r),
           ),
           child: Column(

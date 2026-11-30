@@ -1,3 +1,4 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -7,7 +8,6 @@ import 'package:elbarara/feature/quran/presentation/cubit/ayah_details_states.da
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 // ملحوظة: الـ API بترجع النطق والمعنى بالإنجليزي بس (مفيهاش الجذر ولا الصرف)
 class WordMeaningsTab extends StatelessWidget {
@@ -31,7 +31,7 @@ class WordMeaningsTab extends StatelessWidget {
     );
     final selected = words.isEmpty ? null : words[selectedIndex];
 
-    return Skeletonizer(
+    return AppSkeleton(
       enabled: isLoading,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,3 +1,5 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
+
 import 'dart:async';
 
 import 'package:elbarara/core/utils/app_colors_extension.dart';
@@ -11,7 +13,6 @@ import 'package:elbarara/feature/prayer_times/presentation/widgets/prayer_time_r
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class TodayTab extends StatefulWidget {
   const TodayTab({super.key});
@@ -84,7 +85,7 @@ class _TodayTabState extends State<TodayTab> {
       ),
     ];
 
-    return Skeletonizer(
+    return AppSkeleton(
       enabled: today == null,
       child: Column(
         children: [

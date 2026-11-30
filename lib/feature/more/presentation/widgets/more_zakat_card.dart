@@ -1,4 +1,5 @@
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_data.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
@@ -21,6 +22,7 @@ class MoreZakatCard extends StatelessWidget {
           begin: AlignmentGeometry.topRight,
           end: AlignmentGeometry.bottomLeft,
         ),
+        image: AppTheme.greenCardPattern,
         borderRadius: BorderRadius.circular(24.r),
       ),
       child: Row(

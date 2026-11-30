@@ -1,4 +1,5 @@
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,6 +26,7 @@ class SurahBanner extends StatelessWidget {
             gradient: const LinearGradient(
               colors: [Color(0XFF0B3D26), Color(0XFF1B6E47)],
             ),
+            image: AppTheme.greenCardPattern,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(color: context.colors.gold, width: 1.5),
           ),

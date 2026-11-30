@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -51,6 +52,7 @@ class RamadanTab extends StatelessWidget {
               begin: AlignmentGeometry.topRight,
               end: AlignmentGeometry.bottomLeft,
             ),
+            image: AppTheme.greenCardPattern,
             borderRadius: BorderRadius.circular(24.r),
           ),
           child: Column(

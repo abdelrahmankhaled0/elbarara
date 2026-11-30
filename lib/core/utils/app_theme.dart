@@ -1,5 +1,6 @@
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
+import 'package:elbarara/core/utils/app_images.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,4 +70,13 @@ class AppTheme {
   static const Color gradientStart = Color(0XFF0B3D26);
   static const Color gradientEnd = Color(0XFF1B6E47);
   static const Color kaaba = Color(0XFF1A1A1A);
+
+  // نقشة النجوم الثمانية فوق التدرّج الأخضر (من الـ Design System: شفافية ٥–١٠٪)
+  // بتتحط في BoxDecoration جنب الـ gradient: image: AppTheme.greenCardPattern
+  static const DecorationImage greenCardPattern = DecorationImage(
+    image: AssetImage(AppImages.starPattern),
+    repeat: ImageRepeat.repeat,
+    // الصورة مرسومة بدقة ×٣، فكل بلاطة = ٣٦ بكسل منطقي
+    scale: 3,
+  );
 }

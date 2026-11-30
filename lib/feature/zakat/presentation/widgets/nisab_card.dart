@@ -1,3 +1,4 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
@@ -5,7 +6,6 @@ import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_p
 import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class NisabCard extends StatelessWidget {
   const NisabCard({super.key, required this.prices, this.aboveNisab});
@@ -15,7 +15,7 @@ class NisabCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeletonizer(
+    return AppSkeleton(
       enabled: prices == null,
       child: Container(
         padding: EdgeInsets.all(16.r),

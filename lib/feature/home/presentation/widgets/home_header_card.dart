@@ -1,7 +1,10 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
+
 import 'dart:ui';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_states.dart';
@@ -11,7 +14,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 // ده نفس الكارت الأخضر اللي كان في HomeScreen، اتنقل هنا بس عشان الشاشة تبقى أنضف
 class HomeHeaderCard extends StatelessWidget {
@@ -40,6 +42,7 @@ class HomeHeaderCard extends StatelessWidget {
               begin: AlignmentGeometry.topRight,
               end: AlignmentGeometry.bottomLeft,
             ),
+            image: AppTheme.greenCardPattern,
             borderRadius: BorderRadius.circular(16.r),
           ),
           child: Column(
@@ -83,9 +86,9 @@ class HomeHeaderCard extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(16.r),
                 ),
-                child: Skeletonizer(
+                child: AppSkeleton(
                   enabled: data == null,
-                  effect: ShimmerEffect(highlightColor: Colors.white),
+                  onGreen: true,
                   child: ListTile(
                     leading: Container(
                       width: 40.w,
