@@ -1,0 +1,7 @@
+# انسخ الملف ده لـ android/key.properties واملا البيانات بتاعتك
+# key.properties مش بيترفع على GitHub (موجود في android/.gitignore)
+storePassword=PASSWORD_HERE
+keyPassword=PASSWORD_HERE
+keyAlias=upload
+# المسار الكامل لملف الـ keystore (خليه برّه فولدر المشروع)
+storeFile=/path/to/upload-keystore.jks

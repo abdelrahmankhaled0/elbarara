@@ -1,4 +1,4 @@
-package com.example.elbarara
+package com.elbarara.app
 
 import io.flutter.embedding.android.FlutterActivity
 
