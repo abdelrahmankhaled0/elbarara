@@ -59,16 +59,6 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               Spacer(flex: 1),
               Text(
-                "البررة",
-                style: TextStyle(
-                  fontFamily: AppFonts.reqaaFont,
-                  color: context.colors.bg,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 36,
-                ),
-              ),
-
-              Text(
                 "تدبّر · ذكر · عبادة",
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
@@ -82,7 +72,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "﴿ إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ ﴾",
                 style: TextStyle(
                   fontFamily: AppFonts.reqaaFont,
-                  color: context.colors.bg,
+                  color: context.colors.onCard,
                   fontSize: 22,
                   fontWeight: FontWeight.normal,
                 ),
@@ -92,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "سورة الانفطار · ١٣",
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
-                  color: context.colors.bg,
+                  color: context.colors.onCard,
                 ),
               ),
               Spacer(flex: 1),

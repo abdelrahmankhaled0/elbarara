@@ -25,7 +25,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                   fontFamily: AppFonts.amiriFont,
                   fontWeight: FontWeight.normal,
                   fontSize: 30.sp,
-                  color: context.colors.bg,
+                  color: context.colors.onCard,
                   height: 2.h,
                 ),
               ),
@@ -36,7 +36,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: context.colors.bg.withValues(alpha: 0.10),
+                        color: context.colors.onCard.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
                         border: Border.all(color: context.colors.border),
                       ),
@@ -48,7 +48,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "رَبِّ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: context.colors.bg,
+                              color: context.colors.onCard,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
@@ -72,7 +72,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: context.colors.bg.withValues(alpha: 0.10),
+                        color: context.colors.onCard.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
                         border: Border.all(color: context.colors.border),
                       ),
@@ -84,7 +84,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "ٱلْحَمْدُ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: context.colors.bg,
+                              color: context.colors.onCard,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
@@ -109,7 +109,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                     child: Container(
                       height: 80.h,
                       decoration: BoxDecoration(
-                        color: context.colors.bg.withValues(alpha: 0.10),
+                        color: context.colors.onCard.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16.r),
                         border: Border.all(color: context.colors.border),
                       ),
@@ -121,7 +121,7 @@ class FirstOnboardingScreen extends StatelessWidget {
                             "ٱلْعَٰلَمِينَ",
                             style: TextStyle(
                               fontFamily: AppFonts.amiriFont,
-                              color: context.colors.bg,
+                              color: context.colors.onCard,
                               fontSize: 22.sp,
                               fontWeight: FontWeight.normal,
                             ),
