@@ -1,5 +1,7 @@
 package com.elbarara.app
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity بدل FlutterActivity عشان التلاوة تشتغل في الخلفية
+// (just_audio_background) — هي نفسها FlutterActivity بس معاها ربط خدمة الصوت
+class MainActivity : AudioServiceActivity()
