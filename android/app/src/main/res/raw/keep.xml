@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- نسخة الـ release بتشيل الصور اللي شايفاها مش مستخدمة، وأيقونة الإشعار
+     مستخدمة من الكود بالاسم بس، فلازم نقول لـ Android يسيبها -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification,@mipmap/ic_launcher" />

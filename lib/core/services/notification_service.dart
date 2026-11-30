@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -16,7 +17,7 @@ class NotificationService {
     tz_data.initializeTimeZones();
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
         // الصلاحيات بنطلبها بنفسنا لما المستخدم يفعّل الإشعارات
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
@@ -87,6 +88,8 @@ class NotificationService {
           channelDescription: 'إشعار بموعد أذان كل صلاة',
           importance: Importance.max,
           priority: Priority.high,
+          icon: '@drawable/ic_notification',
+          color: Color(0XFF0F5132),
         ),
         iOS: DarwinNotificationDetails(presentSound: true),
       ),

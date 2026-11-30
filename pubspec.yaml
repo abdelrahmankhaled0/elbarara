@@ -1,5 +1,5 @@
 name: elbarara
-description: "A new Flutter project."
+description: "بَرَرَة - تطبيق إسلامي: القرآن الكريم، مواقيت الصلاة، الأذكار والأحاديث."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -71,6 +71,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   build_runner: ^2.17.1
   json_serializable: ^6.15.2
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -123,3 +124,15 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# أيقونة الأبلكيشن: بعد أي تعديل على الصور شغّل
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  # Android 8+: أيقونة بتتقص على حسب شكل الموبايل (دايرة / مربع ...)
+  adaptive_icon_background: "#0F5132"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 21
