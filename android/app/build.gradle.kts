@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "com.example.elbarara"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications محتاجة compileSdk 37 على الأقل
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // desugaring: مطلوب لـ flutter_local_notifications عشان الإشعارات المجدولة
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -33,6 +36,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        multiDexEnabled = true
     }
 
     buildTypes {
@@ -48,4 +52,8 @@ android {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

@@ -1,3 +1,4 @@
+import 'package:elbarara/core/services/adhan_scheduler_service.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
@@ -14,11 +15,13 @@ class HomeRepo {
   final WebService webService;
   final LocalStorageService localStorageService;
   final UserSettingsService userSettingsService;
+  final AdhanSchedulerService adhanSchedulerService;
 
   HomeRepo({
     required this.webService,
     required this.localStorageService,
     required this.userSettingsService,
+    required this.adhanSchedulerService,
   });
 
   String get cityName => userSettingsService.location.cityName;
@@ -27,11 +30,14 @@ class HomeRepo {
   Stream<void> get onSettingsChanged => userSettingsService.onChanged;
 
   // أول مرة بس: بنطلب إذن الموقع، ولو اترفض بنكمل على الموقع الافتراضي
+  // وبعده إذن الإشعارات عشان إشعارات الأذان
   Future<void> detectLocationIfNeeded() async {
-    if (userSettingsService.hasSavedLocation) return;
-    try {
-      await userSettingsService.updateLocation();
-    } catch (_) {}
+    if (!userSettingsService.hasSavedLocation) {
+      try {
+        await userSettingsService.updateLocation();
+      } catch (_) {}
+    }
+    await adhanSchedulerService.setupIfFirstTime();
   }
 
   Future<HijriDateResponse> getHijriDate() async {
