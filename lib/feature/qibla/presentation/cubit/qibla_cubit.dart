@@ -9,6 +9,8 @@ class QiblaCubit extends Cubit<QiblaStates> {
 
   final QiblaRepo qiblaRepo;
 
+  String get cityName => qiblaRepo.cityName;
+
   Future<void> getQibla() async {
     emit(QiblaGetDirectionLoadingState());
     try {

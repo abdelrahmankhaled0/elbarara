@@ -1,13 +1,11 @@
-// قيم ثابتة مؤقتة لحد ما نضيف تحديد الموقع (GPS) في شاشة المواقيت
 class AppConstants {
-  static const String cityName = "القاهرة، مصر";
-  static const double latitude = 30.0444;
-  static const double longitude = 31.2357;
-  static const String timezone = "Africa/Cairo";
+  // الموقع الافتراضي لحد ما المستخدم يدّينا إذن الموقع
+  static const String defaultCityName = "القاهرة، مصر";
+  static const double defaultLatitude = 30.0444;
+  static const double defaultLongitude = 31.2357;
 
-  // طريقة الحساب اللي بتتبعت للـ API واسمها اللي بيظهر في الـ UI
-  static const String prayerMethod = "Egyptian";
-  static const String prayerMethodName = "الهيئة المصرية";
+  // طريقة الحساب الافتراضية
+  static const String defaultPrayerMethod = "Egyptian";
 
   // العملة اللي بنحسب بيها الزكاة
   static const String currency = "EGP";
@@ -15,4 +13,8 @@ class AppConstants {
 
   // مفاتيح التخزين المحلي (SharedPreferences)
   static const String bookmarksKey = "bookmarked_ayahs";
+  static const String latitudeKey = "user_latitude";
+  static const String longitudeKey = "user_longitude";
+  static const String cityNameKey = "user_city_name";
+  static const String prayerMethodKey = "prayer_method";
 }

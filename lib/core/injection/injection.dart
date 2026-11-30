@@ -1,9 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
+import 'package:elbarara/core/services/location_service.dart';
+import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/feature/home/data/repo/home_repo.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
+import 'package:elbarara/feature/prayer_times/data/repo/prayer_times_repo.dart';
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
@@ -18,12 +21,20 @@ class Injection {
     getIt.registerLazySingleton<LocalStorageService>(
       () => LocalStorageService(sharedPreferences: sharedPreferences),
     );
+    getIt.registerLazySingleton<LocationService>(() => LocationService());
+    getIt.registerLazySingleton<UserSettingsService>(
+      () => UserSettingsService(
+        localStorageService: getIt<LocalStorageService>(),
+        locationService: getIt<LocationService>(),
+      ),
+    );
     getIt.registerLazySingleton<Dio>(() => Dio());
     getIt.registerLazySingleton<WebService>(() => WebService(getIt<Dio>()));
     getIt.registerLazySingleton<HomeRepo>(
       () => HomeRepo(
         webService: getIt<WebService>(),
         localStorageService: getIt<LocalStorageService>(),
+        userSettingsService: getIt<UserSettingsService>(),
       ),
     );
     getIt.registerLazySingleton<HomeCubit>(
@@ -36,7 +47,16 @@ class Injection {
       () => MutashabihatRepo(webService: getIt<WebService>()),
     );
     getIt.registerLazySingleton<QiblaRepo>(
-      () => QiblaRepo(webService: getIt<WebService>()),
+      () => QiblaRepo(
+        webService: getIt<WebService>(),
+        userSettingsService: getIt<UserSettingsService>(),
+      ),
+    );
+    getIt.registerLazySingleton<PrayerTimesRepo>(
+      () => PrayerTimesRepo(
+        webService: getIt<WebService>(),
+        userSettingsService: getIt<UserSettingsService>(),
+      ),
     );
     getIt.registerLazySingleton<ZakatRepo>(
       () => ZakatRepo(webService: getIt<WebService>()),

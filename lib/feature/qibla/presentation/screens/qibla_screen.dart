@@ -1,5 +1,4 @@
 import 'package:elbarara/core/utils/app_colors.dart';
-import 'package:elbarara/core/utils/app_constants.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -26,9 +25,9 @@ class QiblaScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppHeader(
+            AppHeader(
               title: "اتجاه القبلة",
-              subtitle: AppConstants.cityName,
+              subtitle: QiblaCubit.get(context).cityName,
             ),
             Expanded(
               child: BlocBuilder<QiblaCubit, QiblaStates>(

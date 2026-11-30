@@ -20,3 +20,12 @@ String formatCountdown(Duration duration) {
   final seconds = twoDigits(duration.inSeconds.remainder(60));
   return toArabicDigits("$hours:$minutes:$seconds");
 }
+
+// بتحوّل "16:55" لـ "٤:٥٥" (من غير ص/م) للجدول الشهري
+String formatShortTime(String? time) {
+  if (time == null || !time.contains(":")) return "-";
+  final parts = time.split(":");
+  final hour = int.parse(parts[0]);
+  final hour12 = hour % 12 == 0 ? 12 : hour % 12;
+  return toArabicDigits("$hour12:${parts[1]}");
+}
