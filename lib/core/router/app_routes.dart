@@ -41,7 +41,9 @@ class AppRoutes {
                 builder: (context, state) => BlocProvider(
                   create: (context) =>
                       HomeCubit(homeRepo: Injection.getIt<HomeRepo>())
-                        ..getHijriDate(),
+                        ..getHijriDate()
+                        ..getPrayerTimes()
+                        ..getDailyTouches(),
                   child: HomeScreen(),
                 ),
                 routes: [],
