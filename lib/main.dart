@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:elbarara/core/injection/injection.dart';
+import 'package:elbarara/core/services/adhan_scheduler_service.dart';
 import 'package:elbarara/core/services/audio_player_service.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
@@ -13,6 +14,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Injection.configureDependencies();
+  // بنجدول إشعارات الأذان للأيام الجاية (من غير ما نأخر فتح الأبلكيشن)
+  Injection.getIt<AdhanSchedulerService>().start();
 
   runApp(
     EasyLocalization(

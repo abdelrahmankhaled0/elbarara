@@ -4,7 +4,19 @@ import 'package:elbarara/feature/home/data/repo/home_repo.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/screens/home_screen.dart';
 import 'package:elbarara/feature/layout/layout_screen.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_ul_husna_repo.dart';
+import 'package:elbarara/feature/asma_ul_husna/presentation/cubit/asma_ul_husna_cubit.dart';
+import 'package:elbarara/feature/asma_ul_husna/presentation/screens/asma_ul_husna_screen.dart';
+import 'package:elbarara/feature/hijri_calendar/data/repo/hijri_calendar_repo.dart';
+import 'package:elbarara/feature/hijri_calendar/presentation/cubit/hijri_calendar_cubit.dart';
+import 'package:elbarara/feature/hijri_calendar/presentation/screens/hijri_calendar_screen.dart';
+import 'package:elbarara/feature/islamic_names/data/repo/islamic_names_repo.dart';
+import 'package:elbarara/feature/islamic_names/presentation/cubit/islamic_names_cubit.dart';
+import 'package:elbarara/feature/islamic_names/presentation/screens/islamic_names_screen.dart';
+import 'package:elbarara/feature/more/data/repo/more_repo.dart';
+import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
 import 'package:elbarara/feature/more/presentation/screens/more_screen.dart';
+import 'package:elbarara/feature/prayer_times/presentation/screens/ramadan_screen.dart';
 import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/cubit/mutashabihat_cubit.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/screens/mutashabihat_screen.dart';
@@ -41,6 +53,10 @@ class AppRoutes {
   static const String zakat = "/zakat";
   static const String mutashabihat = "/mutashabihat";
   static const String quranReader = "/quran-reader";
+  static const String asmaUlHusna = "/asma-ul-husna";
+  static const String islamicNames = "/islamic-names";
+  static const String hijriCalendar = "/hijri-calendar";
+  static const String ramadan = "/ramadan";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -75,6 +91,42 @@ class AppRoutes {
             args: state.extra as QuranReaderArgs,
           )..load(),
           child: const QuranReaderScreen(),
+        ),
+      ),
+      GoRoute(
+        path: asmaUlHusna,
+        builder: (context, state) => BlocProvider(
+          create: (context) => AsmaUlHusnaCubit(
+            asmaUlHusnaRepo: Injection.getIt<AsmaUlHusnaRepo>(),
+          )..getNames(),
+          child: const AsmaUlHusnaScreen(),
+        ),
+      ),
+      GoRoute(
+        path: islamicNames,
+        builder: (context, state) => BlocProvider(
+          create: (context) => IslamicNamesCubit(
+            islamicNamesRepo: Injection.getIt<IslamicNamesRepo>(),
+          )..getNames(),
+          child: const IslamicNamesScreen(),
+        ),
+      ),
+      GoRoute(
+        path: hijriCalendar,
+        builder: (context, state) => BlocProvider(
+          create: (context) => HijriCalendarCubit(
+            hijriCalendarRepo: Injection.getIt<HijriCalendarRepo>(),
+          )..init(),
+          child: const HijriCalendarScreen(),
+        ),
+      ),
+      GoRoute(
+        path: ramadan,
+        builder: (context, state) => BlocProvider(
+          create: (context) => PrayerTimesCubit(
+            prayerTimesRepo: Injection.getIt<PrayerTimesRepo>(),
+          )..getRamadan(),
+          child: const RamadanScreen(),
         ),
       ),
       GoRoute(
@@ -153,7 +205,12 @@ class AppRoutes {
             routes: [
               GoRoute(
                 path: more,
-                builder: (context, state) => MoreScreen(),
+                builder: (context, state) => BlocProvider(
+                  create: (context) =>
+                      MoreCubit(moreRepo: Injection.getIt<MoreRepo>())
+                        ..getPrices(),
+                  child: MoreScreen(),
+                ),
                 routes: [],
               ),
             ],

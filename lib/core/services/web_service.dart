@@ -1,4 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/models/asma_ul_husna/response/asma_ul_husna_response/asma_ul_husna_response.dart';
+import 'package:elbarara/feature/hijri_calendar/data/models/date_conversion/response/date_conversion_response/date_conversion_response.dart';
+import 'package:elbarara/feature/hijri_calendar/data/models/islamic_events/response/islamic_events_response/islamic_events_response.dart';
+import 'package:elbarara/feature/hijri_calendar/data/models/moon_phases/response/moon_phases_response/moon_phases_response.dart';
+import 'package:elbarara/feature/islamic_names/data/models/islamic_names/response/islamic_names_response/islamic_names_response.dart';
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_response.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/random_allah_name_response.dart';
@@ -154,4 +159,35 @@ abstract class WebService {
   Future<AgricultureZakatResponse> calculateAgricultureZakat(
     @Body() AgricultureZakatRequest request,
   );
+
+  // ---------------- More ----------------
+  @GET('api/asma-ul-husna')
+  Future<AsmaUlHusnaResponse> getAsmaUlHusna();
+
+  // الأسماء ٢١٠ بس، فبنجيبهم كلهم مرة واحدة ونفلتر محليًا
+  @GET('api/names')
+  Future<IslamicNamesResponse> getIslamicNames({
+    @Query('limit') int limit = 210,
+  });
+
+  // ---------------- Hijri calendar ----------------
+  // ميلادي → هجري (date بالشكل YYYY-MM-DD)
+  @GET('api/hijri-date')
+  Future<DateConversionResponse> convertToHijri({
+    @Query('date') required String date,
+  });
+
+  // هجري → ميلادي
+  @GET('api/gregorian-date')
+  Future<DateConversionResponse> convertToGregorian({
+    @Query('year') required int year,
+    @Query('month') required int month,
+    @Query('day') required int day,
+  });
+
+  @GET('api/islamic-events')
+  Future<IslamicEventsResponse> getIslamicEvents();
+
+  @GET('api/moon/phases')
+  Future<MoonPhasesResponse> getMoonPhases({@Query('count') int count = 3});
 }
