@@ -1,5 +1,7 @@
+import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
+import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/onboarding/widgets/first_onboarding_screen.dart';
@@ -22,6 +24,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   int currentPage = 0;
 
+  // بنحفظ إن المستخدم شاف الـ onboarding عشان ميظهرلوش تاني
+  Future<void> _finishOnboarding() async {
+    await Injection.getIt<UserSettingsService>().setOnboardingSeen();
+    if (!mounted) return;
+    AppNavigation.pushReplaceMent(context, AppRoutes.layout);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,9 +44,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       elevation: 0,
                       overlayColor: Colors.transparent,
                     ),
-                    onPressed: () {
-                      AppNavigation.pushReplaceMent(context, AppRoutes.layout);
-                    },
+                    onPressed: _finishOnboarding,
                     child: Text(
                       "تخطي",
                       style: TextStyle(
@@ -114,14 +121,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     fixedSize: Size(MediaQuery.widthOf(context), 54),
                     elevation: 0,
                     backgroundColor: Colors.transparent,
-                    foregroundColor: context.colors.bg,
+                    foregroundColor: context.colors.onCard,
                   ),
                   onPressed: () {
                     currentPage == 2
-                        ? AppNavigation.pushReplaceMent(
-                            context,
-                            AppRoutes.layout,
-                          )
+                        ? _finishOnboarding()
                         : _pageController.nextPage(
                             duration: Duration(milliseconds: 200),
                             curve: Curves.easeInOut,

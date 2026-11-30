@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
+import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/app_images.dart';
@@ -20,7 +22,13 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Timer(Duration(seconds: 3), () {
-      AppNavigation.pushReplaceMent(context, AppRoutes.onboarding);
+      // أول مرة بس بنروح للـ onboarding، بعد كده على الرئيسية على طول
+      final hasSeenOnboarding =
+          Injection.getIt<UserSettingsService>().hasSeenOnboarding;
+      AppNavigation.pushReplaceMent(
+        context,
+        hasSeenOnboarding ? AppRoutes.layout : AppRoutes.onboarding,
+      );
     });
     super.initState();
   }

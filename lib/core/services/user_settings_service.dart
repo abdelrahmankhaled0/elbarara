@@ -99,4 +99,13 @@ class UserSettingsService {
       "$surah:$ayah",
     );
   }
+
+  // ---------------- Onboarding ----------------
+  // الـ onboarding بيظهر أول مرة بس
+  bool get hasSeenOnboarding =>
+      localStorageService.getBool(AppConstants.onboardingSeenKey) ?? false;
+
+  Future<void> setOnboardingSeen() async {
+    await localStorageService.setBool(AppConstants.onboardingSeenKey, true);
+  }
 }

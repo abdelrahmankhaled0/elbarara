@@ -20,6 +20,12 @@ class LocalStorageService {
     await sharedPreferences.setString(key, value);
   }
 
+  bool? getBool(String key) => sharedPreferences.getBool(key);
+
+  Future<void> setBool(String key, bool value) async {
+    await sharedPreferences.setBool(key, value);
+  }
+
   double? getDouble(String key) => sharedPreferences.getDouble(key);
 
   Future<void> setDouble(String key, double value) async {
