@@ -2,8 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppNavigation {
-  static void push(BuildContext context, String newScreen, {Object? extra}) {
-    context.push(newScreen, extra: extra);
+  // بترجع Future بيخلص لما الشاشة تتقفل (لو محتاج تعمل حاجة بعد الرجوع)
+  static Future<T?> push<T>(
+    BuildContext context,
+    String newScreen, {
+    Object? extra,
+  }) {
+    return context.push<T>(newScreen, extra: extra);
   }
 
   static void pushReplaceMent(

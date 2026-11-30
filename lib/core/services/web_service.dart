@@ -12,6 +12,11 @@ import 'package:elbarara/feature/prayer_times/data/models/prayer_methods/respons
 import 'package:elbarara/feature/prayer_times/data/models/ramadan/response/ramadan_response/ramadan_response.dart';
 import 'package:elbarara/feature/qibla/data/models/qibla/response/qibla_response/qibla_response.dart';
 import 'package:elbarara/feature/quran/data/models/ayah_words/response/ayah_words_response/ayah_words_response.dart';
+import 'package:elbarara/feature/quran/data/models/juz/response/juz_response/juz_response.dart';
+import 'package:elbarara/feature/quran/data/models/quran_search/response/quran_search_response/quran_search_response.dart';
+import 'package:elbarara/feature/quran/data/models/reciters/response/reciters_response/reciters_response.dart';
+import 'package:elbarara/feature/quran/data/models/surah_audio/response/surah_audio_response/surah_audio_response.dart';
+import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/surah_details_response.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surahs_response.dart';
 import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_response.dart';
 import 'package:elbarara/feature/zakat/data/models/agriculture_zakat/request/agriculture_zakat_request.dart';
@@ -74,6 +79,31 @@ abstract class WebService {
   // ---------------- Quran ----------------
   @GET('api/quran/surahs')
   Future<SurahsResponse> getSurahs();
+
+  // translation=sahih_international عشان كل آية ترجع معاها ترجمة واحدة بس مش ١٢
+  @GET('api/quran/surah/{number}')
+  Future<SurahDetailsResponse> getSurahDetails({
+    @Path('number') required int number,
+    @Query('translation') String translation = 'sahih_international',
+  });
+
+  @GET('api/quran/juz/{number}')
+  Future<JuzResponse> getJuz({@Path('number') required int number});
+
+  @GET('api/quran/reciters')
+  Future<RecitersResponse> getReciters();
+
+  @GET('api/quran/audio/{surah}')
+  Future<SurahAudioResponse> getSurahAudio({
+    @Path('surah') required int surah,
+    @Query('reciter') required int reciter,
+  });
+
+  @GET('api/quran/search')
+  Future<QuranSearchResponse> searchQuran({
+    @Query('q') required String query,
+    @Query('limit') int limit = 30,
+  });
 
   @GET('api/tafsir/{tafsir}/surah/{surah}/ayah/{ayah}')
   Future<TafsirResponse> getTafsir({

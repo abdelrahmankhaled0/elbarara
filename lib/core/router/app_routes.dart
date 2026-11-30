@@ -15,6 +15,11 @@ import 'package:elbarara/feature/prayer_times/presentation/screens/prayer_time_s
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/qibla/presentation/cubit/qibla_cubit.dart';
 import 'package:elbarara/feature/qibla/presentation/screens/qibla_screen.dart';
+import 'package:elbarara/feature/quran/data/quran_reader_args.dart';
+import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
+import 'package:elbarara/feature/quran/presentation/cubit/quran_index_cubit.dart';
+import 'package:elbarara/feature/quran/presentation/cubit/quran_reader_cubit.dart';
+import 'package:elbarara/feature/quran/presentation/screens/quran_reader_screen.dart';
 import 'package:elbarara/feature/quran/presentation/screens/quran_screen.dart';
 import 'package:elbarara/feature/splash/splash_screen.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
@@ -35,6 +40,7 @@ class AppRoutes {
   static const String qibla = "/qibla";
   static const String zakat = "/zakat";
   static const String mutashabihat = "/mutashabihat";
+  static const String quranReader = "/quran-reader";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -58,6 +64,17 @@ class AppRoutes {
           create: (context) =>
               ZakatCubit(zakatRepo: Injection.getIt<ZakatRepo>())..getPrices(),
           child: ZakatScreen(),
+        ),
+      ),
+      // المصحف: الـ extra لازم يبقى QuranReaderArgs (سورة أو جزء)
+      GoRoute(
+        path: quranReader,
+        builder: (context, state) => BlocProvider(
+          create: (context) => QuranReaderCubit(
+            quranRepo: Injection.getIt<QuranRepo>(),
+            args: state.extra as QuranReaderArgs,
+          )..load(),
+          child: const QuranReaderScreen(),
         ),
       ),
       GoRoute(
@@ -98,7 +115,13 @@ class AppRoutes {
             routes: [
               GoRoute(
                 path: quran,
-                builder: (context, state) => QuranScreen(),
+                builder: (context, state) => BlocProvider(
+                  create: (context) =>
+                      QuranIndexCubit(quranRepo: Injection.getIt<QuranRepo>())
+                        ..getSurahs()
+                        ..getReciters(),
+                  child: QuranScreen(),
+                ),
                 routes: [],
               ),
             ],

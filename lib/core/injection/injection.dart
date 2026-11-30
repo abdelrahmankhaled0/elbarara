@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:elbarara/core/services/audio_player_service.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/location_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
@@ -22,6 +23,7 @@ class Injection {
       () => LocalStorageService(sharedPreferences: sharedPreferences),
     );
     getIt.registerLazySingleton<LocationService>(() => LocationService());
+    getIt.registerLazySingleton<AudioPlayerService>(() => AudioPlayerService());
     getIt.registerLazySingleton<UserSettingsService>(
       () => UserSettingsService(
         localStorageService: getIt<LocalStorageService>(),
@@ -41,7 +43,10 @@ class Injection {
       () => HomeCubit(homeRepo: getIt<HomeRepo>()),
     );
     getIt.registerLazySingleton<QuranRepo>(
-      () => QuranRepo(webService: getIt<WebService>()),
+      () => QuranRepo(
+        webService: getIt<WebService>(),
+        userSettingsService: getIt<UserSettingsService>(),
+      ),
     );
     getIt.registerLazySingleton<MutashabihatRepo>(
       () => MutashabihatRepo(webService: getIt<WebService>()),

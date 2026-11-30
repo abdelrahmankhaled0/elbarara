@@ -34,3 +34,5 @@ class AyahDetailsGetMutashabihatErrorState extends AyahDetailsStates {
 
 // ---------------- Tabs ----------------
 class AyahDetailsChangeTabState extends AyahDetailsStates {}
+
+class AyahDetailsSelectWordState extends AyahDetailsStates {}

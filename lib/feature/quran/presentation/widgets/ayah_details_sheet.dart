@@ -6,6 +6,8 @@ import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/ayah_details_cubit.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/ayah_details_states.dart';
+import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
+import 'package:flutter/services.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/ayah_mutashabihat_tab.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/tafsir_tab.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/word_meanings_tab.dart';
@@ -93,13 +95,63 @@ class AyahDetailsSheet extends StatelessWidget {
                   ),
                 ),
                 Gap(8.w),
-                Text(
-                  "سورة $surahName · الآية ${toArabicDigits(cubit.ayah.toString())}",
-                  style: TextStyle(
-                    fontFamily: AppFonts.cairoFont,
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                Expanded(
+                  child: Text(
+                    "سورة $surahName · الآية ${toArabicDigits(cubit.ayah.toString())}",
+                    style: TextStyle(
+                      fontFamily: AppFonts.cairoFont,
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textColorLight,
+                    ),
+                  ),
+                ),
+                // نسخ الآية
+                IconButton(
+                  onPressed: () {
+                    Clipboard.setData(
+                      ClipboardData(
+                        text:
+                            "$ayahText\n[سورة $surahName: ${toArabicDigits(cubit.ayah.toString())}]",
+                      ),
+                    );
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            "تم النسخ",
+                            style: TextStyle(fontFamily: AppFonts.cairoFont),
+                          ),
+                          duration: const Duration(seconds: 1),
+                        ),
+                      );
+                  },
+                  icon: Icon(
+                    Icons.copy_rounded,
+                    size: 20.sp,
+                    color: AppColors.lightColorLight,
+                  ),
+                ),
+                // تشغيل الآية دي بس بصوت القارئ المختار
+                GestureDetector(
+                  onTap: () => QuranAudioCubit.get(context).playAyahs(
+                    cubit.surah,
+                    surahName,
+                    startAyah: cubit.ayah,
+                    onlyOneAyah: true,
+                  ),
+                  child: Container(
+                    width: 34.r,
+                    height: 34.r,
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryColorLight,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.play_arrow_rounded,
+                      color: AppColors.textOnCard,
+                    ),
                   ),
                 ),
               ],

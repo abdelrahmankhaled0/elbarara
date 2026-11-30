@@ -30,6 +30,7 @@ class AyahDetailsCubit extends Cubit<AyahDetailsStates> {
   String selectedTafsirKey = "muyassar";
   Tafsir? tafsir;
   List<Word>? words;
+  int selectedWordIndex = 0;
   List<SimilarVerse>? similarVerses;
 
   void changeTab(int index) {
@@ -38,6 +39,11 @@ class AyahDetailsCubit extends Cubit<AyahDetailsStates> {
     // بنحمّل داتا التاب أول مرة يتفتح بس
     if (index == 1 && words == null) getWords();
     if (index == 2 && similarVerses == null) getMutashabihat();
+  }
+
+  void selectWord(int index) {
+    selectedWordIndex = index;
+    emit(AyahDetailsSelectWordState());
   }
 
   Future<void> getTafsir([String? tafsirKey]) async {
