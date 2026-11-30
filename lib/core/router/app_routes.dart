@@ -5,10 +5,19 @@ import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/screens/home_screen.dart';
 import 'package:elbarara/feature/layout/layout_screen.dart';
 import 'package:elbarara/feature/more/presentation/screens/more_screen.dart';
+import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
+import 'package:elbarara/feature/mutashabihat/presentation/cubit/mutashabihat_cubit.dart';
+import 'package:elbarara/feature/mutashabihat/presentation/screens/mutashabihat_screen.dart';
 import 'package:elbarara/feature/onboarding/screens/onboarding_screen.dart';
 import 'package:elbarara/feature/prayer_times/presentation/screens/prayer_time_screen.dart';
+import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
+import 'package:elbarara/feature/qibla/presentation/cubit/qibla_cubit.dart';
+import 'package:elbarara/feature/qibla/presentation/screens/qibla_screen.dart';
 import 'package:elbarara/feature/quran/presentation/screens/quran_screen.dart';
 import 'package:elbarara/feature/splash/splash_screen.dart';
+import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
+import 'package:elbarara/feature/zakat/presentation/cubit/zakat_cubit.dart';
+import 'package:elbarara/feature/zakat/presentation/screens/zakat_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,6 +30,9 @@ class AppRoutes {
   static const String azkar = "/azkar";
   static const String prayerTimes = "/prayer-times";
   static const String more = "/more";
+  static const String qibla = "/qibla";
+  static const String zakat = "/zakat";
+  static const String mutashabihat = "/mutashabihat";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -28,6 +40,35 @@ class AppRoutes {
       GoRoute(
         path: onboarding,
         builder: (context, state) => OnboardingScreen(),
+      ),
+      // الشاشات دي برّه الـ shell عشان تفتح full screen من غير الـ bottom navigation
+      GoRoute(
+        path: qibla,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              QiblaCubit(qiblaRepo: Injection.getIt<QiblaRepo>())..getQibla(),
+          child: QiblaScreen(),
+        ),
+      ),
+      GoRoute(
+        path: zakat,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              ZakatCubit(zakatRepo: Injection.getIt<ZakatRepo>())..getPrices(),
+          child: ZakatScreen(),
+        ),
+      ),
+      GoRoute(
+        path: mutashabihat,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              MutashabihatCubit(
+                  mutashabihatRepo: Injection.getIt<MutashabihatRepo>(),
+                )
+                ..getSurahs()
+                ..getVerses(),
+          child: MutashabihatScreen(),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

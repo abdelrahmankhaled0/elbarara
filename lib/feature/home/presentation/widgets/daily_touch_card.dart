@@ -17,6 +17,7 @@ class DailyTouchCard extends StatelessWidget {
     this.actionLabel,
     this.onActionTap,
     this.onBookmarkTap,
+    this.isBookmarked = false,
   });
 
   final String title;
@@ -29,6 +30,7 @@ class DailyTouchCard extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onActionTap;
   final VoidCallback? onBookmarkTap;
+  final bool isBookmarked;
 
   @override
   Widget build(BuildContext context) {
@@ -123,9 +125,11 @@ class DailyTouchCard extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.all(4.r),
                     child: Icon(
-                      Icons.bookmark_border,
+                      isBookmarked ? Icons.bookmark : Icons.bookmark_border,
                       size: 16.sp,
-                      color: AppColors.lightColorLight,
+                      color: isBookmarked
+                          ? AppColors.goldColorLight
+                          : AppColors.lightColorLight,
                     ),
                   ),
                 ),

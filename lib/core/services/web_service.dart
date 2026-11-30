@@ -5,6 +5,17 @@ import 'package:elbarara/feature/home/data/models/random_allah_name/response/ran
 import 'package:elbarara/feature/home/data/models/random_ayah/response/random_ayah_response/random_ayah_response.dart';
 import 'package:elbarara/feature/home/data/models/random_dua/response/random_dua_response/random_dua_response.dart';
 import 'package:elbarara/feature/home/data/models/random_hadith/response/random_hadith_response/random_hadith_response.dart';
+import 'package:elbarara/feature/mutashabihat/data/models/ayah_mutashabihat/response/ayah_mutashabihat_response/ayah_mutashabihat_response.dart';
+import 'package:elbarara/feature/mutashabihat/data/models/surah_mutashabihat/response/surah_mutashabihat_response/surah_mutashabihat_response.dart';
+import 'package:elbarara/feature/qibla/data/models/qibla/response/qibla_response/qibla_response.dart';
+import 'package:elbarara/feature/quran/data/models/ayah_words/response/ayah_words_response/ayah_words_response.dart';
+import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surahs_response.dart';
+import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_response.dart';
+import 'package:elbarara/feature/zakat/data/models/agriculture_zakat/request/agriculture_zakat_request.dart';
+import 'package:elbarara/feature/zakat/data/models/agriculture_zakat/response/agriculture_zakat_response/agriculture_zakat_response.dart';
+import 'package:elbarara/feature/zakat/data/models/zakat_calculate/request/zakat_calculate_request.dart';
+import 'package:elbarara/feature/zakat/data/models/zakat_calculate/response/zakat_calculate_response/zakat_calculate_response.dart';
+import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
@@ -36,4 +47,58 @@ abstract class WebService {
 
   @GET('api/asma-ul-husna/random')
   Future<RandomAllahNameResponse> getRandomAllahName();
+
+  // ---------------- Quran ----------------
+  @GET('api/quran/surahs')
+  Future<SurahsResponse> getSurahs();
+
+  @GET('api/tafsir/{tafsir}/surah/{surah}/ayah/{ayah}')
+  Future<TafsirResponse> getTafsir({
+    @Path('tafsir') required String tafsir,
+    @Path('surah') required int surah,
+    @Path('ayah') required int ayah,
+  });
+
+  @GET('api/quran/words/{surah}/{ayah}')
+  Future<AyahWordsResponse> getAyahWords({
+    @Path('surah') required int surah,
+    @Path('ayah') required int ayah,
+  });
+
+  // ---------------- Mutashabihat ----------------
+  @GET('api/quran/mutashabihat/{surah}/{ayah}')
+  Future<AyahMutashabihatResponse> getAyahMutashabihat({
+    @Path('surah') required int surah,
+    @Path('ayah') required int ayah,
+  });
+
+  @GET('api/quran/mutashabihat/{surah}')
+  Future<SurahMutashabihatResponse> getSurahMutashabihat({
+    @Path('surah') required int surah,
+    @Query('page') required int page,
+    @Query('limit') required int limit,
+  });
+
+  // ---------------- Qibla ----------------
+  @GET('api/qibla')
+  Future<QiblaResponse> getQibla({
+    @Query('lat') required double lat,
+    @Query('lng') required double lng,
+  });
+
+  // ---------------- Zakat ----------------
+  @GET('api/zakat/prices')
+  Future<ZakatPricesResponse> getZakatPrices({
+    @Query('currency') required String currency,
+  });
+
+  @POST('api/zakat/calculate')
+  Future<ZakatCalculateResponse> calculateZakat(
+    @Body() ZakatCalculateRequest request,
+  );
+
+  @POST('api/zakat/agriculture')
+  Future<AgricultureZakatResponse> calculateAgricultureZakat(
+    @Body() AgricultureZakatRequest request,
+  );
 }

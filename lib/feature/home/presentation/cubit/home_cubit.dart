@@ -22,6 +22,7 @@ class HomeCubit extends Cubit<HomeStates> {
   RandomHadithResponse? hadithResponse;
   RandomDuaResponse? duaResponse;
   RandomAllahNameResponse? allahNameResponse;
+  bool isAyahBookmarked = false;
 
   Future<void> getHijriDate() async {
     emit(HomeGetHijriDateLoadingState());
@@ -62,9 +63,19 @@ class HomeCubit extends Cubit<HomeStates> {
       hadithResponse = results[1] as RandomHadithResponse;
       duaResponse = results[2] as RandomDuaResponse;
       allahNameResponse = results[3] as RandomAllahNameResponse;
+      final verseKey = ayahResponse?.data?.verse?.verseKey;
+      isAyahBookmarked =
+          verseKey != null && homeRepo.isAyahBookmarked(verseKey);
       emit(HomeGetDailyTouchesSuccessState());
     } on Exception catch (e) {
       emit(HomeGetDailyTouchesErrorState(error: e.toString()));
     }
+  }
+
+  Future<void> toggleAyahBookmark() async {
+    final verseKey = ayahResponse?.data?.verse?.verseKey;
+    if (verseKey == null) return;
+    isAyahBookmarked = await homeRepo.toggleAyahBookmark(verseKey);
+    emit(HomeToggleAyahBookmarkState(isBookmarked: isAyahBookmarked));
   }
 }

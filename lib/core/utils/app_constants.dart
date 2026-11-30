@@ -8,4 +8,11 @@ class AppConstants {
   // طريقة الحساب اللي بتتبعت للـ API واسمها اللي بيظهر في الـ UI
   static const String prayerMethod = "Egyptian";
   static const String prayerMethodName = "الهيئة المصرية";
+
+  // العملة اللي بنحسب بيها الزكاة
+  static const String currency = "EGP";
+  static const String currencySymbol = "ج.م";
+
+  // مفاتيح التخزين المحلي (SharedPreferences)
+  static const String bookmarksKey = "bookmarked_ayahs";
 }
