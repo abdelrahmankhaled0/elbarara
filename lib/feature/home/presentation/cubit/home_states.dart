@@ -42,3 +42,9 @@ class HomeGetDailyTouchesErrorState extends HomeStates {
   final String error;
   HomeGetDailyTouchesErrorState({required this.error});
 }
+
+// ---------------- Bookmark ----------------
+class HomeToggleAyahBookmarkState extends HomeStates {
+  final bool isBookmarked;
+  HomeToggleAyahBookmarkState({required this.isBookmarked});
+}

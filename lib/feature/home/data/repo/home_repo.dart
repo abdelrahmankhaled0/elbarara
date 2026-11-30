@@ -1,3 +1,4 @@
+import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/core/utils/app_constants.dart';
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
@@ -9,8 +10,9 @@ import 'package:elbarara/feature/home/data/models/random_hadith/response/random_
 
 class HomeRepo {
   final WebService webService;
+  final LocalStorageService localStorageService;
 
-  HomeRepo({required this.webService});
+  HomeRepo({required this.webService, required this.localStorageService});
 
   Future<HijriDateResponse> getHijriDate() async {
     final response = await webService.getHijriDate();
@@ -45,5 +47,30 @@ class HomeRepo {
   Future<RandomAllahNameResponse> getRandomAllahName() async {
     final response = await webService.getRandomAllahName();
     return response;
+  }
+
+  // ---------------- Bookmarks (محفوظة على الجهاز) ----------------
+  bool isAyahBookmarked(String verseKey) {
+    return localStorageService
+        .getStringList(AppConstants.bookmarksKey)
+        .contains(verseKey);
+  }
+
+  // بترجع true لو الآية اتحفظت و false لو اتشالت
+  Future<bool> toggleAyahBookmark(String verseKey) async {
+    final bookmarks = localStorageService.getStringList(
+      AppConstants.bookmarksKey,
+    );
+    final isBookmarked = bookmarks.contains(verseKey);
+    if (isBookmarked) {
+      bookmarks.remove(verseKey);
+    } else {
+      bookmarks.add(verseKey);
+    }
+    await localStorageService.setStringList(
+      AppConstants.bookmarksKey,
+      bookmarks,
+    );
+    return !isBookmarked;
   }
 }

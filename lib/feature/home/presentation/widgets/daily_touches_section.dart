@@ -4,8 +4,8 @@ import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_states.dart';
 import 'package:elbarara/feature/home/presentation/widgets/daily_touch_card.dart';
 import 'package:elbarara/feature/home/presentation/widgets/hadith_collection_name.dart';
-import 'package:elbarara/feature/home/presentation/widgets/show_coming_soon.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
+import 'package:elbarara/feature/quran/presentation/widgets/ayah_details_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +36,8 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
       buildWhen: (previous, current) =>
           current is HomeGetDailyTouchesLoadingState ||
           current is HomeGetDailyTouchesSuccessState ||
-          current is HomeGetDailyTouchesErrorState,
+          current is HomeGetDailyTouchesErrorState ||
+          current is HomeToggleAyahBookmarkState,
       builder: (context, state) {
         final cubit = HomeCubit.get(context);
 
@@ -44,7 +45,9 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
           return _ErrorCard(onRetry: cubit.getDailyTouches);
         }
 
-        final isLoading = state is! HomeGetDailyTouchesSuccessState;
+        final isLoading =
+            state is! HomeGetDailyTouchesSuccessState &&
+            state is! HomeToggleAyahBookmarkState;
         final ayah = cubit.ayahResponse?.data;
         final hadith = cubit.hadithResponse?.data;
         final dua = cubit.duaResponse?.data;
@@ -58,8 +61,36 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
             subtitle:
                 "سورة ${ayah?.surah?.nameArabic ?? 'الشرح'} · الآية ${toArabicDigits((ayah?.verse?.ayah ?? 6).toString())}",
             actionLabel: "تفسير",
-            onActionTap: () => showComingSoon(context),
-            onBookmarkTap: () => showComingSoon(context),
+            onActionTap: () {
+              if (ayah?.surah?.number == null || ayah?.verse?.ayah == null) {
+                return;
+              }
+              showAyahDetailsSheet(
+                context,
+                surah: ayah!.surah!.number!,
+                ayah: ayah.verse!.ayah!,
+                surahName: ayah.surah?.nameArabic ?? "",
+                ayahText: ayah.verse?.arabic ?? "",
+              );
+            },
+            isBookmarked: cubit.isAyahBookmarked,
+            onBookmarkTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await cubit.toggleAyahBookmark();
+              messenger
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      cubit.isAyahBookmarked
+                          ? "تم حفظ الآية"
+                          : "تم إزالة الآية من المحفوظات",
+                      style: TextStyle(fontFamily: AppFonts.cairoFont),
+                    ),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+            },
           ),
           DailyTouchCard(
             title: "حديث اليوم",

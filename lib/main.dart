@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  Injection.configureDependencies();
+  await Injection.configureDependencies();
 
   runApp(
     EasyLocalization(

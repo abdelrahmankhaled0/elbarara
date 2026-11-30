@@ -1,5 +1,6 @@
+import 'package:elbarara/core/router/app_navigation.dart';
+import 'package:elbarara/core/router/app_routes.dart';
 import 'package:elbarara/feature/home/presentation/widgets/quick_access_item.dart';
-import 'package:elbarara/feature/home/presentation/widgets/show_coming_soon.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,12 +10,28 @@ class QuickAccessSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: لما الشاشات دي تتعمل نبدّل showComingSoon بـ AppNavigation.push
     final items = [
-      (title: "القبلة", icon: Icons.explore_outlined),
-      (title: "حاسبة الزكاة", icon: Icons.calculate_outlined),
-      (title: "المتشابهات", icon: Icons.compare_arrows_rounded),
-      (title: "الأدعية", icon: Icons.auto_awesome_outlined),
+      (
+        title: "القبلة",
+        icon: Icons.explore_outlined,
+        onTap: () => AppNavigation.push(context, AppRoutes.qibla),
+      ),
+      (
+        title: "حاسبة الزكاة",
+        icon: Icons.calculate_outlined,
+        onTap: () => AppNavigation.push(context, AppRoutes.zakat),
+      ),
+      (
+        title: "المتشابهات",
+        icon: Icons.compare_arrows_rounded,
+        onTap: () => AppNavigation.push(context, AppRoutes.mutashabihat),
+      ),
+      (
+        title: "الأدعية",
+        icon: Icons.auto_awesome_outlined,
+        // الأدعية تاب في الـ bottom navigation، فبنروحله بـ go مش push
+        onTap: () => AppNavigation.go(context, AppRoutes.azkar),
+      ),
     ];
 
     return Row(
@@ -25,7 +42,7 @@ class QuickAccessSection extends StatelessWidget {
             child: QuickAccessItem(
               title: items[i].title,
               icon: items[i].icon,
-              onTap: () => showComingSoon(context),
+              onTap: items[i].onTap,
             ),
           ),
         ],
