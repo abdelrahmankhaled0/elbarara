@@ -1,3 +1,4 @@
+import 'package:elbarara/core/utils/app_theme.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +18,7 @@ class ZakatGradientCard extends StatelessWidget {
           begin: AlignmentGeometry.topRight,
           end: AlignmentGeometry.bottomLeft,
         ),
+        image: AppTheme.greenCardPattern,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: child,

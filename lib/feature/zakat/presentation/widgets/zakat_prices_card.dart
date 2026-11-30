@@ -1,3 +1,4 @@
+import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_data.dart';
@@ -5,7 +6,6 @@ import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/zakat_gradient_card.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class ZakatPricesCard extends StatelessWidget {
   const ZakatPricesCard({super.key, required this.prices});
@@ -13,7 +13,7 @@ class ZakatPricesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Skeletonizer(
+    return AppSkeleton(
       enabled: prices == null,
       child: ZakatGradientCard(
         child: Row(
