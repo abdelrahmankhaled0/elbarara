@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_card.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
@@ -42,9 +42,7 @@ class HijriCalendarScreen extends StatelessWidget {
               ),
               HijriCalendarInitialState() ||
               HijriCalendarLoadingState() => Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryColorLight,
-                ),
+                child: CircularProgressIndicator(color: context.colors.primary),
               ),
               _ => _buildContent(context, state),
             };
@@ -87,7 +85,7 @@ class HijriCalendarScreen extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.textColorLight,
+                          color: context.colors.text,
                         ),
                       ),
                       if (monthStart != null)
@@ -96,7 +94,7 @@ class HijriCalendarScreen extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 11.sp,
-                            color: AppColors.lightColorLight,
+                            color: context.colors.muted,
                           ),
                         ),
                     ],
@@ -113,9 +111,7 @@ class HijriCalendarScreen extends StatelessWidget {
           if (state is HijriCalendarMonthLoadingState)
             Padding(
               padding: EdgeInsets.all(40.r),
-              child: CircularProgressIndicator(
-                color: AppColors.primaryColorLight,
-              ),
+              child: CircularProgressIndicator(color: context.colors.primary),
             )
           else if (state is HijriCalendarMonthErrorState || monthStart == null)
             ErrorRetryWidget(onRetry: cubit.nextMonth)

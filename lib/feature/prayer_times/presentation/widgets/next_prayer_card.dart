@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -34,7 +34,7 @@ class NextPrayerCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
-                    color: AppColors.textOnCard.withValues(alpha: 0.8),
+                    color: context.colors.onCard.withValues(alpha: 0.8),
                   ),
                 ),
                 Text(
@@ -44,7 +44,7 @@ class NextPrayerCard extends StatelessWidget {
                     fontSize: 30.sp,
                     height: 1.4,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textOnCard,
+                    color: context.colors.onCard,
                   ),
                 ),
                 Text(
@@ -53,7 +53,7 @@ class NextPrayerCard extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.goldColorLight,
+                    color: context.colors.gold,
                   ),
                 ),
               ],
@@ -68,7 +68,7 @@ class NextPrayerCard extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 26.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
               Text(
@@ -76,7 +76,7 @@ class NextPrayerCard extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 11.sp,
-                  color: AppColors.textOnCard.withValues(alpha: 0.8),
+                  color: context.colors.onCard.withValues(alpha: 0.8),
                 ),
               ),
             ],

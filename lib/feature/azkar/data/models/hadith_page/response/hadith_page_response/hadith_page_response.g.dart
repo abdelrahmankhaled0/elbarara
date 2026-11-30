@@ -1,0 +1,27 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'hadith_page_response.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+HadithPageResponse _$HadithPageResponseFromJson(Map<String, dynamic> json) =>
+    HadithPageResponse(
+      success: json['success'] as bool?,
+      service: json['service'] as String?,
+      data: json['data'] == null
+          ? null
+          : HadithPageData.fromJson(json['data'] as Map<String, dynamic>),
+      timestamp: json['timestamp'] == null
+          ? null
+          : DateTime.parse(json['timestamp'] as String),
+    );
+
+Map<String, dynamic> _$HadithPageResponseToJson(HadithPageResponse instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'service': instance.service,
+      'data': instance.data,
+      'timestamp': instance.timestamp?.toIso8601String(),
+    };

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_states.dart';
@@ -52,7 +52,7 @@ class HomeHeaderCard extends StatelessWidget {
                   Text(
                     "السلام عليكم ورحمة الله",
                     style: TextStyle(
-                      color: AppColors.textOnCard,
+                      color: context.colors.onCard,
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.normal,
@@ -61,10 +61,7 @@ class HomeHeaderCard extends StatelessWidget {
 
                   CircleAvatar(
                     backgroundColor: Colors.white.withValues(alpha: 0.12),
-                    child: Icon(
-                      Icons.nightlight,
-                      color: AppColors.goldColorLight,
-                    ),
+                    child: Icon(Icons.nightlight, color: context.colors.gold),
                   ),
                 ],
               ),
@@ -72,7 +69,7 @@ class HomeHeaderCard extends StatelessWidget {
                 getWelcomeMassage(),
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
-                  color: AppColors.textOnCard,
+                  color: context.colors.onCard,
                   fontWeight: FontWeight.bold,
                   fontSize: 26.sp,
                 ),
@@ -97,8 +94,8 @@ class HomeHeaderCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
                           colors: [
-                            AppColors.primaryColorLight,
-                            AppColors.primaryColorLight,
+                            context.colors.primary,
+                            context.colors.primary,
                             Color(0XFFF3E7B6),
                             Color(0XFFF3E7B6),
                           ],
@@ -111,7 +108,7 @@ class HomeHeaderCard extends StatelessWidget {
                           ? "${toArabicDigits(hijri.day.toString())} ${hijri.monthArabic ?? ''} ${toArabicDigits(hijri.year.toString())} هـ"
                           : "٠٠ ربيع الأول ١٤٤٨ هـ",
                       style: TextStyle(
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                         fontFamily: AppFonts.cairoFont,
@@ -132,7 +129,7 @@ class HomeHeaderCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 12.sp,
-                        color: AppColors.textOnCard,
+                        color: context.colors.onCard,
                       ),
                     ),
                     trailing: ClipRRect(
@@ -152,7 +149,7 @@ class HomeHeaderCard extends StatelessWidget {
                               fontFamily: AppFonts.cairoFont,
                               fontSize: 10.sp,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.textOnCard,
+                              color: context.colors.onCard,
                             ),
                           ),
                         ),

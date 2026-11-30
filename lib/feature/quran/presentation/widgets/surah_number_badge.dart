@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,8 +18,8 @@ class SurahNumberBadge extends StatelessWidget {
       width: size * 0.78,
       height: size * 0.78,
       decoration: BoxDecoration(
-        color: AppColors.shadowColorLight,
-        border: Border.all(color: AppColors.primaryColorLight, width: 1),
+        color: context.colors.tint,
+        border: Border.all(color: context.colors.primary, width: 1),
         borderRadius: BorderRadius.circular(4.r),
       ),
     );
@@ -37,7 +37,7 @@ class SurahNumberBadge extends StatelessWidget {
               fontFamily: AppFonts.cairoFont,
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.primaryColorLight,
+              color: context.colors.primary,
             ),
           ),
         ],

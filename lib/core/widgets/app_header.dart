@@ -1,5 +1,5 @@
 import 'package:elbarara/core/router/app_navigation.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +33,7 @@ class AppHeader extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                   height: 1.3,
                 ),
               ),
@@ -43,7 +43,7 @@ class AppHeader extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 11.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                     height: 1.2,
                   ),
                 ),
@@ -53,7 +53,7 @@ class AppHeader extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: IconButton(
               onPressed: () => AppNavigation.pop(context),
-              icon: Icon(Icons.arrow_back, color: AppColors.textColorLight),
+              icon: Icon(Icons.arrow_back, color: context.colors.text),
             ),
           ),
           if (trailing != null)

@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
@@ -13,7 +13,7 @@ void showAdhanPrayersSheet(BuildContext context) {
   final cubit = MoreCubit.get(context);
   showModalBottomSheet(
     context: context,
-    backgroundColor: AppColors.bgColorLight,
+    backgroundColor: context.colors.bg,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
     ),
@@ -33,7 +33,7 @@ void showAdhanPrayersSheet(BuildContext context) {
                     width: 40.w,
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: AppColors.borderColorLight,
+                      color: context.colors.border,
                       borderRadius: BorderRadius.circular(4.r),
                     ),
                   ),
@@ -45,7 +45,7 @@ void showAdhanPrayersSheet(BuildContext context) {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
                 Text(
@@ -53,7 +53,7 @@ void showAdhanPrayersSheet(BuildContext context) {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
                 Gap(12.h),
@@ -62,9 +62,9 @@ void showAdhanPrayersSheet(BuildContext context) {
                     margin: EdgeInsets.only(bottom: 8.h),
                     padding: EdgeInsets.symmetric(horizontal: 14.w),
                     decoration: BoxDecoration(
-                      color: AppColors.cardColorLight,
+                      color: context.colors.card,
                       borderRadius: BorderRadius.circular(16.r),
-                      border: Border.all(color: AppColors.borderColorLight),
+                      border: Border.all(color: context.colors.border),
                     ),
                     child: Row(
                       children: [
@@ -74,7 +74,7 @@ void showAdhanPrayersSheet(BuildContext context) {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textColorLight,
+                            color: context.colors.text,
                           ),
                         ),
                         const Spacer(),
@@ -83,7 +83,7 @@ void showAdhanPrayersSheet(BuildContext context) {
                           onChanged: (value) =>
                               cubit.togglePrayer(prayer.key, value),
                           activeThumbColor: Colors.white,
-                          activeTrackColor: AppColors.primaryColorLight,
+                          activeTrackColor: context.colors.primary,
                         ),
                       ],
                     ),

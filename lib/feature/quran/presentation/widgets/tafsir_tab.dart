@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/ayah_details_cubit.dart';
@@ -25,9 +25,9 @@ class TafsirTab extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           decoration: BoxDecoration(
-            color: AppColors.cardColorLight,
+            color: context.colors.card,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.borderColorLight),
+            border: Border.all(color: context.colors.border),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
@@ -35,7 +35,7 @@ class TafsirTab extends StatelessWidget {
               isExpanded: true,
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
-                color: AppColors.goldColorLight,
+                color: context.colors.gold,
               ),
               items: AyahDetailsCubit.tafsirSources.entries
                   .map(
@@ -47,7 +47,7 @@ class TafsirTab extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.textColorLight,
+                          color: context.colors.text,
                         ),
                       ),
                     ),
@@ -71,9 +71,9 @@ class TafsirTab extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
-                color: AppColors.cardColorLight,
+                color: context.colors.card,
                 borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: AppColors.borderColorLight),
+                border: Border.all(color: context.colors.border),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +83,7 @@ class TafsirTab extends StatelessWidget {
                       Icon(
                         Icons.menu_book_outlined,
                         size: 16.sp,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                       Gap(6.w),
                       Text(
@@ -92,7 +92,7 @@ class TafsirTab extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.goldColorLight,
+                          color: context.colors.gold,
                         ),
                       ),
                     ],
@@ -104,7 +104,7 @@ class TafsirTab extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 14.sp,
                       height: 2,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ],

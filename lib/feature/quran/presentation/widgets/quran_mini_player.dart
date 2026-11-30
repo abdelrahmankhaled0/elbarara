@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
@@ -63,7 +63,7 @@ class QuranMiniPlayer extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.goldColorLight),
+                      border: Border.all(color: context.colors.gold),
                     ),
                     // أول حرف من اسم القارئ زي التصميم
                     child: Text(
@@ -71,7 +71,7 @@ class QuranMiniPlayer extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.amiriFont,
                         fontSize: 18.sp,
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                       ),
                     ),
                   ),
@@ -88,7 +88,7 @@ class QuranMiniPlayer extends StatelessWidget {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textOnCard,
+                            color: context.colors.onCard,
                           ),
                         ),
                         Text(
@@ -96,7 +96,7 @@ class QuranMiniPlayer extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 11.sp,
-                            color: AppColors.textOnCard.withValues(alpha: 0.8),
+                            color: context.colors.onCard.withValues(alpha: 0.8),
                           ),
                         ),
                       ],
@@ -108,7 +108,7 @@ class QuranMiniPlayer extends StatelessWidget {
                       width: 38.r,
                       height: 38.r,
                       decoration: BoxDecoration(
-                        color: AppColors.goldColorLight,
+                        color: context.colors.gold,
                         shape: BoxShape.circle,
                       ),
                       child: isLoading
@@ -123,7 +123,7 @@ class QuranMiniPlayer extends StatelessWidget {
                               cubit.isPlaying
                                   ? Icons.pause_rounded
                                   : Icons.play_arrow_rounded,
-                              color: AppColors.primaryColorLight,
+                              color: context.colors.primary,
                             ),
                     ),
                   ),
@@ -132,7 +132,7 @@ class QuranMiniPlayer extends StatelessWidget {
                     icon: Icon(
                       Icons.close_rounded,
                       size: 18.sp,
-                      color: AppColors.textOnCard,
+                      color: context.colors.onCard,
                     ),
                   ),
                 ],
@@ -154,7 +154,7 @@ class QuranMiniPlayer extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: AppFonts.cairoFont,
                               fontSize: 10.sp,
-                              color: AppColors.textOnCard,
+                              color: context.colors.onCard,
                             ),
                           ),
                           Expanded(
@@ -172,7 +172,7 @@ class QuranMiniPlayer extends StatelessWidget {
                                   1,
                                   double.infinity,
                                 ),
-                                activeColor: AppColors.goldColorLight,
+                                activeColor: context.colors.gold,
                                 inactiveColor: Colors.white.withValues(
                                   alpha: 0.2,
                                 ),
@@ -187,7 +187,7 @@ class QuranMiniPlayer extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: AppFonts.cairoFont,
                               fontSize: 10.sp,
-                              color: AppColors.textOnCard,
+                              color: context.colors.onCard,
                             ),
                           ),
                         ],

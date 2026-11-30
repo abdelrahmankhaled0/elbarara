@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/quran/data/models/reader_surah_group.dart';
 import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/quran_verse.dart';
@@ -32,17 +32,15 @@ class MushafView extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(6.r),
       decoration: BoxDecoration(
-        color: const Color(0XFFFFFCF3),
+        color: context.colors.paper,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.goldColorLight, width: 1.5),
+        border: Border.all(color: context.colors.gold, width: 1.5),
       ),
       child: Container(
         padding: EdgeInsets.fromLTRB(14.w, 14.h, 14.w, 10.h),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: AppColors.goldColorLight.withValues(alpha: 0.5),
-          ),
+          border: Border.all(color: context.colors.gold.withValues(alpha: 0.5)),
         ),
         child: Column(
           children: [
@@ -79,7 +77,7 @@ class MushafView extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 10.sp,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
           ],

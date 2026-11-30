@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,9 +23,9 @@ class QuickAccessItem extends StatelessWidget {
       child: Container(
         height: 100.h,
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,14 +34,10 @@ class QuickAccessItem extends StatelessWidget {
               width: 40.r,
               height: 40.r,
               decoration: BoxDecoration(
-                color: AppColors.shadowColorLight,
+                color: context.colors.tint,
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              child: Icon(
-                icon,
-                size: 20.sp,
-                color: AppColors.primaryColorLight,
-              ),
+              child: Icon(icon, size: 20.sp, color: context.colors.primary),
             ),
             Gap(10.h),
             Text(
@@ -52,7 +48,7 @@ class QuickAccessItem extends StatelessWidget {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
           ],

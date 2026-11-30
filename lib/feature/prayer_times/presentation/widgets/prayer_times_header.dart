@@ -1,6 +1,6 @@
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,7 +32,7 @@ class PrayerTimesHeader extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                   height: 1.4,
                 ),
               ),
@@ -47,7 +47,7 @@ class PrayerTimesHeader extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 12.sp,
-                        color: AppColors.lightColorLight,
+                        color: context.colors.muted,
                       ),
                     ),
                     Gap(4.w),
@@ -57,13 +57,13 @@ class PrayerTimesHeader extends StatelessWidget {
                             height: 12.r,
                             child: CircularProgressIndicator(
                               strokeWidth: 1.5,
-                              color: AppColors.goldColorLight,
+                              color: context.colors.gold,
                             ),
                           )
                         : Icon(
                             Icons.my_location_rounded,
                             size: 14.sp,
-                            color: AppColors.goldColorLight,
+                            color: context.colors.gold,
                           ),
                   ],
                 ),
@@ -77,7 +77,7 @@ class PrayerTimesHeader extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
             decoration: BoxDecoration(
-              color: AppColors.shadowColorLight,
+              color: context.colors.tint,
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Row(
@@ -88,14 +88,14 @@ class PrayerTimesHeader extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.primaryColorLight,
+                    color: context.colors.primary,
                   ),
                 ),
                 Gap(6.w),
                 Icon(
                   Icons.explore_outlined,
                   size: 16.sp,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ],
             ),

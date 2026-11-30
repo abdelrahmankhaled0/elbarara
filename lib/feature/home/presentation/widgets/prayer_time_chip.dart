@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,12 +20,10 @@ class PrayerTimeChip extends StatelessWidget {
       width: 64.w,
       padding: EdgeInsets.symmetric(vertical: 6.h),
       decoration: BoxDecoration(
-        color: isNext ? AppColors.primaryColorLight : AppColors.cardColorLight,
+        color: isNext ? context.colors.primary : context.colors.card,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: isNext
-              ? AppColors.primaryColorLight
-              : AppColors.borderColorLight,
+          color: isNext ? context.colors.primary : context.colors.border,
         ),
       ),
       child: Column(
@@ -37,7 +35,7 @@ class PrayerTimeChip extends StatelessWidget {
               fontFamily: AppFonts.cairoFont,
               fontSize: 12.sp,
               fontWeight: FontWeight.w800,
-              color: isNext ? AppColors.textOnCard : AppColors.textColorLight,
+              color: isNext ? context.colors.onCard : context.colors.text,
             ),
           ),
           Text(
@@ -45,7 +43,7 @@ class PrayerTimeChip extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 10.sp,
-              color: isNext ? AppColors.textOnCard : AppColors.lightColorLight,
+              color: isNext ? context.colors.onCard : context.colors.muted,
             ),
           ),
         ],

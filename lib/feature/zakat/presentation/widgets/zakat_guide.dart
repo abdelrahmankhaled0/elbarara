@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,27 +18,24 @@ class ZakatGuide extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Theme(
         // بنشيل الخطوط اللي ExpansionTile بيحطها فوق وتحت
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          leading: Icon(
-            Icons.menu_book_outlined,
-            color: AppColors.goldColorLight,
-          ),
-          iconColor: AppColors.lightColorLight,
-          collapsedIconColor: AppColors.lightColorLight,
+          leading: Icon(Icons.menu_book_outlined, color: context.colors.gold),
+          iconColor: context.colors.muted,
+          collapsedIconColor: context.colors.muted,
           title: Text(
             "دليل الزكاة",
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 15.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.textColorLight,
+              color: context.colors.text,
             ),
           ),
           childrenPadding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
@@ -49,10 +46,7 @@ class ZakatGuide extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "•  ",
-                      style: TextStyle(color: AppColors.goldColorLight),
-                    ),
+                    Text("•  ", style: TextStyle(color: context.colors.gold)),
                     Expanded(
                       child: Text(
                         point,
@@ -60,7 +54,7 @@ class ZakatGuide extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 12.sp,
                           height: 1.8,
-                          color: AppColors.textColorLight,
+                          color: context.colors.text,
                         ),
                       ),
                     ),

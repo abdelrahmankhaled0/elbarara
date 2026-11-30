@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_data.dart';
@@ -20,9 +20,9 @@ class NisabCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: AppColors.cardColorLight,
+          color: context.colors.card,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppColors.borderColorLight),
+          border: Border.all(color: context.colors.border),
         ),
         child: Row(
           children: [
@@ -36,7 +36,7 @@ class NisabCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                   Text(
@@ -45,7 +45,7 @@ class NisabCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 20.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ],
@@ -62,8 +62,8 @@ class NisabCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: aboveNisab!
-                          ? AppColors.shadowColorLight
-                          : AppColors.goldColorLight.withValues(alpha: 0.15),
+                          ? context.colors.tint
+                          : context.colors.gold.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(14.r),
                     ),
                     child: Text(
@@ -73,8 +73,8 @@ class NisabCard extends StatelessWidget {
                         fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
                         color: aboveNisab!
-                            ? AppColors.primaryColorLight
-                            : AppColors.goldColorLight,
+                            ? context.colors.primary
+                            : context.colors.gold,
                       ),
                     ),
                   ),
@@ -83,7 +83,7 @@ class NisabCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 10.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
               ],

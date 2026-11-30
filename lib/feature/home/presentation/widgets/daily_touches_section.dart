@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_states.dart';
@@ -144,8 +144,8 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
                 dotWidth: 6.h,
                 expansionFactor: 3,
                 spacing: 6.w,
-                activeDotColor: AppColors.goldColorLight,
-                dotColor: AppColors.borderColorLight,
+                activeDotColor: context.colors.gold,
+                dotColor: context.colors.border,
               ),
             ),
           ],
@@ -165,9 +165,9 @@ class _ErrorCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Column(
         children: [
@@ -176,7 +176,7 @@ class _ErrorCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 13.sp,
-              color: AppColors.lightColorLight,
+              color: context.colors.muted,
             ),
           ),
           TextButton(
@@ -186,7 +186,7 @@ class _ErrorCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontWeight: FontWeight.bold,
-                color: AppColors.primaryColorLight,
+                color: context.colors.primary,
               ),
             ),
           ),

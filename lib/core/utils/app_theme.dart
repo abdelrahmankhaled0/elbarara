@@ -1,32 +1,55 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
-  static ThemeData get lightMode {
+  static ThemeData get lightMode =>
+      _build(brightness: Brightness.light, colors: AppColorsExtension.light);
+
+  static ThemeData get darkMode =>
+      _build(brightness: Brightness.dark, colors: AppColorsExtension.dark);
+
+  // الوضعين نفس الشكل، الفرق في الألوان بس
+  static ThemeData _build({
+    required Brightness brightness,
+    required AppColorsExtension colors,
+  }) {
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: AppColors.bgColorLight,
-      cardColor: AppColors.cardColorLight,
+      brightness: brightness,
+      scaffoldBackgroundColor: colors.bg,
+      cardColor: colors.card,
+      extensions: [colors],
       appBarTheme: AppBarThemeData(
-        backgroundColor: AppColors.bgColorLight,
+        backgroundColor: colors.bg,
         scrolledUnderElevation: 0,
       ),
-
-      colorScheme: ColorScheme.light(
-        brightness: Brightness.light,
-        primary: AppColors.primaryColorLight,
-        onPrimary: AppColors.textColorLight,
-        secondary: AppColors.goldColorLight,
+      colorScheme: ColorScheme(
+        brightness: brightness,
+        primary: colors.primary,
+        onPrimary: colors.onCard,
+        secondary: colors.gold,
+        onSecondary: colors.text,
         error: Colors.red,
-        onError: AppColors.textColorLight,
-        surface: AppColors.bgColorLight,
-        onSurface: AppColors.textColorLight,
+        onError: Colors.white,
+        surface: colors.bg,
+        onSurface: colors.text,
+      ),
+      dividerColor: colors.border,
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: colors.bg),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: colors.text,
+        contentTextStyle: TextStyle(
+          fontFamily: AppFonts.cairoFont,
+          color: colors.bg,
+        ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: colors.card,
         elevation: 0,
+        selectedItemColor: colors.primary,
+        unselectedItemColor: colors.muted,
         selectedLabelStyle: TextStyle(
           fontFamily: AppFonts.cairoFont,
           fontSize: 12.sp,
@@ -35,10 +58,15 @@ class AppTheme {
         unselectedLabelStyle: TextStyle(
           fontFamily: AppFonts.cairoFont,
           fontSize: 12.sp,
-          color: AppColors.textColorLight,
+          color: colors.text,
         ),
         type: BottomNavigationBarType.fixed,
       ),
     );
   }
+
+  // الألوان الثابتة (نفسها في الوضعين)
+  static const Color gradientStart = Color(0XFF0B3D26);
+  static const Color gradientEnd = Color(0XFF1B6E47);
+  static const Color kaaba = Color(0XFF1A1A1A);
 }

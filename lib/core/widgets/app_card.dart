@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,9 +14,9 @@ class AppCard extends StatelessWidget {
       width: double.infinity,
       padding: padding ?? EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: child,
     );

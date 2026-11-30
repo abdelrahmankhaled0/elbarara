@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +20,7 @@ class SegmentedTabs extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        color: AppColors.shadowColorLight,
+        color: context.colors.tint,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Row(
@@ -34,7 +34,7 @@ class SegmentedTabs extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 8.h),
                   decoration: BoxDecoration(
                     color: i == currentIndex
-                        ? AppColors.primaryColorLight
+                        ? context.colors.primary
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(12.r),
                   ),
@@ -46,8 +46,8 @@ class SegmentedTabs extends StatelessWidget {
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w800,
                       color: i == currentIndex
-                          ? AppColors.textOnCard
-                          : AppColors.lightColorLight,
+                          ? context.colors.onCard
+                          : context.colors.muted,
                     ),
                   ),
                 ),

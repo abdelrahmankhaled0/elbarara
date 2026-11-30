@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -40,7 +40,7 @@ class QiblaScreen extends StatelessWidget {
                   if (state is! QiblaGetDirectionSuccessState) {
                     return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     );
                   }
@@ -92,7 +92,7 @@ class _QiblaBody extends StatelessWidget {
                   fontSize: 52.sp,
                   height: 1.2,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
               Text(
@@ -100,7 +100,7 @@ class _QiblaBody extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12.sp,
-                  color: AppColors.lightColorLight,
+                  color: context.colors.muted,
                 ),
               ),
               Gap(28.h),
@@ -110,8 +110,8 @@ class _QiblaBody extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
                 decoration: BoxDecoration(
                   color: isAligned
-                      ? AppColors.shadowColorLight
-                      : AppColors.goldColorLight.withValues(alpha: 0.12),
+                      ? context.colors.tint
+                      : context.colors.gold.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(24.r),
                 ),
                 child: Row(
@@ -123,8 +123,8 @@ class _QiblaBody extends StatelessWidget {
                           : Icons.screen_rotation_alt_rounded,
                       size: 18.sp,
                       color: isAligned
-                          ? AppColors.primaryColorLight
-                          : AppColors.goldColorLight,
+                          ? context.colors.primary
+                          : context.colors.gold,
                     ),
                     Gap(8.w),
                     Text(
@@ -137,7 +137,7 @@ class _QiblaBody extends StatelessWidget {
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     ),
                   ],
@@ -147,9 +147,9 @@ class _QiblaBody extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(16.r),
                 decoration: BoxDecoration(
-                  color: AppColors.cardColorLight,
+                  color: context.colors.card,
                   borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(color: AppColors.borderColorLight),
+                  border: Border.all(color: context.colors.border),
                 ),
                 child: Row(
                   children: [
@@ -157,12 +157,12 @@ class _QiblaBody extends StatelessWidget {
                       width: 40.r,
                       height: 40.r,
                       decoration: BoxDecoration(
-                        color: AppColors.shadowColorLight,
+                        color: context.colors.tint,
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Icon(
                         Icons.location_on_outlined,
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     ),
                     Gap(12.w),
@@ -175,7 +175,7 @@ class _QiblaBody extends StatelessWidget {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.lightColorLight,
+                            color: context.colors.muted,
                           ),
                         ),
                         Text(
@@ -184,7 +184,7 @@ class _QiblaBody extends StatelessWidget {
                             fontFamily: AppFonts.cairoFont,
                             fontSize: 22.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textColorLight,
+                            color: context.colors.text,
                           ),
                         ),
                       ],
@@ -195,7 +195,7 @@ class _QiblaBody extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 11.sp,
-                        color: AppColors.lightColorLight,
+                        color: context.colors.muted,
                       ),
                     ),
                   ],
@@ -208,7 +208,7 @@ class _QiblaBody extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 11.sp,
-                  color: AppColors.lightColorLight,
+                  color: context.colors.muted,
                 ),
               ),
               Gap(16.h),

@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -37,9 +37,9 @@ class DailyTouchCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,10 +49,10 @@ class DailyTouchCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(5.r),
                 decoration: BoxDecoration(
-                  color: AppColors.goldColorLight.withValues(alpha: 0.15),
+                  color: context.colors.gold.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 14.sp, color: AppColors.goldColorLight),
+                child: Icon(icon, size: 14.sp, color: context.colors.gold),
               ),
               Gap(8.w),
               Text(
@@ -61,7 +61,7 @@ class DailyTouchCard extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                 ),
               ),
             ],
@@ -77,7 +77,7 @@ class DailyTouchCard extends StatelessWidget {
                   fontFamily: AppFonts.amiriFont,
                   fontSize: textMaxLines > 2 ? 15.sp : 22.sp,
                   height: 1.8,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                 ),
               ),
             ),
@@ -88,11 +88,11 @@ class DailyTouchCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
           ),
-          Divider(color: AppColors.borderColorLight, height: 12.h),
+          Divider(color: context.colors.border, height: 12.h),
           Row(
             children: [
               if (actionLabel != null)
@@ -103,7 +103,7 @@ class DailyTouchCard extends StatelessWidget {
                       Icon(
                         Icons.menu_book_outlined,
                         size: 14.sp,
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                       Gap(4.w),
                       Text(
@@ -112,7 +112,7 @@ class DailyTouchCard extends StatelessWidget {
                           fontFamily: AppFonts.cairoFont,
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.primaryColorLight,
+                          color: context.colors.primary,
                         ),
                       ),
                     ],
@@ -128,8 +128,8 @@ class DailyTouchCard extends StatelessWidget {
                       isBookmarked ? Icons.bookmark : Icons.bookmark_border,
                       size: 16.sp,
                       color: isBookmarked
-                          ? AppColors.goldColorLight
-                          : AppColors.lightColorLight,
+                          ? context.colors.gold
+                          : context.colors.muted,
                     ),
                   ),
                 ),
@@ -154,7 +154,7 @@ class DailyTouchCard extends StatelessWidget {
                   child: Icon(
                     Icons.copy_rounded,
                     size: 16.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
               ),

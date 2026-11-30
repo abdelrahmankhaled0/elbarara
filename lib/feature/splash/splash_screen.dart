@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/app_images.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.primaryColorLight,
+      backgroundColor: context.colors.primary,
       body: Center(
         child: SafeArea(
           child: Column(
@@ -44,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          AppColors.primaryColorLight.withValues(alpha: 0.32),
+                          context.colors.primary.withValues(alpha: 0.32),
                           Colors.transparent,
                         ],
                       ),
@@ -62,7 +62,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "البررة",
                 style: TextStyle(
                   fontFamily: AppFonts.reqaaFont,
-                  color: AppColors.bgColorLight,
+                  color: context.colors.bg,
                   fontWeight: FontWeight.bold,
                   fontSize: 36,
                 ),
@@ -74,7 +74,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
               ),
               Spacer(flex: 10),
@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "﴿ إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ ﴾",
                 style: TextStyle(
                   fontFamily: AppFonts.reqaaFont,
-                  color: AppColors.bgColorLight,
+                  color: context.colors.bg,
                   fontSize: 22,
                   fontWeight: FontWeight.normal,
                 ),
@@ -92,7 +92,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "سورة الانفطار · ١٣",
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
-                  color: AppColors.bgColorLight,
+                  color: context.colors.bg,
                 ),
               ),
               Spacer(flex: 1),

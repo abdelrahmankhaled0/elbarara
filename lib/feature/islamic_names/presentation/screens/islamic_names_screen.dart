@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/app_search_field.dart';
 import 'package:elbarara/core/widgets/empty_message.dart';
@@ -54,7 +54,7 @@ class IslamicNamesScreen extends StatelessWidget {
                     ),
                     _ when cubit.names.isEmpty => Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     ),
                     _ when names.isEmpty => const EmptyMessage(

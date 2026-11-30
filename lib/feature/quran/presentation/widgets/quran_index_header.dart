@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +24,7 @@ class QuranIndexHeader extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textColorLight,
+                  color: context.colors.text,
                   height: 1.4,
                 ),
               ),
@@ -33,7 +33,7 @@ class QuranIndexHeader extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 12.sp,
-                  color: AppColors.lightColorLight,
+                  color: context.colors.muted,
                 ),
               ),
             ],
@@ -46,7 +46,7 @@ class QuranIndexHeader extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: AppColors.shadowColorLight,
+                color: context.colors.tint,
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Row(
@@ -54,7 +54,7 @@ class QuranIndexHeader extends StatelessWidget {
                   Icon(
                     Icons.bookmark_rounded,
                     size: 16.sp,
-                    color: AppColors.goldColorLight,
+                    color: context.colors.gold,
                   ),
                   Gap(4.w),
                   Text(
@@ -63,7 +63,7 @@ class QuranIndexHeader extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primaryColorLight,
+                      color: context.colors.primary,
                     ),
                   ),
                 ],

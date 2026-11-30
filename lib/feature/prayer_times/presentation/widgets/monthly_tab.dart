@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
@@ -39,9 +39,9 @@ class MonthlyTab extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(vertical: 6.h),
           decoration: BoxDecoration(
-            color: AppColors.cardColorLight,
+            color: context.colors.card,
             borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.borderColorLight),
+            border: Border.all(color: context.colors.border),
           ),
           child: Row(
             children: [
@@ -59,7 +59,7 @@ class MonthlyTab extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                 ),
               ),
@@ -73,8 +73,8 @@ class MonthlyTab extends StatelessWidget {
         Gap(12.h),
         _TableRow(
           cells: headers,
-          background: AppColors.primaryColorLight,
-          textColor: AppColors.textOnCard,
+          background: context.colors.primary,
+          textColor: context.colors.onCard,
           bold: true,
         ),
         Gap(4.h),
@@ -86,18 +86,16 @@ class MonthlyTab extends StatelessWidget {
         else if (cubit.monthDays == null)
           Padding(
             padding: EdgeInsets.only(top: 40.h),
-            child: CircularProgressIndicator(
-              color: AppColors.primaryColorLight,
-            ),
+            child: CircularProgressIndicator(color: context.colors.primary),
           )
         else
           for (final day in cubit.monthDays!)
-            _buildDayRow(day, isCurrentMonth && day.day == now.day),
+            _buildDayRow(context, day, isCurrentMonth && day.day == now.day),
       ],
     );
   }
 
-  Widget _buildDayRow(PrayerDay day, bool isToday) {
+  Widget _buildDayRow(BuildContext context, PrayerDay day, bool isToday) {
     final times = day.prayerTimes;
     return _TableRow(
       cells: [
@@ -109,9 +107,9 @@ class MonthlyTab extends StatelessWidget {
         formatShortTime(times?.maghrib),
         formatShortTime(times?.isha),
       ],
-      background: isToday ? AppColors.shadowColorLight : Colors.transparent,
-      borderColor: isToday ? AppColors.primaryColorLight : null,
-      textColor: AppColors.textColorLight,
+      background: isToday ? context.colors.tint : Colors.transparent,
+      borderColor: isToday ? context.colors.primary : null,
+      textColor: context.colors.text,
       bold: isToday,
     );
   }

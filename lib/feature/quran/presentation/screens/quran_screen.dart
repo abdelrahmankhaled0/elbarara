@@ -1,6 +1,6 @@
 import 'package:elbarara/core/router/app_navigation.dart';
 import 'package:elbarara/core/router/app_routes.dart';
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/empty_message.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -101,7 +101,7 @@ class QuranScreen extends StatelessWidget {
     }
     if (cubit.surahs.isEmpty) {
       return Center(
-        child: CircularProgressIndicator(color: AppColors.primaryColorLight),
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
     }
     final query = cubit.searchController.text.trim();
@@ -124,7 +124,7 @@ class QuranScreen extends StatelessWidget {
               Gap(8.h),
             ],
             if (ayatResults != null) ...[
-              _sectionTitle("نتائج الآيات"),
+              _sectionTitle(context, "نتائج الآيات"),
               if (ayatResults.isEmpty)
                 const EmptyMessage(
                   message: "مفيش نتائج. البحث في نص الآيات بيحتاج الكلمة بالتشكيل، أو جرّب كلمة بالإنجليزي",
@@ -142,7 +142,7 @@ class QuranScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              _sectionTitle("السور"),
+              _sectionTitle(context, "السور"),
             ],
             if (cubit.filteredSurahs.isEmpty)
               const EmptyMessage(message: "مفيش سورة بالاسم ده"),
@@ -189,7 +189,7 @@ class QuranScreen extends StatelessWidget {
     final reciters = cubit.reciters;
     if (reciters == null) {
       return Center(
-        child: CircularProgressIndicator(color: AppColors.primaryColorLight),
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
     }
     return ListView(
@@ -202,7 +202,7 @@ class QuranScreen extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 12.sp,
-              color: AppColors.lightColorLight,
+              color: context.colors.muted,
             ),
           ),
         ),
@@ -216,7 +216,7 @@ class QuranScreen extends StatelessWidget {
     );
   }
 
-  Widget _sectionTitle(String title) {
+  Widget _sectionTitle(BuildContext context, String title) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 8.h),
       child: Text(
@@ -225,7 +225,7 @@ class QuranScreen extends StatelessWidget {
           fontFamily: AppFonts.cairoFont,
           fontSize: 14.sp,
           fontWeight: FontWeight.w800,
-          color: AppColors.textColorLight,
+          color: context.colors.text,
         ),
       ),
     );
@@ -250,15 +250,12 @@ class _SearchAyatTile extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: AppColors.shadowColorLight,
+          color: context.colors.tint,
           borderRadius: BorderRadius.circular(16.r),
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.manage_search_rounded,
-              color: AppColors.primaryColorLight,
-            ),
+            Icon(Icons.manage_search_rounded, color: context.colors.primary),
             Gap(8.w),
             Expanded(
               child: Text(
@@ -267,7 +264,7 @@ class _SearchAyatTile extends StatelessWidget {
                   fontFamily: AppFonts.cairoFont,
                   fontSize: 13.sp,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
             ),
@@ -277,7 +274,7 @@ class _SearchAyatTile extends StatelessWidget {
                 height: 16.r,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: AppColors.primaryColorLight,
+                  color: context.colors.primary,
                 ),
               ),
           ],

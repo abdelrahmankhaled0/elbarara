@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/quran_verse.dart';
@@ -55,9 +55,7 @@ class _MushafAyatTextState extends State<MushafAyatText> {
           recognizer: recognizer,
           style: isHighlighted
               ? TextStyle(
-                  backgroundColor: AppColors.goldColorLight.withValues(
-                    alpha: 0.25,
-                  ),
+                  backgroundColor: context.colors.gold.withValues(alpha: 0.25),
                 )
               : null,
         ),
@@ -70,7 +68,7 @@ class _MushafAyatTextState extends State<MushafAyatText> {
         fontFamily: AppFonts.amiriFont,
         fontSize: 21.sp,
         height: 2.1,
-        color: AppColors.textColorLight,
+        color: context.colors.text,
       ),
     );
   }

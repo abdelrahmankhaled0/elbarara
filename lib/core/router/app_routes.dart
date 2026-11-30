@@ -1,5 +1,9 @@
 import 'package:elbarara/core/injection/injection.dart';
+import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
+import 'package:elbarara/feature/azkar/presentation/cubit/azkar_cubit.dart';
 import 'package:elbarara/feature/azkar/presentation/screens/azkar_screen.dart';
+import 'package:elbarara/feature/azkar/presentation/screens/hadith_reader_screen.dart';
+import 'package:elbarara/feature/home/data/models/random_hadith/response/random_hadith_response/hadith.dart';
 import 'package:elbarara/feature/home/data/repo/home_repo.dart';
 import 'package:elbarara/feature/home/presentation/cubit/home_cubit.dart';
 import 'package:elbarara/feature/home/presentation/screens/home_screen.dart';
@@ -57,6 +61,7 @@ class AppRoutes {
   static const String islamicNames = "/islamic-names";
   static const String hijriCalendar = "/hijri-calendar";
   static const String ramadan = "/ramadan";
+  static const String hadithReader = "/hadith-reader";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -129,6 +134,12 @@ class AppRoutes {
           child: const RamadanScreen(),
         ),
       ),
+      // الـ extra لازم يبقى Hadith
+      GoRoute(
+        path: hadithReader,
+        builder: (context, state) =>
+            HadithReaderScreen(hadith: state.extra as Hadith),
+      ),
       GoRoute(
         path: mutashabihat,
         builder: (context, state) => BlocProvider(
@@ -182,7 +193,12 @@ class AppRoutes {
             routes: [
               GoRoute(
                 path: azkar,
-                builder: (context, state) => AzkarScreen(),
+                builder: (context, state) => BlocProvider(
+                  create: (context) =>
+                      AzkarCubit(azkarRepo: Injection.getIt<AzkarRepo>())
+                        ..getDuas(),
+                  child: AzkarScreen(),
+                ),
                 routes: [],
               ),
             ],

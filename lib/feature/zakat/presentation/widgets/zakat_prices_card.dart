@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/zakat/data/models/zakat_prices/response/zakat_prices_response/zakat_prices_data.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
@@ -56,7 +56,7 @@ class _PriceItem extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppFonts.cairoFont,
             fontSize: 11.sp,
-            color: AppColors.textOnCard,
+            color: context.colors.onCard,
           ),
         ),
         Text(
@@ -65,7 +65,7 @@ class _PriceItem extends StatelessWidget {
             fontFamily: AppFonts.cairoFont,
             fontSize: 16.sp,
             fontWeight: FontWeight.w800,
-            color: AppColors.goldColorLight,
+            color: context.colors.gold,
           ),
         ),
       ],

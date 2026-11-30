@@ -7,6 +7,7 @@ import 'package:elbarara/core/services/notification_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_ul_husna_repo.dart';
+import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
 import 'package:elbarara/feature/hijri_calendar/data/repo/hijri_calendar_repo.dart';
 import 'package:elbarara/feature/home/data/repo/home_repo.dart';
 import 'package:elbarara/feature/islamic_names/data/repo/islamic_names_repo.dart';
@@ -98,6 +99,9 @@ class Injection {
     );
     getIt.registerLazySingleton<HijriCalendarRepo>(
       () => HijriCalendarRepo(webService: getIt<WebService>()),
+    );
+    getIt.registerLazySingleton<AzkarRepo>(
+      () => AzkarRepo(webService: getIt<WebService>()),
     );
   }
 }

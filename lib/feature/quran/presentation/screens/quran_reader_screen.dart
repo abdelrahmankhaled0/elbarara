@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/core/widgets/segmented_tabs.dart';
@@ -127,7 +127,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                             ),
                             icon: Icon(
                               Icons.headphones_rounded,
-                              color: AppColors.primaryColorLight,
+                              color: context.colors.primary,
                             ),
                           ),
                   ),
@@ -158,7 +158,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     }
     if (cubit.groups.isEmpty) {
       return Center(
-        child: CircularProgressIndicator(color: AppColors.primaryColorLight),
+        child: CircularProgressIndicator(color: context.colors.primary),
       );
     }
     // بنعيد الرسم لما الآية اللي بتتقري تتغير عشان تتلوّن

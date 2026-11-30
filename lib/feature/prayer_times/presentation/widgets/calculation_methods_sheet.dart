@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/utils/prayer_methods.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
@@ -16,7 +16,7 @@ void showCalculationMethodsSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.bgColorLight,
+    backgroundColor: context.colors.bg,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
     ),
@@ -67,7 +67,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                 width: 40.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: AppColors.borderColorLight,
+                  color: context.colors.border,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
@@ -79,7 +79,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textColorLight,
+                color: context.colors.text,
               ),
             ),
             Text(
@@ -87,7 +87,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 12.sp,
-                color: AppColors.lightColorLight,
+                color: context.colors.muted,
               ),
             ),
             Gap(12.h),
@@ -101,7 +101,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                   if (methods == null) {
                     return Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.primaryColorLight,
+                        color: context.colors.primary,
                       ),
                     );
                   }
@@ -120,13 +120,13 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                           padding: EdgeInsets.all(14.r),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? AppColors.shadowColorLight
-                                : AppColors.cardColorLight,
+                                ? context.colors.tint
+                                : context.colors.card,
                             borderRadius: BorderRadius.circular(20.r),
                             border: Border.all(
                               color: isSelected
-                                  ? AppColors.goldColorLight
-                                  : AppColors.borderColorLight,
+                                  ? context.colors.gold
+                                  : context.colors.border,
                             ),
                           ),
                           child: Row(
@@ -141,7 +141,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                                         fontFamily: AppFonts.cairoFont,
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: AppColors.textColorLight,
+                                        color: context.colors.text,
                                       ),
                                     ),
                                     Text(
@@ -149,7 +149,7 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                                       style: TextStyle(
                                         fontFamily: AppFonts.cairoFont,
                                         fontSize: 11.sp,
-                                        color: AppColors.lightColorLight,
+                                        color: context.colors.muted,
                                       ),
                                     ),
                                   ],
@@ -161,12 +161,12 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: isSelected
-                                      ? AppColors.goldColorLight
+                                      ? context.colors.gold
                                       : Colors.transparent,
                                   border: Border.all(
                                     color: isSelected
-                                        ? AppColors.goldColorLight
-                                        : AppColors.borderColorLight,
+                                        ? context.colors.gold
+                                        : context.colors.border,
                                     width: 2,
                                   ),
                                 ),
@@ -201,9 +201,9 @@ class _CalculationMethodsSheetState extends State<CalculationMethodsSheet> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.primaryColorLight,
+                      context.colors.primary,
                       const Color(0XFF1B6E47),
-                      AppColors.goldColorLight,
+                      context.colors.gold,
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20.r),

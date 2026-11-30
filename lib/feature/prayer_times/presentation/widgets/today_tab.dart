@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/next_prayer.dart';
 import 'package:elbarara/feature/home/presentation/widgets/format_prayer_time.dart';
 import 'package:elbarara/feature/prayer_times/presentation/cubit/prayer_times_cubit.dart';
@@ -96,9 +96,9 @@ class _TodayTabState extends State<TodayTab> {
           Container(
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
-              color: AppColors.cardColorLight,
+              color: context.colors.card,
               borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(color: AppColors.borderColorLight),
+              border: Border.all(color: context.colors.border),
             ),
             child: Column(
               children: [
@@ -108,7 +108,7 @@ class _TodayTabState extends State<TodayTab> {
                       height: 1,
                       indent: 12.w,
                       endIndent: 12.w,
-                      color: AppColors.borderColorLight,
+                      color: context.colors.border,
                     ),
                   PrayerTimeRow(
                     name: rows[i].name,

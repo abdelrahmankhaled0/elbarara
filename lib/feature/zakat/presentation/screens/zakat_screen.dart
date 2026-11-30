@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_constants.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
@@ -118,7 +118,7 @@ class ZakatScreen extends StatelessWidget {
                             height: 48.h,
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primaryColorLight,
+                                backgroundColor: context.colors.primary,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16.r),
                                 ),
@@ -144,7 +144,7 @@ class ZakatScreen extends StatelessWidget {
                                         fontFamily: AppFonts.cairoFont,
                                         fontSize: 15.sp,
                                         fontWeight: FontWeight.w800,
-                                        color: AppColors.textOnCard,
+                                        color: context.colors.onCard,
                                       ),
                                     ),
                             ),

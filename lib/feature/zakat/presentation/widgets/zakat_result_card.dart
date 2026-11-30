@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/format_money.dart';
 import 'package:elbarara/feature/zakat/presentation/widgets/zakat_gradient_card.dart';
@@ -28,7 +28,7 @@ class ZakatResultCard extends StatelessWidget {
               fontFamily: AppFonts.cairoFont,
               fontSize: 14.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.textOnCard,
+              color: context.colors.onCard,
             ),
           ),
           Text(
@@ -37,7 +37,7 @@ class ZakatResultCard extends StatelessWidget {
               fontFamily: AppFonts.cairoFont,
               fontSize: 30.sp,
               fontWeight: FontWeight.w800,
-              color: AppColors.goldColorLight,
+              color: context.colors.gold,
             ),
           ),
           Text(
@@ -45,7 +45,7 @@ class ZakatResultCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppFonts.cairoFont,
               fontSize: 11.sp,
-              color: AppColors.textOnCard,
+              color: context.colors.onCard,
             ),
           ),
         ],

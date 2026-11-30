@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/app_card.dart';
 import 'package:elbarara/feature/hijri_calendar/data/models/islamic_events/response/islamic_events_response/islamic_event.dart';
@@ -48,7 +48,7 @@ class UpcomingEventsCard extends StatelessWidget {
                     width: 8.r,
                     height: 8.r,
                     decoration: BoxDecoration(
-                      color: AppColors.goldColorLight,
+                      color: context.colors.gold,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -60,7 +60,7 @@ class UpcomingEventsCard extends StatelessWidget {
                         fontFamily: AppFonts.cairoFont,
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textColorLight,
+                        color: context.colors.text,
                       ),
                     ),
                   ),
@@ -70,20 +70,20 @@ class UpcomingEventsCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.primaryColorLight,
+                      color: context.colors.primary,
                     ),
                   ),
                 ],
               ),
             ),
           if (crescentDates.isNotEmpty) ...[
-            Divider(color: AppColors.borderColorLight),
+            Divider(color: context.colors.border),
             Row(
               children: [
                 Icon(
                   Icons.nightlight_round,
                   size: 16.sp,
-                  color: AppColors.goldColorLight,
+                  color: context.colors.gold,
                 ),
                 Gap(6.w),
                 Text(
@@ -91,7 +91,7 @@ class UpcomingEventsCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
                 Expanded(
@@ -101,7 +101,7 @@ class UpcomingEventsCard extends StatelessWidget {
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textColorLight,
+                      color: context.colors.text,
                     ),
                   ),
                 ),

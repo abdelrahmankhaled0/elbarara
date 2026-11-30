@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +18,7 @@ class EmptyMessage extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppFonts.cairoFont,
             fontSize: 13.sp,
-            color: AppColors.lightColorLight,
+            color: context.colors.muted,
           ),
         ),
       ),

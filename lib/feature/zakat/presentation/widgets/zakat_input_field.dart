@@ -1,4 +1,4 @@
-import 'package:elbarara/core/utils/app_colors.dart';
+import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gap/flutter_gap.dart';
@@ -24,9 +24,9 @@ class ZakatInputField extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 8.h),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
-        color: AppColors.cardColorLight,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.borderColorLight),
+        border: Border.all(color: context.colors.border),
       ),
       child: Row(
         children: [
@@ -40,7 +40,7 @@ class ZakatInputField extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.lightColorLight,
+                    color: context.colors.muted,
                   ),
                 ),
                 TextField(
@@ -56,7 +56,7 @@ class ZakatInputField extends StatelessWidget {
                     fontFamily: AppFonts.cairoFont,
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textColorLight,
+                    color: context.colors.text,
                   ),
                   decoration: InputDecoration(
                     isDense: true,
@@ -66,7 +66,7 @@ class ZakatInputField extends StatelessWidget {
                     suffixStyle: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 12.sp,
-                      color: AppColors.lightColorLight,
+                      color: context.colors.muted,
                     ),
                   ),
                 ),
@@ -78,10 +78,10 @@ class ZakatInputField extends StatelessWidget {
             width: 28.r,
             height: 28.r,
             decoration: BoxDecoration(
-              color: AppColors.shadowColorLight,
+              color: context.colors.tint,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 16.sp, color: AppColors.primaryColorLight),
+            child: Icon(icon, size: 16.sp, color: context.colors.primary),
           ),
         ],
       ),
