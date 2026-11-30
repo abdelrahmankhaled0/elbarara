@@ -4,7 +4,9 @@ import 'package:elbarara/core/services/audio_player_service.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 // الـ ViewModel بتاع تشغيل التلاوة، متوفر في الأبلكيشن كله (معمول في main.dart)
@@ -37,6 +39,22 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
   bool get isPlaying => player.playing;
   Stream<Duration> get positionStream => player.positionStream;
   Stream<Duration?> get durationStream => player.durationStream;
+
+  // البيانات اللي بتظهر في الإشعار وشاشة القفل
+  MediaItem _mediaItem({
+    required int surah,
+    required String surahName,
+    int? ayah,
+  }) {
+    return MediaItem(
+      id: ayah == null ? "surah-$surah" : "ayah-$surah-$ayah",
+      title: ayah == null
+          ? "سورة $surahName"
+          : "سورة $surahName · الآية ${toArabicDigits(ayah.toString())}",
+      artist: reciterName ?? "",
+      album: "القرآن الكريم",
+    );
+  }
 
   void _onPlayerStateChanged(PlayerState playerState) {
     if (!isActive) return;
@@ -80,7 +98,12 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
       final audio = await quranRepo.getSurahAudio(surah);
       isAyahMode = false;
       currentAyah = null;
-      await player.setUrl(audio.data!.fullSurahAudio!);
+      await player.setAudioSource(
+        AudioSource.uri(
+          Uri.parse(audio.data!.fullSurahAudio!),
+          tag: _mediaItem(surah: surah, surahName: surahName),
+        ),
+      );
       player.play();
     } on Exception catch (e) {
       _fail(e);
@@ -101,7 +124,12 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
       if (ayahs.isEmpty) {
         // بعض القرّاء مفيش لهم ملفات آية آية، فنشغّل السورة كلها
         isAyahMode = false;
-        await player.setUrl(audio.data!.fullSurahAudio!);
+        await player.setAudioSource(
+          AudioSource.uri(
+            Uri.parse(audio.data!.fullSurahAudio!),
+            tag: _mediaItem(surah: surah, surahName: surahName),
+          ),
+        );
         player.play();
         return;
       }
@@ -115,7 +143,17 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
           : _playlistAyahs.indexOf(startAyah).clamp(0, ayahs.length - 1);
       await player.setAudioSources(
         ayahs
-            .map((item) => AudioSource.uri(Uri.parse(item.audioUrl!)))
+            .map(
+              (item) => AudioSource.uri(
+                Uri.parse(item.audioUrl!),
+                // كل آية ليها عنوانها في الإشعار (وأزرار التالي/السابق بتنقل بين الآيات)
+                tag: _mediaItem(
+                  surah: surah,
+                  surahName: surahName,
+                  ayah: item.ayah,
+                ),
+              ),
+            )
             .toList(),
         initialIndex: startIndex,
       );

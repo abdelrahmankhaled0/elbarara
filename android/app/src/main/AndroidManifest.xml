@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- الإنترنت: من غيرها نسخة الـ release مش هتقدر تكلم الـ API -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- الموقع: عشان نحسب مواقيت الصلاة واتجاه القبلة لمكان المستخدم -->
@@ -7,6 +8,10 @@
     <!-- إشعارات الأذان: إعادة الجدولة بعد إعادة تشغيل الموبايل + التوقيت بالظبط -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- التلاوة في الخلفية: الصوت يكمّل والأبلكيشن مقفول + التحكم من الإشعار وشاشة القفل -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <application
         android:label="بَرَرَة"
         android:name="${applicationName}"
@@ -38,6 +43,20 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- just_audio_background: خدمة تشغيل التلاوة في الخلفية وأزرار السماعة -->
+        <service android:name="com.ryanheise.audioservice.AudioService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true" tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <receiver android:name="com.ryanheise.audioservice.MediaButtonReceiver"
+            android:exported="true" tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
         <!-- flutter_local_notifications: بيعرض الإشعارات المجدولة ويعيد جدولتها بعد الـ reboot -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
