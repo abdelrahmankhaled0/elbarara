@@ -43,6 +43,8 @@ azkar and hadith, Hijri calendar, zakat calculator and the 99 Names of Allah.
 | **Zakat** | Live gold and silver prices, nisab check, wealth zakat, agricultural zakat (ushr) and an educational guide. |
 | **Names** | The 99 Names of Allah with a reflection sheet, and a directory of Islamic names with origin and meaning. |
 
+**Offline:** every screen that was opened before keeps working without internet (last saved data, up to 60 MB, with an "offline" banner), today's prayer times are taken from the saved month, and any surah can be **downloaded** with the button next to it to listen without internet. Downloads and saved data are managed from *التحميلات والتخزين* in the More tab.
+
 Also: full **RTL** layout, Arabic and English localization, persisted light/dark theme, and skeleton loading states.
 
 ## Tech stack
@@ -55,7 +57,7 @@ Also: full **RTL** layout, Arabic and English localization, persisted light/dark
 | Navigation | `go_router` |
 | Localization | `easy_localization`, `intl` |
 | Device services | `geolocator`, `geocoding`, `flutter_compass`, `just_audio`, `audio_service`, `flutter_local_notifications`, `timezone` |
-| Storage | `shared_preferences` |
+| Storage | `shared_preferences`, `path_provider` (offline cache and audio downloads) |
 | UI | `flutter_screenutil`, `skeletonizer`, `smooth_page_indicator`, `font_awesome_flutter` |
 | Typography | Cairo (UI), Amiri (Quran, hadith, duas), Aref Ruqaa (brand) |
 

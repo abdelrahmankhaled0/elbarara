@@ -6,6 +6,7 @@ import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_states.dart';
 import 'package:elbarara/feature/more/presentation/widgets/adhan_notifications_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/more_zakat_card.dart';
+import 'package:elbarara/feature/more/presentation/widgets/storage_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/theme_toggle_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/tool_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -133,6 +134,10 @@ class MoreScreen extends StatelessWidget {
                       // يمكن المستخدم غيّر حاجة هناك
                       cubit.refreshAdhan();
                     },
+                  ),
+                  Gap(10.h),
+                  StorageCard(
+                    onTap: () => AppNavigation.push(context, AppRoutes.storage),
                   ),
                   Gap(10.h),
                   const ThemeToggleCard(),

@@ -30,6 +30,25 @@ class QuranIndexCubit extends Cubit<QuranIndexStates> {
   String surahName(int number) =>
       surahs.where((s) => s.number == number).firstOrNull?.nameArabic ?? "";
 
+  // ---------------- تحميل التلاوة ----------------
+  bool isSurahDownloaded(int surah) => quranRepo.isSurahDownloaded(surah);
+  double? surahDownloadProgress(int surah) =>
+      quranRepo.surahDownloadProgress(surah);
+  // بيتغير مع كل تقدّم في التحميل (عشان الزرار يتحدّث)
+  Listenable get downloads => quranRepo.audioDownloadService;
+
+  Future<void> downloadSurah(int surah) async {
+    try {
+      await quranRepo.downloadSurahAudio(surah);
+    } on Exception catch (_) {
+      emit(QuranIndexDownloadErrorState());
+    }
+  }
+
+  void cancelSurahDownload(int surah) => quranRepo.cancelSurahDownload(surah);
+
+  Future<void> deleteSurahAudio(int surah) => quranRepo.deleteSurahAudio(surah);
+
   void changeTab(int index) {
     currentTab = index;
     emit(QuranIndexChangeTabState());

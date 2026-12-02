@@ -6,6 +6,7 @@ import 'package:elbarara/core/widgets/empty_message.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/core/widgets/segmented_tabs.dart';
 import 'package:elbarara/feature/quran/data/juz_starts.dart';
+import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surah_info.dart';
 import 'package:elbarara/feature/quran/data/quran_reader_args.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_states.dart';
@@ -18,6 +19,7 @@ import 'package:elbarara/feature/quran/presentation/widgets/quran_mini_player.da
 import 'package:elbarara/feature/quran/presentation/widgets/quran_search_field.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/reciter_card.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/surah_card.dart';
+import 'package:elbarara/feature/quran/presentation/widgets/surah_download_button.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,12 +35,64 @@ class QuranScreen extends StatelessWidget {
     cubit.refreshLastRead();
   }
 
+  Future<void> _confirmDelete(BuildContext context, SurahInfo surah) async {
+    final cubit = QuranIndexCubit.get(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          "حذف سورة ${surah.nameArabic ?? ""}؟",
+          style: TextStyle(
+            fontFamily: AppFonts.cairoFont,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        content: Text(
+          "هتتمسح من الموبايل ومش هتشتغل من غير نت",
+          style: TextStyle(fontFamily: AppFonts.cairoFont),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              "إلغاء",
+              style: TextStyle(fontFamily: AppFonts.cairoFont),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(
+              "حذف",
+              style: TextStyle(
+                fontFamily: AppFonts.cairoFont,
+                color: Colors.red,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await cubit.deleteSurahAudio(surah.number!);
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = QuranIndexCubit.get(context);
     return Scaffold(
       body: SafeArea(
-        child: BlocBuilder<QuranIndexCubit, QuranIndexStates>(
+        child: BlocConsumer<QuranIndexCubit, QuranIndexStates>(
+          listener: (context, state) {
+            if (state is QuranIndexDownloadErrorState) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    "تعذّر تحميل السورة، تأكد من الإنترنت",
+                    style: TextStyle(fontFamily: AppFonts.cairoFont),
+                  ),
+                ),
+              );
+            }
+          },
           builder: (context, state) {
             final lastRead = cubit.lastRead;
             return Column(
@@ -157,6 +211,16 @@ class QuranScreen extends StatelessWidget {
                     _openReader(context, QuranReaderArgs.surah(surah.number!)),
                 onPlayTap: () =>
                     audio.playSurah(surah.number!, surah.nameArabic ?? ""),
+                downloadButton: ListenableBuilder(
+                  listenable: cubit.downloads,
+                  builder: (context, _) => SurahDownloadButton(
+                    isDownloaded: cubit.isSurahDownloaded(surah.number!),
+                    progress: cubit.surahDownloadProgress(surah.number!),
+                    onDownload: () => cubit.downloadSurah(surah.number!),
+                    onCancel: () => cubit.cancelSurahDownload(surah.number!),
+                    onDelete: () => _confirmDelete(context, surah),
+                  ),
+                ),
               ),
           ],
         );

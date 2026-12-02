@@ -2,6 +2,7 @@ import 'package:elbarara/core/services/adhan_scheduler_service.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
+import 'package:elbarara/core/utils/today_prayer_times.dart';
 import 'package:elbarara/core/utils/app_constants.dart';
 import 'package:elbarara/core/utils/prayer_methods.dart';
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
@@ -47,12 +48,12 @@ class HomeRepo {
 
   Future<PrayerTimesResponse> getPrayerTimes() async {
     final location = userSettingsService.location;
-    final response = await webService.getPrayerTimes(
+    return fetchTodayPrayerTimes(
+      webService,
       lat: location.latitude,
       lng: location.longitude,
       method: userSettingsService.prayerMethod,
     );
-    return response;
   }
 
   Future<RandomAyahResponse> getRandomAyah() async {

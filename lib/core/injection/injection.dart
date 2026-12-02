@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:elbarara/core/services/adhan_scheduler_service.dart';
+import 'package:elbarara/core/services/audio_download_service.dart';
 import 'package:elbarara/core/services/audio_player_service.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/location_service.dart';
 import 'package:elbarara/core/services/notification_service.dart';
+import 'package:elbarara/core/services/offline_cache_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_ul_husna_repo.dart';
@@ -37,7 +39,24 @@ class Injection {
         locationService: getIt<LocationService>(),
       ),
     );
-    getIt.registerLazySingleton<Dio>(() => Dio());
+    // الحفظ للأوفلاين وتحميلات التلاوة محتاجين يقروا الملفات قبل أول طلب
+    final offlineCacheService = OfflineCacheService();
+    final audioDownloadService = AudioDownloadService();
+    await Future.wait([
+      offlineCacheService.init(),
+      audioDownloadService.init(),
+    ]);
+    getIt.registerSingleton<OfflineCacheService>(offlineCacheService);
+    getIt.registerSingleton<AudioDownloadService>(audioDownloadService);
+    getIt.registerLazySingleton<Dio>(
+      () => Dio(
+        BaseOptions(
+          // من غير نت الطلب يفشل بسرعة ونرجع للمحفوظ
+          connectTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 30),
+        ),
+      )..interceptors.add(offlineCacheService.interceptor),
+    );
     getIt.registerLazySingleton<WebService>(() => WebService(getIt<Dio>()));
     getIt.registerLazySingleton<NotificationService>(
       () => NotificationService(),
@@ -65,6 +84,7 @@ class Injection {
       () => QuranRepo(
         webService: getIt<WebService>(),
         userSettingsService: getIt<UserSettingsService>(),
+        audioDownloadService: getIt<AudioDownloadService>(),
       ),
     );
     getIt.registerLazySingleton<MutashabihatRepo>(
