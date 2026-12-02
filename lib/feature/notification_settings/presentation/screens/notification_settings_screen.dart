@@ -211,90 +211,124 @@ class NotificationSettingsScreen extends StatelessWidget {
 
   Future<void> _showAddReminderDialog(BuildContext context) async {
     final cubit = NotificationSettingsCubit.get(context);
-    final controller = TextEditingController(text: "الصلاة على النبي ﷺ");
-    var time = const TimeOfDay(hour: 12, minute: 0);
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (dialogContext, setState) => AlertDialog(
-          backgroundColor: dialogContext.colors.bg,
-          title: Text(
-            "تذكير جديد",
-            style: TextStyle(
-              fontFamily: AppFonts.cairoFont,
-              fontWeight: FontWeight.w800,
-              color: dialogContext.colors.text,
+    final result = await showAddReminderDialog(context);
+    // null = المستخدم قفل الـ popup (إلغاء أو زرار الرجوع)
+    if (result == null) return;
+    await cubit.addCustomReminder(title: result.title, time: result.time);
+  }
+}
+
+// بترجع null لو المستخدم قفل الـ popup (إلغاء أو زرار الرجوع)
+Future<({String title, TimeOfDay time})?> showAddReminderDialog(
+  BuildContext context,
+) {
+  return showDialog<({String title, TimeOfDay time})>(
+    context: context,
+    builder: (_) => const _AddReminderDialog(),
+  );
+}
+
+// popup إضافة تذكير: بيمسك الـ TextEditingController بتاعه ويقفله في dispose
+// (بعد ما الـ popup يتشال خالص) عشان ميحصلش crash لو اتقفل بزرار الرجوع
+class _AddReminderDialog extends StatefulWidget {
+  const _AddReminderDialog();
+
+  @override
+  State<_AddReminderDialog> createState() => _AddReminderDialogState();
+}
+
+class _AddReminderDialogState extends State<_AddReminderDialog> {
+  final _controller = TextEditingController(text: "الصلاة على النبي ﷺ");
+  var _time = const TimeOfDay(hour: 12, minute: 0);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await pickReminderTime(
+      context,
+      hour: _time.hour,
+      minute: _time.minute,
+    );
+    if (picked != null && mounted) setState(() => _time = picked);
+  }
+
+  void _save() {
+    final title = _controller.text.trim();
+    Navigator.pop(context, (
+      title: title.isEmpty ? "ذكر الله" : title,
+      time: _time,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: context.colors.bg,
+      title: Text(
+        "تذكير جديد",
+        style: TextStyle(
+          fontFamily: AppFonts.cairoFont,
+          fontWeight: FontWeight.w800,
+          color: context.colors.text,
+        ),
+      ),
+      // بيسكرول لو الكيبورد غطّى جزء منه
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _controller,
+              style: TextStyle(fontFamily: AppFonts.cairoFont),
+              decoration: InputDecoration(
+                labelText: "اسم التذكير",
+                labelStyle: TextStyle(fontFamily: AppFonts.cairoFont),
+              ),
             ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: controller,
-                style: TextStyle(fontFamily: AppFonts.cairoFont),
-                decoration: InputDecoration(
-                  labelText: "اسم التذكير",
-                  labelStyle: TextStyle(fontFamily: AppFonts.cairoFont),
+            Gap(12.h),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                Icons.schedule_outlined,
+                color: context.colors.primary,
+              ),
+              title: Text(
+                formatReminderTime(_time.hour, _time.minute),
+                style: TextStyle(
+                  fontFamily: AppFonts.cairoFont,
+                  fontWeight: FontWeight.w800,
+                  color: context.colors.primary,
                 ),
               ),
-              Gap(12.h),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  Icons.schedule_outlined,
-                  color: dialogContext.colors.primary,
-                ),
-                title: Text(
-                  formatReminderTime(time.hour, time.minute),
-                  style: TextStyle(
-                    fontFamily: AppFonts.cairoFont,
-                    fontWeight: FontWeight.w800,
-                    color: dialogContext.colors.primary,
-                  ),
-                ),
-                subtitle: Text(
-                  "اضغط لتغيير الوقت",
-                  style: TextStyle(fontFamily: AppFonts.cairoFont),
-                ),
-                onTap: () async {
-                  final picked = await pickReminderTime(
-                    dialogContext,
-                    hour: time.hour,
-                    minute: time.minute,
-                  );
-                  if (picked != null) setState(() => time = picked);
-                },
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text(
-                "إلغاء",
+              subtitle: Text(
+                "اضغط لتغيير الوقت",
                 style: TextStyle(fontFamily: AppFonts.cairoFont),
               ),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              style: FilledButton.styleFrom(
-                backgroundColor: dialogContext.colors.primary,
-              ),
-              child: Text(
-                "حفظ",
-                style: TextStyle(fontFamily: AppFonts.cairoFont),
-              ),
+              onTap: _pickTime,
             ),
           ],
         ),
       ),
-    );
-    final title = controller.text.trim();
-    controller.dispose();
-    if (saved != true) return;
-    await cubit.addCustomReminder(
-      title: title.isEmpty ? "ذكر الله" : title,
-      time: time,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(
+            "إلغاء",
+            style: TextStyle(fontFamily: AppFonts.cairoFont),
+          ),
+        ),
+        FilledButton(
+          onPressed: _save,
+          style: FilledButton.styleFrom(
+            backgroundColor: context.colors.primary,
+          ),
+          child: Text("حفظ", style: TextStyle(fontFamily: AppFonts.cairoFont)),
+        ),
+      ],
     );
   }
 }
