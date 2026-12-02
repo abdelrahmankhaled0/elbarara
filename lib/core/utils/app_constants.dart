@@ -21,6 +21,13 @@ class AppConstants {
   static const String lastReadKey = "last_read"; // "surah:ayah"
   static const String adhanEnabledKey = "adhan_notifications_enabled";
   static const String adhanPrayersKey = "adhan_notifications_prayers";
+  static const String adhanSoundKey = "adhan_sound_enabled";
+  // تذكير الأذكار: كل تذكير محفوظ كـ JSON (enabled + الوقت)
+  static const String morningAzkarKey = "azkar_reminder_morning";
+  static const String eveningAzkarKey = "azkar_reminder_evening";
+  static const String sleepAzkarKey = "azkar_reminder_sleep";
+  static const String afterPrayerAzkarKey = "azkar_reminder_after_prayer";
+  static const String customAzkarKey = "azkar_reminders_custom";
   static const String themeModeKey = "theme_mode";
   static const String onboardingSeenKey = "onboarding_seen";
 

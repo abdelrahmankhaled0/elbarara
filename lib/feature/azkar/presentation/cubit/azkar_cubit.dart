@@ -11,10 +11,31 @@ import 'package:material_ui/material_ui.dart';
 
 // الـ ViewModel بتاع تاب الأذكار (الأذكار والأدعية + مكتبة الأحاديث)
 class AzkarCubit extends Cubit<AzkarStates> {
-  AzkarCubit({required this.azkarRepo}) : super(AzkarInitialState());
+  AzkarCubit({required this.azkarRepo, this.pendingCategory})
+    : super(AzkarInitialState()) {
+    pendingCategory?.addListener(_openPendingCategory);
+    _openPendingCategory();
+  }
   static AzkarCubit get(BuildContext context) => BlocProvider.of(context);
 
   final AzkarRepo azkarRepo;
+  // لما المستخدم يدوس على إشعار أذكار (أذكار الصباح مثلًا) بنفتح القسم بتاعه
+  final ValueNotifier<String?>? pendingCategory;
+
+  void _openPendingCategory() {
+    final category = pendingCategory?.value;
+    if (category == null) return;
+    currentTab = 0;
+    selectCategory(category.isEmpty ? null : category);
+    // بنفضّيها بعد ما كل اللي سامعين يقروها
+    Future.microtask(() => pendingCategory?.value = null);
+  }
+
+  @override
+  Future<void> close() {
+    pendingCategory?.removeListener(_openPendingCategory);
+    return super.close();
+  }
 
   int currentTab = 0; // 0 = الأذكار والأدعية ، 1 = الأحاديث
 

@@ -12,7 +12,6 @@ class MoreCubit extends Cubit<MoreStates> {
 
   ZakatPricesData? prices;
   bool get isAdhanEnabled => moreRepo.isAdhanEnabled;
-  Set<String> get enabledPrayers => moreRepo.enabledPrayers;
 
   Future<void> getPrices() async {
     try {
@@ -29,8 +28,5 @@ class MoreCubit extends Cubit<MoreStates> {
     emit(success ? MoreAdhanChangedState() : MoreAdhanPermissionDeniedState());
   }
 
-  Future<void> togglePrayer(String prayerKey, bool enabled) async {
-    await moreRepo.setPrayerEnabled(prayerKey, enabled);
-    emit(MoreAdhanChangedState());
-  }
+  void refreshAdhan() => emit(MoreAdhanChangedState());
 }

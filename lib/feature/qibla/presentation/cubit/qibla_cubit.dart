@@ -11,6 +11,8 @@ class QiblaCubit extends Cubit<QiblaStates> {
 
   String get cityName => qiblaRepo.cityName;
 
+  Future<double> getMagneticDeclination() => qiblaRepo.getMagneticDeclination();
+
   Future<void> getQibla() async {
     emit(QiblaGetDirectionLoadingState());
     try {

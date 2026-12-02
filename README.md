@@ -34,11 +34,11 @@ azkar and hadith, Hijri calendar, zakat calculator and the 99 Names of Allah.
 | Module | What it does |
 | --- | --- |
 | **Home** | Hijri date and moon phase, next-prayer countdown, and a daily ayah, hadith, dua and Name of Allah with quick actions. |
-| **Quran** | 114 surahs (Makki/Madani, ayah count, revelation order), Juz and reciters, full-text search, Mushaf page mode and verse-by-verse study mode, surah and ayah audio with a persistent mini player. |
+| **Quran** | 114 surahs (Makki/Madani, ayah count, revelation order), Juz and reciters, full-text search, Mushaf page mode and verse-by-verse study mode, surah and ayah audio with a persistent mini player, auto-play of the next surah, and full lock-screen / notification controls (play/pause, next/previous surah, ±10s, seek bar). |
 | **Ayah tools** | Switchable tafsir books, word-by-word root and morphology, and **mutashabihat** comparison with the differing words highlighted. |
 | **Azkar & Hadith** | Duas by category with a repetition counter ring, hadith collections, search, and a reader that styles the chain of narration (sanad). |
-| **Prayer times** | Location-based times, selectable calculation methods, monthly and Ramadan timetables, and scheduled **adhan notifications**. |
-| **Qibla** | Live compass using device sensors and GPS, with the distance to Makkah. |
+| **Prayer times** | Location-based times, selectable calculation methods, monthly and Ramadan timetables, scheduled **adhan notifications** with an optional full adhan sound, and **azkar reminders** (morning, evening, sleep, after each prayer with a chosen delay, and custom reminders at any time of day) — all managed from a settings screen. |
+| **Qibla** | Live compass with smoothing and true-north correction: turn the phone until the Kaaba reaches the fixed pointer. Works offline and shows a calibration hint when the sensor needs it. |
 | **Hijri calendar** | Month grid, Islamic events, moon phases, upcoming new moons, and a Hijri ⇄ Gregorian converter. |
 | **Zakat** | Live gold and silver prices, nisab check, wealth zakat, agricultural zakat (ushr) and an educational guide. |
 | **Names** | The 99 Names of Allah with a reflection sheet, and a directory of Islamic names with origin and meaning. |
@@ -54,7 +54,7 @@ Also: full **RTL** layout, Arabic and English localization, persisted light/dark
 | Dependency injection | `get_it` |
 | Navigation | `go_router` |
 | Localization | `easy_localization`, `intl` |
-| Device services | `geolocator`, `geocoding`, `flutter_compass`, `just_audio`, `flutter_local_notifications`, `timezone` |
+| Device services | `geolocator`, `geocoding`, `flutter_compass`, `just_audio`, `audio_service`, `flutter_local_notifications`, `timezone` |
 | Storage | `shared_preferences` |
 | UI | `flutter_screenutil`, `skeletonizer`, `smooth_page_indicator`, `font_awesome_flutter` |
 | Typography | Cairo (UI), Amiri (Quran, hadith, duas), Aref Ruqaa (brand) |
@@ -107,6 +107,14 @@ dart run build_runner build --delete-conflicting-outputs
 
 Internet, fine/coarse location (prayer times and Qibla), exact alarms and boot completed
 (adhan reminders), and foreground media playback (Quran audio).
+
+### Adhan sound
+
+To play the full adhan with the notification, put the recording you want at
+`android/app/src/main/res/raw/adhan.mp3` (the file name must be exactly `adhan`)
+and rebuild. If the file is missing, adhan notifications fall back to the default
+notification sound and the "تشغيل صوت الأذان" option is hidden. Use a recording
+you have the rights to distribute. On iOS the default notification sound is used.
 
 ## Author
 

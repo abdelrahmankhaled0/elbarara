@@ -1,4 +1,6 @@
 import 'package:elbarara/core/injection/injection.dart';
+import 'package:elbarara/core/services/adhan_scheduler_service.dart';
+import 'package:elbarara/core/services/notification_service.dart';
 import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
 import 'package:elbarara/feature/azkar/presentation/cubit/azkar_cubit.dart';
 import 'package:elbarara/feature/azkar/presentation/screens/azkar_screen.dart';
@@ -22,6 +24,8 @@ import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
 import 'package:elbarara/feature/more/presentation/screens/more_screen.dart';
 import 'package:elbarara/feature/prayer_times/presentation/screens/ramadan_screen.dart';
 import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
+import 'package:elbarara/feature/notification_settings/presentation/cubit/notification_settings_cubit.dart';
+import 'package:elbarara/feature/notification_settings/presentation/screens/notification_settings_screen.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/cubit/mutashabihat_cubit.dart';
 import 'package:elbarara/feature/mutashabihat/presentation/screens/mutashabihat_screen.dart';
 import 'package:elbarara/feature/onboarding/screens/onboarding_screen.dart';
@@ -62,6 +66,7 @@ class AppRoutes {
   static const String hijriCalendar = "/hijri-calendar";
   static const String ramadan = "/ramadan";
   static const String hadithReader = "/hadith-reader";
+  static const String notificationSettings = "/notification-settings";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -134,6 +139,15 @@ class AppRoutes {
           child: const RamadanScreen(),
         ),
       ),
+      GoRoute(
+        path: notificationSettings,
+        builder: (context, state) => BlocProvider(
+          create: (context) => NotificationSettingsCubit(
+            scheduler: Injection.getIt<AdhanSchedulerService>(),
+          )..init(),
+          child: const NotificationSettingsScreen(),
+        ),
+      ),
       // الـ extra لازم يبقى Hadith
       GoRoute(
         path: hadithReader,
@@ -194,9 +208,11 @@ class AppRoutes {
               GoRoute(
                 path: azkar,
                 builder: (context, state) => BlocProvider(
-                  create: (context) =>
-                      AzkarCubit(azkarRepo: Injection.getIt<AzkarRepo>())
-                        ..getDuas(),
+                  create: (context) => AzkarCubit(
+                    azkarRepo: Injection.getIt<AzkarRepo>(),
+                    pendingCategory: Injection.getIt<NotificationService>()
+                        .pendingAzkarCategory,
+                  )..getDuas(),
                   child: AzkarScreen(),
                 ),
                 routes: [],
