@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:elbarara/core/services/audio_download_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/feature/mutashabihat/data/models/ayah_mutashabihat/response/ayah_mutashabihat_response/ayah_mutashabihat_response.dart';
@@ -15,7 +18,13 @@ class QuranRepo {
   final WebService webService;
   final UserSettingsService userSettingsService;
 
-  QuranRepo({required this.webService, required this.userSettingsService});
+  final AudioDownloadService audioDownloadService;
+
+  QuranRepo({
+    required this.webService,
+    required this.userSettingsService,
+    required this.audioDownloadService,
+  });
 
   // كاش في الذاكرة: فهرس السور والقرّاء مش بيتغيروا، فمش لازم نطلبهم كل مرة
   List<SurahInfo>? _surahsCache;
@@ -53,6 +62,35 @@ class QuranRepo {
     );
     return response;
   }
+
+  // ---------------- تحميل التلاوة للأوفلاين ----------------
+  // كل التحميلات للقارئ المختار دلوقتي
+  bool isSurahDownloaded(int surah) =>
+      audioDownloadService.isDownloaded(reciterId, surah);
+
+  double? surahDownloadProgress(int surah) =>
+      audioDownloadService.progressOf(reciterId, surah);
+
+  File? localSurahAudio(int surah) =>
+      audioDownloadService.localFile(reciterId, surah);
+
+  Future<void> downloadSurahAudio(int surah) async {
+    final reciter = reciterId;
+    final audio = await getSurahAudio(surah);
+    final url = audio.data?.fullSurahAudio;
+    if (url == null) throw Exception("No audio for surah $surah");
+    await audioDownloadService.download(
+      reciter: reciter,
+      surah: surah,
+      url: url,
+    );
+  }
+
+  void cancelSurahDownload(int surah) =>
+      audioDownloadService.cancel(reciterId, surah);
+
+  Future<void> deleteSurahAudio(int surah) =>
+      audioDownloadService.delete(reciterId, surah);
 
   Future<QuranSearchResponse> searchQuran(String query) async {
     final response = await webService.searchQuran(query: query);

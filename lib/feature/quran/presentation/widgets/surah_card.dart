@@ -14,11 +14,14 @@ class SurahCard extends StatelessWidget {
     required this.isPlaying,
     required this.onTap,
     required this.onPlayTap,
+    this.downloadButton,
   });
   final SurahInfo surah;
   final bool isPlaying;
   final VoidCallback onTap;
   final VoidCallback onPlayTap;
+  // زرار تحميل السورة عشان تشتغل من غير نت
+  final Widget? downloadButton;
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +97,8 @@ class SurahCard extends StatelessWidget {
                 ],
               ),
             ),
+            ?downloadButton,
+            Gap(6.w),
             GestureDetector(
               onTap: onPlayTap,
               child: Container(

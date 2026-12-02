@@ -38,3 +38,6 @@ class QuranIndexSearchAyatErrorState extends QuranIndexStates {
 
 // ---------------- Last read ----------------
 class QuranIndexLastReadChangedState extends QuranIndexStates {}
+
+// ---------------- Downloads ----------------
+class QuranIndexDownloadErrorState extends QuranIndexStates {}

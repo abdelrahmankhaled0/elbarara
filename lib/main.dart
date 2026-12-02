@@ -11,6 +11,7 @@ import 'package:elbarara/feature/quran/presentation/cubit/quran_audio_cubit.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:elbarara/core/router/app_routes.dart';
 import 'package:elbarara/core/utils/app_theme.dart';
+import 'package:elbarara/core/widgets/offline_banner.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,6 +77,8 @@ class MyApp extends StatelessWidget {
               theme: AppTheme.lightMode,
               darkTheme: AppTheme.darkMode,
               themeMode: ThemeCubit.get(context).themeMode,
+              // شريط "أنت أوفلاين" تحت كل الشاشات
+              builder: (context, child) => OfflineBanner(child: child!),
             ),
           ),
         );

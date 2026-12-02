@@ -120,11 +120,15 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
     emit(QuranAudioLoadingState());
     currentSurah = surah;
     currentSurahName = surahName;
-    final reciters = await quranRepo.getCachedReciters();
-    reciterName = reciters
-        .where((reciter) => reciter.id == quranRepo.reciterId)
-        .firstOrNull
-        ?.nameArabic;
+    try {
+      final reciters = await quranRepo.getCachedReciters();
+      reciterName = reciters
+          .where((reciter) => reciter.id == quranRepo.reciterId)
+          .firstOrNull
+          ?.nameArabic;
+    } on Exception catch (_) {
+      // من غير نت ومفيش قرّاء محفوظين: نكمّل من غير اسم القارئ
+    }
   }
 
   // من Android 13 لازم إذن الإشعارات عشان أزرار التحكم تظهر برّه الأبلكيشن
@@ -136,13 +140,19 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
   }
 
   Future<void> _playFullSurah(int surah, String surahName) async {
-    final audio = await quranRepo.getSurahAudio(surah);
     isAyahMode = false;
     currentAyah = null;
     final item = _mediaItem(surah: surah, surahName: surahName);
-    await player.setAudioSource(
-      AudioSource.uri(Uri.parse(audio.data!.fullSurahAudio!), tag: item),
-    );
+    // لو السورة متحمّلة بنشغّلها من الموبايل (من غير نت)
+    final local = quranRepo.localSurahAudio(surah);
+    if (local != null) {
+      await player.setAudioSource(AudioSource.file(local.path, tag: item));
+    } else {
+      final audio = await quranRepo.getSurahAudio(surah);
+      await player.setAudioSource(
+        AudioSource.uri(Uri.parse(audio.data!.fullSurahAudio!), tag: item),
+      );
+    }
     handler.setNowPlaying(item);
     player.play();
   }
@@ -203,6 +213,13 @@ class QuranAudioCubit extends Cubit<QuranAudioStates> {
       _onIndexChanged(startIndex);
       player.play();
     } on Exception catch (e) {
+      // آية آية محتاجة نت؛ لو السورة متحمّلة نشغّلها كاملة من الموبايل
+      if (!onlyOneAyah && quranRepo.localSurahAudio(surah) != null) {
+        try {
+          await _playFullSurah(surah, surahName);
+          return;
+        } on Exception catch (_) {}
+      }
       _fail(e);
     }
   }

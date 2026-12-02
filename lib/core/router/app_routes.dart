@@ -1,6 +1,10 @@
 import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/services/adhan_scheduler_service.dart';
+import 'package:elbarara/core/services/audio_download_service.dart';
 import 'package:elbarara/core/services/notification_service.dart';
+import 'package:elbarara/core/services/offline_cache_service.dart';
+import 'package:elbarara/feature/storage/presentation/cubit/storage_cubit.dart';
+import 'package:elbarara/feature/storage/presentation/screens/storage_screen.dart';
 import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
 import 'package:elbarara/feature/azkar/presentation/cubit/azkar_cubit.dart';
 import 'package:elbarara/feature/azkar/presentation/screens/azkar_screen.dart';
@@ -67,6 +71,7 @@ class AppRoutes {
   static const String ramadan = "/ramadan";
   static const String hadithReader = "/hadith-reader";
   static const String notificationSettings = "/notification-settings";
+  static const String storage = "/storage";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -146,6 +151,17 @@ class AppRoutes {
             scheduler: Injection.getIt<AdhanSchedulerService>(),
           )..init(),
           child: const NotificationSettingsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: storage,
+        builder: (context, state) => BlocProvider(
+          create: (context) => StorageCubit(
+            offlineCacheService: Injection.getIt<OfflineCacheService>(),
+            audioDownloadService: Injection.getIt<AudioDownloadService>(),
+            quranRepo: Injection.getIt<QuranRepo>(),
+          )..load(),
+          child: const StorageScreen(),
         ),
       ),
       // الـ extra لازم يبقى Hadith

@@ -1,5 +1,6 @@
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
+import 'package:elbarara/core/utils/today_prayer_times.dart';
 import 'package:elbarara/core/utils/prayer_methods.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_response.dart';
 import 'package:elbarara/feature/prayer_times/data/models/monthly_prayer_times/response/monthly_prayer_times_response/monthly_prayer_times_response.dart';
@@ -30,12 +31,12 @@ class PrayerTimesRepo {
 
   Future<PrayerTimesResponse> getTodayPrayerTimes() async {
     final location = userSettingsService.location;
-    final response = await webService.getPrayerTimes(
+    return fetchTodayPrayerTimes(
+      webService,
       lat: location.latitude,
       lng: location.longitude,
       method: prayerMethod,
     );
-    return response;
   }
 
   Future<MonthlyPrayerTimesResponse> getMonthlyPrayerTimes({
