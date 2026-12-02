@@ -104,6 +104,13 @@ class QuranMiniPlayer extends StatelessWidget {
                       ],
                     ),
                   ),
+                  // في الـ RTL: السورة اللي قبلها يمين وبعدها شمال زرار التشغيل
+                  _SkipButton(
+                    icon: Icons.skip_next_rounded,
+                    onTap: isLoading || !cubit.hasPreviousSurah
+                        ? null
+                        : cubit.skipToPreviousSurah,
+                  ),
                   GestureDetector(
                     onTap: isLoading ? null : cubit.togglePlayPause,
                     child: Container(
@@ -128,6 +135,12 @@ class QuranMiniPlayer extends StatelessWidget {
                               color: context.colors.primary,
                             ),
                     ),
+                  ),
+                  _SkipButton(
+                    icon: Icons.skip_previous_rounded,
+                    onTap: isLoading || !cubit.hasNextSurah
+                        ? null
+                        : cubit.skipToNextSurah,
                   ),
                   IconButton(
                     onPressed: cubit.stop,
@@ -202,6 +215,27 @@ class QuranMiniPlayer extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _SkipButton extends StatelessWidget {
+  const _SkipButton({required this.icon, required this.onTap});
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onTap,
+      visualDensity: VisualDensity.compact,
+      icon: Icon(
+        icon,
+        size: 24.sp,
+        color: context.colors.onCard.withValues(
+          alpha: onTap == null ? 0.35 : 1,
+        ),
+      ),
     );
   }
 }

@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:elbarara/core/injection/injection.dart';
-import 'package:just_audio_background/just_audio_background.dart';
 import 'package:elbarara/core/services/adhan_scheduler_service.dart';
 import 'package:elbarara/core/services/audio_player_service.dart';
 import 'package:elbarara/core/services/local_storage_service.dart';
+import 'package:elbarara/core/services/notification_service.dart';
 import 'package:elbarara/core/theme/theme_cubit.dart';
 import 'package:elbarara/core/theme/theme_states.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
@@ -17,15 +17,9 @@ import 'package:material_ui/material_ui.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  // لازم قبل ما الـ AudioPlayer يتعمل: بيخلي التلاوة تكمّل في الخلفية
-  // ويظهر إشعار فيه أزرار التحكم (زي سبوتيفاي)
-  await JustAudioBackground.init(
-    androidNotificationChannelId: 'com.elbarara.app.channel.audio',
-    androidNotificationChannelName: 'تلاوة القرآن',
-    androidNotificationIcon: 'drawable/ic_notification',
-    androidNotificationOngoing: true,
-  );
   await Injection.configureDependencies();
+  // بيخلي التلاوة تكمّل في الخلفية ويظهر إشعار وتحكم من شاشة القفل
+  await Injection.getIt<AudioPlayerService>().init();
   // بنجدول إشعارات الأذان للأيام الجاية (من غير ما نأخر فتح الأبلكيشن)
   Injection.getIt<AdhanSchedulerService>().start();
 
@@ -58,7 +52,10 @@ class MyApp extends StatelessWidget {
               create: (context) => QuranAudioCubit(
                 quranRepo: Injection.getIt<QuranRepo>(),
                 audioPlayerService: Injection.getIt<AudioPlayerService>(),
+                notificationService: Injection.getIt<NotificationService>(),
               ),
+              // لازم يتعمل من أول ما الأبلكيشن يفتح عشان أزرار الإشعار تشتغل
+              lazy: false,
             ),
             BlocProvider(
               create: (context) => ThemeCubit(

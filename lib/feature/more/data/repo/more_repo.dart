@@ -18,11 +18,7 @@ class MoreRepo {
 
   // ---------------- Adhan notifications ----------------
   bool get isAdhanEnabled => adhanSchedulerService.isEnabled;
-  Set<String> get enabledPrayers => adhanSchedulerService.enabledPrayers;
 
   Future<bool> setAdhanEnabled(bool enabled) =>
       adhanSchedulerService.setEnabled(enabled);
-
-  Future<void> setPrayerEnabled(String prayerKey, bool enabled) =>
-      adhanSchedulerService.setPrayerEnabled(prayerKey, enabled);
 }

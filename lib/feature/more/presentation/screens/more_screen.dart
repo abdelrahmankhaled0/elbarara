@@ -5,7 +5,6 @@ import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_cubit.dart';
 import 'package:elbarara/feature/more/presentation/cubit/more_states.dart';
 import 'package:elbarara/feature/more/presentation/widgets/adhan_notifications_card.dart';
-import 'package:elbarara/feature/more/presentation/widgets/adhan_prayers_sheet.dart';
 import 'package:elbarara/feature/more/presentation/widgets/more_zakat_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/theme_toggle_card.dart';
 import 'package:elbarara/feature/more/presentation/widgets/tool_card.dart';
@@ -126,7 +125,14 @@ class MoreScreen extends StatelessWidget {
                   AdhanNotificationsCard(
                     isEnabled: cubit.isAdhanEnabled,
                     onChanged: cubit.toggleAdhan,
-                    onTap: () => showAdhanPrayersSheet(context),
+                    onTap: () async {
+                      await AppNavigation.push(
+                        context,
+                        AppRoutes.notificationSettings,
+                      );
+                      // يمكن المستخدم غيّر حاجة هناك
+                      cubit.refreshAdhan();
+                    },
                   ),
                   Gap(10.h),
                   const ThemeToggleCard(),

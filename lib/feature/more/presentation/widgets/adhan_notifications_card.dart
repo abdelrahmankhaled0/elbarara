@@ -14,13 +14,13 @@ class AdhanNotificationsCard extends StatelessWidget {
   });
   final bool isEnabled;
   final ValueChanged<bool> onChanged;
-  // فتح اختيار الصلوات
+  // فتح إعدادات الإشعارات (الأذان والأذكار)
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: isEnabled ? onTap : null,
+      onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
@@ -49,7 +49,7 @@ class AdhanNotificationsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "إشعارات الأذان",
+                    "الأذان وتذكير الأذكار",
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 15.sp,
@@ -58,9 +58,7 @@ class AdhanNotificationsCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    isEnabled
-                        ? "اضغط لاختيار الصلوات"
-                        : "فعّلها عشان يوصلك تنبيه بكل أذان",
+                    "صوت الأذان، الصلوات، وأوقات تذكير الأذكار",
                     style: TextStyle(
                       fontFamily: AppFonts.cairoFont,
                       fontSize: 11.sp,
@@ -70,6 +68,7 @@ class AdhanNotificationsCard extends StatelessWidget {
                 ],
               ),
             ),
+            Icon(Icons.chevron_left_rounded, color: context.colors.muted),
             Switch(
               value: isEnabled,
               onChanged: onChanged,
