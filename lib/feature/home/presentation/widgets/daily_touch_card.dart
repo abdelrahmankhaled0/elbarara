@@ -94,6 +94,9 @@ class DailyTouchCard extends StatelessWidget {
           Center(
             child: Text(
               subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,

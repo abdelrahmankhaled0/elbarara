@@ -1,0 +1,596 @@
+[
+ {
+  "number": 1,
+  "arabic": "الرَّحْمٰنُ",
+  "english": "The Most Merciful",
+  "meaning": "The One who has plenty of mercy for the believers and the blasphemers in this world and especially for the believers in the hereafter."
+ },
+ {
+  "number": 2,
+  "arabic": "الرَّحِيمُ",
+  "english": "The Most Compassionate",
+  "meaning": "The One who has plenty of mercy for the believers."
+ },
+ {
+  "number": 3,
+  "arabic": "المَلِكُ",
+  "english": "The King",
+  "meaning": "The One with the complete dominion, the One whose dominion is clear from imperfection."
+ },
+ {
+  "number": 4,
+  "arabic": "القُدُّوسُ",
+  "english": "The Most Holy",
+  "meaning": "The One who is pure from any imperfection and clear from children and adversaries."
+ },
+ {
+  "number": 5,
+  "arabic": "السَّلاَمُ",
+  "english": "The Source of Peace",
+  "meaning": "The One who is free from every imperfection."
+ },
+ {
+  "number": 6,
+  "arabic": "المُؤْمِنُ",
+  "english": "The Guardian of Faith",
+  "meaning": "The One who witnessed for Himself that no one is God but Him. And He witnessed for His believers that they are truthful in their belief that no one is God but Him."
+ },
+ {
+  "number": 7,
+  "arabic": "المُهَيْمِنُ",
+  "english": "The Protector",
+  "meaning": "The One who witnesses the saying and deeds of His creatures."
+ },
+ {
+  "number": 8,
+  "arabic": "العَزِيزُ",
+  "english": "The Mighty",
+  "meaning": "The strong, the defeater who is not defeated."
+ },
+ {
+  "number": 9,
+  "arabic": "الجَبَّارُ",
+  "english": "The Compeller",
+  "meaning": "The One that nothing happens in His dominion except that which He willed."
+ },
+ {
+  "number": 10,
+  "arabic": "المُتَكَبِّرُ",
+  "english": "The Supreme",
+  "meaning": "The One who is clear from the attributes of the creatures and from resembling them."
+ },
+ {
+  "number": 11,
+  "arabic": "الخَالِقُ",
+  "english": "The Creator",
+  "meaning": "The One who brings everything from non-existence to existence."
+ },
+ {
+  "number": 12,
+  "arabic": "البَارِئُ",
+  "english": "The Originator",
+  "meaning": "The maker, the creator who has the Power to turn the entities."
+ },
+ {
+  "number": 13,
+  "arabic": "المُصَوِّرُ",
+  "english": "The Fashioner",
+  "meaning": "The One who forms His creatures in different pictures."
+ },
+ {
+  "number": 14,
+  "arabic": "الغَفَّارُ",
+  "english": "The Great Forgiver",
+  "meaning": "The One who forgives the sins of His slaves time and time again."
+ },
+ {
+  "number": 15,
+  "arabic": "القَهَّارُ",
+  "english": "The Subduer",
+  "meaning": "The dominant, the One who has the perfect Power and is not unable over anything."
+ },
+ {
+  "number": 16,
+  "arabic": "الوَهَّابُ",
+  "english": "The Bestower",
+  "meaning": "The One who is Generous in giving plenty without any return."
+ },
+ {
+  "number": 17,
+  "arabic": "الرَّزَّاقُ",
+  "english": "The Provider",
+  "meaning": "The One who provides all the creatures their needs."
+ },
+ {
+  "number": 18,
+  "arabic": "الفَتَّاحُ",
+  "english": "The Opener",
+  "meaning": "The One who opens for His slaves the closed worldly and religious matters."
+ },
+ {
+  "number": 19,
+  "arabic": "العَلِيمُ",
+  "english": "The All-Knowing",
+  "meaning": "The One nothing is absent from His knowledge."
+ },
+ {
+  "number": 20,
+  "arabic": "القَابِضُ",
+  "english": "The Constrictor",
+  "meaning": "The One who constricts the sustenance by His wisdom."
+ },
+ {
+  "number": 21,
+  "arabic": "البَاسِطُ",
+  "english": "The Expander",
+  "meaning": "The One who expands and widens."
+ },
+ {
+  "number": 22,
+  "arabic": "الخَافِضُ",
+  "english": "The Abaser",
+  "meaning": "The One who lowers whoever He willed by His Destruction."
+ },
+ {
+  "number": 23,
+  "arabic": "الرَّافِعُ",
+  "english": "The Exalter",
+  "meaning": "The One who raises whoever He willed by His endowment."
+ },
+ {
+  "number": 24,
+  "arabic": "المُعِزُّ",
+  "english": "The Honourer",
+  "meaning": "He gives esteem to whoever He willed, hence there is no one to degrade Him."
+ },
+ {
+  "number": 25,
+  "arabic": "المُذِلُّ",
+  "english": "The Dishonorer",
+  "meaning": "The One who degrades whoever he willed, hence there is no one to give him esteem."
+ },
+ {
+  "number": 26,
+  "arabic": "السَّمِيعُ",
+  "english": "The All-Hearing",
+  "meaning": "The One who Hears all things that are heard by His Eternal Hearing without an ear, instrument or organ."
+ },
+ {
+  "number": 27,
+  "arabic": "البَصِيرُ",
+  "english": "The All-Seeing",
+  "meaning": "The One who Sees all things that are seen by His Eternal Seeing without a pupil or any other instrument."
+ },
+ {
+  "number": 28,
+  "arabic": "الحَكَمُ",
+  "english": "The Judge",
+  "meaning": "The One who is the judge, the arbitrator, the One who has the complete authority to decide between the creatures."
+ },
+ {
+  "number": 29,
+  "arabic": "العَدْلُ",
+  "english": "The Utterly Just",
+  "meaning": "The One who is entitled to do what He does."
+ },
+ {
+  "number": 30,
+  "arabic": "اللَّطِيفُ",
+  "english": "The Gentle",
+  "meaning": "The One who is kind to His slaves and endows upon them."
+ },
+ {
+  "number": 31,
+  "arabic": "الخَبِيرُ",
+  "english": "The All-Aware",
+  "meaning": "The One who knows the truth of things."
+ },
+ {
+  "number": 32,
+  "arabic": "الحَلِيمُ",
+  "english": "The Forbearing",
+  "meaning": "The One who delays the punishment for those who deserve it and then He might forgive them."
+ },
+ {
+  "number": 33,
+  "arabic": "العَظِيمُ",
+  "english": "The Magnificent",
+  "meaning": "The One deserving the attributes of Exaltment, Glory, Extolement, and complete Majesty."
+ },
+ {
+  "number": 34,
+  "arabic": "الغَفُورُ",
+  "english": "The Much-Forgiving",
+  "meaning": "The One who forgives a lot."
+ },
+ {
+  "number": 35,
+  "arabic": "الشَّكُورُ",
+  "english": "The Appreciative",
+  "meaning": "The One who gives a lot of reward for a little obedience."
+ },
+ {
+  "number": 36,
+  "arabic": "العَلِيُّ",
+  "english": "The Most High",
+  "meaning": "The One who is clear from the attributes of the creatures."
+ },
+ {
+  "number": 37,
+  "arabic": "الكَبِيرُ",
+  "english": "The Most Great",
+  "meaning": "The One who is greater than everything in status."
+ },
+ {
+  "number": 38,
+  "arabic": "الحَفِيظُ",
+  "english": "The Preserver",
+  "meaning": "The One who protects whatever and whoever He willed to protect."
+ },
+ {
+  "number": 39,
+  "arabic": "المُقِيتُ",
+  "english": "The Nourisher",
+  "meaning": "The One who has the Power."
+ },
+ {
+  "number": 40,
+  "arabic": "الحَسِيبُ",
+  "english": "The Reckoner",
+  "meaning": "The One who gives the satisfaction."
+ },
+ {
+  "number": 41,
+  "arabic": "الجَلِيلُ",
+  "english": "The Majestic",
+  "meaning": "The One who is attributed with greatness of Power and Glory of status."
+ },
+ {
+  "number": 42,
+  "arabic": "الكَرِيمُ",
+  "english": "The Generous",
+  "meaning": "The One who is clear from abjectness."
+ },
+ {
+  "number": 43,
+  "arabic": "الرَّقِيبُ",
+  "english": "The Watchful",
+  "meaning": "The One that nothing is absent from Him."
+ },
+ {
+  "number": 44,
+  "arabic": "المُجِيبُ",
+  "english": "The Responsive",
+  "meaning": "The One who answers the one in need if he asks Him and rescues the yearner if he calls upon Him."
+ },
+ {
+  "number": 45,
+  "arabic": "الوَاسِعُ",
+  "english": "The All-Encompassing",
+  "meaning": "The Vast; The One whose mercy, knowledge, and provision encompass all things."
+ },
+ {
+  "number": 46,
+  "arabic": "الحَكِيمُ",
+  "english": "The Wise",
+  "meaning": "The One who is correct in His doings."
+ },
+ {
+  "number": 47,
+  "arabic": "الوَدُودُ",
+  "english": "The Loving",
+  "meaning": "The One who loves His believing slaves and His believing slaves love Him."
+ },
+ {
+  "number": 48,
+  "arabic": "المَجِيدُ",
+  "english": "The Glorious",
+  "meaning": "The One who is with perfect Power, High Status, Compassion, Generosity and Kindness."
+ },
+ {
+  "number": 49,
+  "arabic": "البَاعِثُ",
+  "english": "The Resurrector",
+  "meaning": "The One who resurrects His slaves after death for reward and/or punishment."
+ },
+ {
+  "number": 50,
+  "arabic": "الشَّهِيدُ",
+  "english": "The Witness",
+  "meaning": "The One who nothing is absent from Him."
+ },
+ {
+  "number": 51,
+  "arabic": "الحَقُّ",
+  "english": "The Truth",
+  "meaning": "The One who truly exists."
+ },
+ {
+  "number": 52,
+  "arabic": "الوَكِيلُ",
+  "english": "The Trustee",
+  "meaning": "The One who gives the satisfaction and is relied upon."
+ },
+ {
+  "number": 53,
+  "arabic": "القَوِيُّ",
+  "english": "The Strong",
+  "meaning": "The One with the complete Power."
+ },
+ {
+  "number": 54,
+  "arabic": "المَتِينُ",
+  "english": "The Firm",
+  "meaning": "The One with extreme Power which is un-interrupted and He does not get tired."
+ },
+ {
+  "number": 55,
+  "arabic": "الوَلِيُّ",
+  "english": "The Protecting Friend",
+  "meaning": "The Protecting Friend; the Ally of those who believe, who brings them out of darkness into light."
+ },
+ {
+  "number": 56,
+  "arabic": "الحَمِيدُ",
+  "english": "The Praiseworthy",
+  "meaning": "The praised One who deserves to be praised."
+ },
+ {
+  "number": 57,
+  "arabic": "المُحْصِي",
+  "english": "The Counter",
+  "meaning": "The One who the count of things are known to him."
+ },
+ {
+  "number": 58,
+  "arabic": "المُبْدِئُ",
+  "english": "The Originator",
+  "meaning": "The One who started the human being. That is, He created him."
+ },
+ {
+  "number": 59,
+  "arabic": "المُعِيدُ",
+  "english": "The Restorer",
+  "meaning": "The One who brings back the creatures after death."
+ },
+ {
+  "number": 60,
+  "arabic": "المُحْيِي",
+  "english": "The Giver of Life",
+  "meaning": "The One who took out a living human from semen that does not have a soul."
+ },
+ {
+  "number": 61,
+  "arabic": "المُمِيتُ",
+  "english": "The Destroyer",
+  "meaning": "The One who renders the living dead."
+ },
+ {
+  "number": 62,
+  "arabic": "الحَيُّ",
+  "english": "The Living",
+  "meaning": "The One attributed with a life that is neither born nor is it coming to an end."
+ },
+ {
+  "number": 63,
+  "arabic": "القَيُّومُ",
+  "english": "The Self-Sustaining",
+  "meaning": "The One who remains and does not end."
+ },
+ {
+  "number": 64,
+  "arabic": "الوَاجِدُ",
+  "english": "The Perceiver",
+  "meaning": "The Rich who is never poor. Al-Wajd is Richness."
+ },
+ {
+  "number": 65,
+  "arabic": "المَاجِدُ",
+  "english": "The Illustrious",
+  "meaning": "The One who is Majid."
+ },
+ {
+  "number": 66,
+  "arabic": "الوَاحِدُ",
+  "english": "The One",
+  "meaning": "The One without a partner."
+ },
+ {
+  "number": 67,
+  "arabic": "الأَحَدُ",
+  "english": "The Unique",
+  "meaning": "The One who is unique in His essence and attributes."
+ },
+ {
+  "number": 68,
+  "arabic": "الصَّمَدُ",
+  "english": "The Eternal",
+  "meaning": "The Master who is relied upon in matters and reverted to in ones needs."
+ },
+ {
+  "number": 69,
+  "arabic": "القَادِرُ",
+  "english": "The Capable",
+  "meaning": "The One attributed with Power."
+ },
+ {
+  "number": 70,
+  "arabic": "المُقْتَدِرُ",
+  "english": "The Powerful",
+  "meaning": "The One with the perfect Power that nothing is withheld from Him."
+ },
+ {
+  "number": 71,
+  "arabic": "المُقَدِّمُ",
+  "english": "The Expediter",
+  "meaning": "The One who puts things in their right place. He makes ahead what He wills."
+ },
+ {
+  "number": 72,
+  "arabic": "المُؤَخِّرُ",
+  "english": "The Delayer",
+  "meaning": "The One who puts things in their right place. He makes behind what He wills."
+ },
+ {
+  "number": 73,
+  "arabic": "الأَوَّلُ",
+  "english": "The First",
+  "meaning": "The One whose Existence is without a beginning."
+ },
+ {
+  "number": 74,
+  "arabic": "الآخِرُ",
+  "english": "The Last",
+  "meaning": "The One whose Existence is without an end."
+ },
+ {
+  "number": 75,
+  "arabic": "الظَّاهِرُ",
+  "english": "The Manifest",
+  "meaning": "The Manifest; the One above whom there is nothing."
+ },
+ {
+  "number": 76,
+  "arabic": "البَاطِنُ",
+  "english": "The Hidden",
+  "meaning": "The Hidden; the One below whom there is nothing."
+ },
+ {
+  "number": 77,
+  "arabic": "الوَالِي",
+  "english": "The Governor",
+  "meaning": "The One who owns things and manages them."
+ },
+ {
+  "number": 78,
+  "arabic": "المُتَعَالِي",
+  "english": "The Most Exalted",
+  "meaning": "The One who is clear from the attributes of the creation."
+ },
+ {
+  "number": 79,
+  "arabic": "البَرُّ",
+  "english": "The Source of Goodness",
+  "meaning": "The One who is kind to His creatures, who covered them with His sustenance and specified whoever He willed among them by His support, protection, and special mercy."
+ },
+ {
+  "number": 80,
+  "arabic": "التَّوَابُ",
+  "english": "The Acceptor of Repentance",
+  "meaning": "The One who grants repentance to whoever He willed among His creatures and accepts his repentance."
+ },
+ {
+  "number": 81,
+  "arabic": "المُنْتَقِمُ",
+  "english": "The Avenger",
+  "meaning": "The One who victoriously prevails over His enemies and punishes them for their sins."
+ },
+ {
+  "number": 82,
+  "arabic": "العَفُوُّ",
+  "english": "The Pardoner",
+  "meaning": "The One with wide forgiveness."
+ },
+ {
+  "number": 83,
+  "arabic": "الرَّؤُوفُ",
+  "english": "The Compassionate",
+  "meaning": "The One with extreme Mercy. The Mercy of Allah is His will to endow upon whoever He willed among His creatures."
+ },
+ {
+  "number": 84,
+  "arabic": "مَالِكُ المُلْكِ",
+  "english": "Master of the Kingdom",
+  "meaning": "The One who controls the Dominion and gives dominion to whoever He willed."
+ },
+ {
+  "number": 85,
+  "arabic": "ذُوالجَلاَلِ وَالإِكْرَامِ",
+  "english": "Lord of Glory and Honour",
+  "meaning": "The One who deserves to be Exalted and not denied."
+ },
+ {
+  "number": 86,
+  "arabic": "المُقْسِطُ",
+  "english": "The Equitable",
+  "meaning": "The One who is Just in His judgment."
+ },
+ {
+  "number": 87,
+  "arabic": "الجَامِعُ",
+  "english": "The Gatherer",
+  "meaning": "The One who gathers the creatures on a day that there is no doubt about, that is the Day of Judgment."
+ },
+ {
+  "number": 88,
+  "arabic": "الغَنِيُّ",
+  "english": "The Rich",
+  "meaning": "The One who does not need the creation."
+ },
+ {
+  "number": 89,
+  "arabic": "المُغْنِي",
+  "english": "The Enricher",
+  "meaning": "The One who satisfies the necessities of the creatures."
+ },
+ {
+  "number": 90,
+  "arabic": "المَانِعُ",
+  "english": "The Preventer",
+  "meaning": "The Supporter who protects and gives victory to His pious believers."
+ },
+ {
+  "number": 91,
+  "arabic": "الضَّارُّ",
+  "english": "The Distressor",
+  "meaning": "The One who makes harm reach to whoever He willed and benefit to whoever He willed."
+ },
+ {
+  "number": 92,
+  "arabic": "النَّافِعُ",
+  "english": "The Propitious",
+  "meaning": "The One who gives benefit to whoever He willed."
+ },
+ {
+  "number": 93,
+  "arabic": "النُّورُ",
+  "english": "The Light",
+  "meaning": "The Light; the Light of the heavens and the earth, who guides to His light whom He wills."
+ },
+ {
+  "number": 94,
+  "arabic": "الهَادِي",
+  "english": "The Guide",
+  "meaning": "The One whom with His Guidance His believers were guided, and with His Guidance the living beings have been guided to what is beneficial for them and protect them from what is harmful to them."
+ },
+ {
+  "number": 95,
+  "arabic": "البَدِيعُ",
+  "english": "The Incomparable",
+  "meaning": "The One who created the creation and formed it without any preceding example."
+ },
+ {
+  "number": 96,
+  "arabic": "البَاقِي",
+  "english": "The Everlasting",
+  "meaning": "The One that the state of non-existence is impossible for Him."
+ },
+ {
+  "number": 97,
+  "arabic": "الوَارِثُ",
+  "english": "The Inheritor",
+  "meaning": "The One whose Existence remains."
+ },
+ {
+  "number": 98,
+  "arabic": "الرَّشِيدُ",
+  "english": "The Guide to Right Path",
+  "meaning": "The Guide to the Right Path; the One who directs to what is right."
+ },
+ {
+  "number": 99,
+  "arabic": "الصَّبُورُ",
+  "english": "The Patient",
+  "meaning": "The One who does not quickly punish the sinners."
+ }
+]

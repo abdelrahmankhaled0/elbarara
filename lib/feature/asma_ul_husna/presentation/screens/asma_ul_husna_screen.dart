@@ -1,3 +1,6 @@
+import 'package:elbarara/core/router/app_navigation.dart';
+import 'package:elbarara/core/router/app_routes.dart';
+import 'package:elbarara/feature/why/data/repo/why_repo.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/widgets/app_header.dart';
 import 'package:elbarara/core/widgets/app_search_field.dart';
@@ -22,9 +25,21 @@ class AsmaUlHusnaScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppHeader(
+            AppHeader(
               title: "أسماء الله الحسنى",
               subtitle: "٩٩ اسمًا · تأمّل وتعبّد",
+              trailing: IconButton(
+                tooltip: "ليه أتعلم أسماء الله الحسنى؟",
+                onPressed: () => AppNavigation.push(
+                  context,
+                  AppRoutes.whyArticle,
+                  extra: WhyRepo.asmaId,
+                ),
+                icon: Icon(
+                  Icons.help_outline_rounded,
+                  color: context.colors.primary,
+                ),
+              ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),

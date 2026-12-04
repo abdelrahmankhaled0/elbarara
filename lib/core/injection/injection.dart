@@ -8,6 +8,7 @@ import 'package:elbarara/core/services/notification_service.dart';
 import 'package:elbarara/core/services/offline_cache_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_meanings_repo.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_ul_husna_repo.dart';
 import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
 import 'package:elbarara/feature/hijri_calendar/data/repo/hijri_calendar_repo.dart';
@@ -20,6 +21,7 @@ import 'package:elbarara/feature/prayer_times/data/repo/prayer_times_repo.dart';
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
+import 'package:elbarara/feature/why/data/repo/why_repo.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,10 +45,17 @@ class Injection {
     // الحفظ للأوفلاين وتحميلات التلاوة محتاجين يقروا الملفات قبل أول طلب
     final offlineCacheService = OfflineCacheService();
     final audioDownloadService = AudioDownloadService();
+    // المحتوى الثابت (معاني الأسماء و"ليه؟") ملفات جوّه الأبلكيشن
+    final asmaMeaningsRepo = AsmaMeaningsRepo();
+    final whyRepo = WhyRepo();
     await Future.wait([
       offlineCacheService.init(),
       audioDownloadService.init(),
+      asmaMeaningsRepo.load(),
+      whyRepo.load(),
     ]);
+    getIt.registerSingleton<AsmaMeaningsRepo>(asmaMeaningsRepo);
+    getIt.registerSingleton<WhyRepo>(whyRepo);
     getIt.registerSingleton<OfflineCacheService>(offlineCacheService);
     getIt.registerSingleton<AudioDownloadService>(audioDownloadService);
     getIt.registerLazySingleton<Dio>(

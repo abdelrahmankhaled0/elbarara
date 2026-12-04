@@ -117,6 +117,13 @@ class UserSettingsService {
     );
   }
 
+  String? get preferredTafsir =>
+      localStorageService.getString(AppConstants.preferredTafsirKey);
+
+  Future<void> setPreferredTafsir(String key) async {
+    await localStorageService.setString(AppConstants.preferredTafsirKey, key);
+  }
+
   // ---------------- Onboarding ----------------
   // الـ onboarding بيظهر أول مرة بس
   bool get hasSeenOnboarding =>

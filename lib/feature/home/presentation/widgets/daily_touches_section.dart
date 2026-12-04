@@ -1,4 +1,8 @@
+import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/router/app_navigation.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_meanings_repo.dart';
+import 'package:elbarara/feature/asma_ul_husna/presentation/widgets/allah_name_details_sheet.dart';
+import 'package:elbarara/feature/why/data/repo/why_repo.dart';
 import 'package:elbarara/core/router/app_routes.dart';
 import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
@@ -69,6 +73,16 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
           subtitle: duaSubtitle,
         );
 
+        final allahNameMeaning = Injection.getIt<AsmaMeaningsRepo>()
+            .meaningOf(number: allahName?.number, arabic: allahName?.arabic)
+            ?.meaning;
+        final whyOfDay = Injection.getIt<WhyRepo>().articleOfDay();
+        void openWhy() => AppNavigation.push(
+          context,
+          AppRoutes.whyArticle,
+          extra: whyOfDay?.id,
+        );
+
         final cards = [
           DailyTouchCard(
             title: "آية اليوم",
@@ -135,9 +149,30 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
             title: "من أسماء الله الحسنى",
             icon: Icons.auto_awesome_outlined,
             text: allahName?.arabic ?? "المَجِيدُ",
+            // المعنى بالعربي لو موجود، وإلا ترتيب الاسم
             subtitle:
+                allahNameMeaning ??
                 "الاسم ${toArabicDigits((allahName?.number ?? 1).toString())} من ٩٩",
+            actionLabel: "المعنى والأثر",
+            actionIcon: Icons.lightbulb_outline_rounded,
+            onActionTap: allahName == null
+                ? null
+                : () => showAllahNameDetailsSheet(context, allahName),
+            onTextTap: allahName == null
+                ? null
+                : () => showAllahNameDetailsSheet(context, allahName),
           ),
+          if (whyOfDay != null)
+            DailyTouchCard(
+              title: "سؤال اليوم",
+              icon: Icons.help_outline_rounded,
+              text: whyOfDay.title,
+              subtitle: "من سلسلة «ليه؟»",
+              actionLabel: "اعرف الإجابة",
+              actionIcon: Icons.arrow_back_rounded,
+              onActionTap: openWhy,
+              onTextTap: openWhy,
+            ),
         ];
 
         return Column(

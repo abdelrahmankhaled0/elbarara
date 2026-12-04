@@ -49,6 +49,8 @@ import 'package:elbarara/feature/splash/splash_screen.dart';
 import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 import 'package:elbarara/feature/tadabbur/presentation/cubit/tadabbur_cubit.dart';
 import 'package:elbarara/feature/tadabbur/presentation/screens/tadabbur_screen.dart';
+import 'package:elbarara/feature/why/presentation/screens/why_article_screen.dart';
+import 'package:elbarara/feature/why/presentation/screens/why_list_screen.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
 import 'package:elbarara/feature/zakat/presentation/cubit/zakat_cubit.dart';
 import 'package:elbarara/feature/zakat/presentation/screens/zakat_screen.dart';
@@ -76,6 +78,8 @@ class AppRoutes {
   static const String notificationSettings = "/notification-settings";
   static const String storage = "/storage";
   static const String tadabbur = "/tadabbur";
+  static const String why = "/why";
+  static const String whyArticle = "/why-article";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -178,6 +182,13 @@ class AppRoutes {
           )..load(),
           child: const TadabburScreen(),
         ),
+      ),
+      GoRoute(path: why, builder: (context, state) => const WhyListScreen()),
+      // الـ extra لازم يبقى id المقال (String)
+      GoRoute(
+        path: whyArticle,
+        builder: (context, state) =>
+            WhyArticleScreen(articleId: state.extra as String),
       ),
       // الـ extra لازم يبقى Hadith
       GoRoute(

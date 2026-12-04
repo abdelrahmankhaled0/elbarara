@@ -24,6 +24,7 @@ class AppConstants {
   // آيات التدبر المعلّمة (JSON) والتاجز بتاعتها
   static const String ayahMarksKey = "ayah_marks";
   static const String tadabburTagsKey = "tadabbur_tags";
+  static const String preferredTafsirKey = "preferred_tafsir";
   static const String adhanEnabledKey = "adhan_notifications_enabled";
   static const String adhanPrayersKey = "adhan_notifications_prayers";
   static const String adhanSoundKey = "adhan_sound_enabled";
