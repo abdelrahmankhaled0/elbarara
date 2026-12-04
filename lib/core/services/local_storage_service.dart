@@ -31,4 +31,8 @@ class LocalStorageService {
   Future<void> setDouble(String key, double value) async {
     await sharedPreferences.setDouble(key, value);
   }
+
+  Future<void> remove(String key) async {
+    await sharedPreferences.remove(key);
+  }
 }

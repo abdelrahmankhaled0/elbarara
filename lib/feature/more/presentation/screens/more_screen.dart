@@ -22,6 +22,12 @@ class MoreScreen extends StatelessWidget {
     final cubit = MoreCubit.get(context);
     final tools = [
       (
+        title: "تدبراتي",
+        subtitle: "آيات معلّمة بالتاجز",
+        icon: Icons.bookmarks_outlined,
+        route: AppRoutes.tadabbur,
+      ),
+      (
         title: "أسماء الله الحسنى",
         subtitle: "٩٩ اسمًا",
         icon: Icons.menu_book_outlined,

@@ -11,6 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/ayah_mutashabihat_tab.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/tafsir_tab.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/word_meanings_tab.dart';
+import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
+import 'package:elbarara/feature/tadabbur/presentation/widgets/mark_ayah_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,14 +20,15 @@ import 'package:material_ui/material_ui.dart';
 
 // بتفتح الـ Bottom Sheet بتاع الآية (التفسير / معاني الكلمات / المتشابهات)
 // معمولة كـ function عشان نقدر نستخدمها من الهوم ومن شاشة المصحف بعدين
-void showAyahDetailsSheet(
+// بترجع Future بيخلص لما الشيت يتقفل (عشان الشاشة تحدّث العلامات)
+Future<void> showAyahDetailsSheet(
   BuildContext context, {
   required int surah,
   required int ayah,
   required String surahName,
   required String ayahText,
 }) {
-  showModalBottomSheet(
+  return showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: context.colors.bg,
@@ -175,6 +178,13 @@ class AyahDetailsSheet extends StatelessWidget {
                 ),
               ),
             ),
+            Gap(10.h),
+            _AyahMarkActions(
+              surah: cubit.surah,
+              ayah: cubit.ayah,
+              surahName: surahName,
+              ayahText: ayahText,
+            ),
             Gap(12.h),
             BlocBuilder<AyahDetailsCubit, AyahDetailsStates>(
               builder: (context, state) {
@@ -194,6 +204,152 @@ class AyahDetailsSheet extends StatelessWidget {
                   ],
                 );
               },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// زرارين: "وقفت هنا" (علامة القراءة) و"علّم للتدبر" (تاجز وملاحظة)
+class _AyahMarkActions extends StatefulWidget {
+  const _AyahMarkActions({
+    required this.surah,
+    required this.ayah,
+    required this.surahName,
+    required this.ayahText,
+  });
+  final int surah;
+  final int ayah;
+  final String surahName;
+  final String ayahText;
+
+  @override
+  State<_AyahMarkActions> createState() => _AyahMarkActionsState();
+}
+
+class _AyahMarkActionsState extends State<_AyahMarkActions> {
+  final QuranRepo _quranRepo = Injection.getIt<QuranRepo>();
+  final TadabburRepo _tadabburRepo = Injection.getIt<TadabburRepo>();
+
+  bool get _isReadingMark {
+    final mark = _quranRepo.readingMark;
+    return mark?.surah == widget.surah && mark?.ayah == widget.ayah;
+  }
+
+  bool get _isTadabburMarked =>
+      _tadabburRepo.isMarked(widget.surah, widget.ayah);
+
+  Future<void> _toggleReadingMark() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final wasMarked = _isReadingMark;
+    if (wasMarked) {
+      await _quranRepo.clearReadingMark();
+    } else {
+      await _quranRepo.setReadingMark(widget.surah, widget.ayah);
+    }
+    if (!mounted) return;
+    setState(() {});
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            wasMarked
+                ? "تم إزالة علامة القراءة"
+                : "تم حفظ مكان قراءتك، هتلاقيه في فهرس المصحف",
+            style: TextStyle(fontFamily: AppFonts.cairoFont),
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
+
+  Future<void> _openTadabbur() async {
+    await showMarkAyahSheet(
+      context,
+      surah: widget.surah,
+      ayah: widget.ayah,
+      surahName: widget.surahName,
+      ayahText: widget.ayahText,
+    );
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _ActionButton(
+            icon: _isReadingMark
+                ? Icons.where_to_vote_rounded
+                : Icons.where_to_vote_outlined,
+            label: _isReadingMark ? "علامة القراءة هنا" : "وقفت هنا",
+            isActive: _isReadingMark,
+            onTap: _toggleReadingMark,
+          ),
+        ),
+        Gap(8.w),
+        Expanded(
+          child: _ActionButton(
+            icon: _isTadabburMarked
+                ? Icons.bookmark_rounded
+                : Icons.bookmark_add_outlined,
+            label: _isTadabburMarked ? "معلّمة للتدبر" : "علّم للتدبر",
+            isActive: _isTadabburMarked,
+            onTap: _openTadabbur,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.icon,
+    required this.label,
+    required this.isActive,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final bool isActive;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isActive ? context.colors.gold : context.colors.primary;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isActive
+              ? context.colors.gold.withValues(alpha: 0.15)
+              : context.colors.card,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: isActive ? color : context.colors.border),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 18.sp, color: color),
+            Gap(6.w),
+            Flexible(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: AppFonts.cairoFont,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w800,
+                  color: color,
+                ),
+              ),
             ),
           ],
         ),

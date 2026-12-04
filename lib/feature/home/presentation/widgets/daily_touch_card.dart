@@ -15,7 +15,9 @@ class DailyTouchCard extends StatelessWidget {
     required this.subtitle,
     this.textMaxLines = 2,
     this.actionLabel,
+    this.actionIcon = Icons.menu_book_outlined,
     this.onActionTap,
+    this.onTextTap,
     this.onBookmarkTap,
     this.isBookmarked = false,
   });
@@ -28,7 +30,10 @@ class DailyTouchCard extends StatelessWidget {
 
   // زرار اختياري تحت على اليمين (زي "تفسير")
   final String? actionLabel;
+  final IconData actionIcon;
   final VoidCallback? onActionTap;
+  // الضغط على النص نفسه (زي فتح الحديث كامل)
+  final VoidCallback? onTextTap;
   final VoidCallback? onBookmarkTap;
   final bool isBookmarked;
 
@@ -67,17 +72,21 @@ class DailyTouchCard extends StatelessWidget {
             ],
           ),
           Expanded(
-            child: Center(
-              child: Text(
-                text,
-                textAlign: TextAlign.center,
-                maxLines: textMaxLines,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: AppFonts.amiriFont,
-                  fontSize: textMaxLines > 2 ? 15.sp : 22.sp,
-                  height: 1.8,
-                  color: context.colors.text,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTextTap,
+              child: Center(
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  maxLines: textMaxLines,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppFonts.amiriFont,
+                    fontSize: textMaxLines > 2 ? 15.sp : 22.sp,
+                    height: 1.8,
+                    color: context.colors.text,
+                  ),
                 ),
               ),
             ),
@@ -101,7 +110,7 @@ class DailyTouchCard extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        Icons.menu_book_outlined,
+                        actionIcon,
                         size: 14.sp,
                         color: context.colors.primary,
                       ),

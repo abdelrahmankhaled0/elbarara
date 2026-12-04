@@ -5,19 +5,24 @@ import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_respon
 import 'package:elbarara/feature/quran/data/quran_reader_args.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/quran/presentation/cubit/quran_reader_states.dart';
+import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 // الـ ViewModel بتاع شاشة المصحف (بيعرض سورة أو جزء)
 class QuranReaderCubit extends Cubit<QuranReaderStates> {
-  QuranReaderCubit({required this.quranRepo, required this.args})
-    : selectedAyah = args.surah != null && args.initialAyah != null
-          ? (surah: args.surah!, ayah: args.initialAyah!)
-          : null,
-      super(QuranReaderInitialState());
+  QuranReaderCubit({
+    required this.quranRepo,
+    required this.tadabburRepo,
+    required this.args,
+  }) : selectedAyah = args.surah != null && args.initialAyah != null
+           ? (surah: args.surah!, ayah: args.initialAyah!)
+           : null,
+       super(QuranReaderInitialState());
   static QuranReaderCubit get(BuildContext context) => BlocProvider.of(context);
 
   final QuranRepo quranRepo;
+  final TadabburRepo tadabburRepo;
   final QuranReaderArgs args;
 
   bool get isJuz => args.juz != null;
@@ -50,6 +55,18 @@ class QuranReaderCubit extends Cubit<QuranReaderStates> {
     await quranRepo.setLastRead(surah, ayah);
     emit(QuranReaderSelectAyahState());
   }
+
+  // علامة "وقفت هنا" في السورة دي (لو موجودة)
+  int? readingMarkOf(int surah) {
+    final mark = quranRepo.readingMark;
+    return mark?.surah == surah ? mark?.ayah : null;
+  }
+
+  bool isTadabburMarked(int surah, int ayah) =>
+      tadabburRepo.isMarked(surah, ayah);
+
+  // بعد ما شيت الآية يتقفل: ممكن العلامات اتغيرت
+  void refreshMarks() => emit(QuranReaderMarksChangedState());
 
   Future<void> load() async {
     emit(QuranReaderLoadingState());

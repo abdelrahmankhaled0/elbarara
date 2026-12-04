@@ -19,6 +19,7 @@ import 'package:elbarara/feature/mutashabihat/data/repo/mutashabihat_repo.dart';
 import 'package:elbarara/feature/prayer_times/data/repo/prayer_times_repo.dart';
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
+import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,12 +70,16 @@ class Injection {
         localStorageService: getIt<LocalStorageService>(),
       ),
     );
+    getIt.registerLazySingleton<TadabburRepo>(
+      () => TadabburRepo(localStorageService: getIt<LocalStorageService>()),
+    );
     getIt.registerLazySingleton<HomeRepo>(
       () => HomeRepo(
         webService: getIt<WebService>(),
         localStorageService: getIt<LocalStorageService>(),
         userSettingsService: getIt<UserSettingsService>(),
         adhanSchedulerService: getIt<AdhanSchedulerService>(),
+        tadabburRepo: getIt<TadabburRepo>(),
       ),
     );
     getIt.registerLazySingleton<HomeCubit>(

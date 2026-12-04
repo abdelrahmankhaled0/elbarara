@@ -14,3 +14,5 @@ class QuranReaderErrorState extends QuranReaderStates {
 class QuranReaderChangeModeState extends QuranReaderStates {}
 
 class QuranReaderSelectAyahState extends QuranReaderStates {}
+
+class QuranReaderMarksChangedState extends QuranReaderStates {}

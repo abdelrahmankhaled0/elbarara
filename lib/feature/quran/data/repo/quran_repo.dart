@@ -110,6 +110,13 @@ class QuranRepo {
     await userSettingsService.setLastRead(surah, ayah);
   }
 
+  ({int surah, int ayah})? get readingMark => userSettingsService.readingMark;
+
+  Future<void> setReadingMark(int surah, int ayah) =>
+      userSettingsService.setReadingMark(surah, ayah);
+
+  Future<void> clearReadingMark() => userSettingsService.clearReadingMark();
+
   Future<TafsirResponse> getTafsir({
     required String tafsir,
     required int surah,
