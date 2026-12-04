@@ -124,9 +124,26 @@ Some content ships inside the app as JSON so it is free and works offline:
 - `assets/data/why_articles.json` — the «ليه؟» articles, citing only ayat and well-known authentic hadith with references.
 - `assets/data/quran_topics.json` — topics with their ayat (text copied from the Quran API) and the tadabbur questions. Check that every ayah really fits its topic.
 
-Both files are marked `"status": "draft"`: have them reviewed by a trusted student of knowledge before publishing. Editing the JSON is enough, no code changes needed.
+These files are marked `"status": "draft"`: have them reviewed by a trusted student of knowledge before publishing. Editing the JSON is enough, no code changes needed.
 
 Tafsir al-Sa'di is loaded from the free quran.com API (`api.quran.com/api/v4/tafsirs/91/...`) and cached for offline use like the other tafsirs.
+
+### Scholars and courses (دروس وكورسات)
+The list lives in [`content/courses.json`](content/courses.json) and the app downloads it from
+`https://raw.githubusercontent.com/abdelrahmankhaled0/elbarara/main/content/courses.json`
+(free, no server). Edit it on `main` and users get the update the next time they open
+the courses screen, without a new release. The last downloaded copy is saved for offline use.
+
+- `scholars`: `id`, `name`, `title` (one line), `bio`, `channelUrl` (optional).
+- `courses`: `id`, `title`, `scholarId`, `category` (one of `categories[].id`), `level`,
+  `description`, `lessons` (`title` + `url`). Lessons open in YouTube/the browser.
+- Only `https` links are accepted; lessons with bad links and courses with no valid lessons are skipped.
+- Don't change a course `id` or reorder its lessons once published: progress is saved by lesson position.
+- Keep the copy in `assets/data/courses.json` (used before the first download) in sync and raise
+  `version` when you update it, so the newest copy wins.
+
+The current file only has an example scholar and course: replace them with real ones,
+reviewed by a trusted student of knowledge, before publishing.
 
 ## Author
 
