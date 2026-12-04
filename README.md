@@ -122,6 +122,7 @@ you have the rights to distribute. On iOS the default notification sound is used
 Some content ships inside the app as JSON so it is free and works offline:
 - `assets/data/asma_ul_husna_ar.json` — short Arabic meaning + "أثر الاسم" for the 99 names, drafted from «تفسير أسماء الله الحسنى» (السعدي) and «فقه الأسماء الحسنى» (عبد الرزاق البدر).
 - `assets/data/why_articles.json` — the «ليه؟» articles, citing only ayat and well-known authentic hadith with references.
+- `assets/data/quran_topics.json` — topics with their ayat (text copied from the Quran API) and the tadabbur questions. Check that every ayah really fits its topic.
 
 Both files are marked `"status": "draft"`: have them reviewed by a trusted student of knowledge before publishing. Editing the JSON is enough, no code changes needed.
 

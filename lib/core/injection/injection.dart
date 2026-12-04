@@ -21,6 +21,7 @@ import 'package:elbarara/feature/prayer_times/data/repo/prayer_times_repo.dart';
 import 'package:elbarara/feature/qibla/data/repo/qibla_repo.dart';
 import 'package:elbarara/feature/quran/data/repo/quran_repo.dart';
 import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
+import 'package:elbarara/feature/topics/data/repo/topics_repo.dart';
 import 'package:elbarara/feature/why/data/repo/why_repo.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
 import 'package:get_it/get_it.dart';
@@ -48,14 +49,17 @@ class Injection {
     // المحتوى الثابت (معاني الأسماء و"ليه؟") ملفات جوّه الأبلكيشن
     final asmaMeaningsRepo = AsmaMeaningsRepo();
     final whyRepo = WhyRepo();
+    final topicsRepo = TopicsRepo();
     await Future.wait([
       offlineCacheService.init(),
       audioDownloadService.init(),
       asmaMeaningsRepo.load(),
       whyRepo.load(),
+      topicsRepo.load(),
     ]);
     getIt.registerSingleton<AsmaMeaningsRepo>(asmaMeaningsRepo);
     getIt.registerSingleton<WhyRepo>(whyRepo);
+    getIt.registerSingleton<TopicsRepo>(topicsRepo);
     getIt.registerSingleton<OfflineCacheService>(offlineCacheService);
     getIt.registerSingleton<AudioDownloadService>(audioDownloadService);
     getIt.registerLazySingleton<Dio>(

@@ -21,6 +21,9 @@ import 'package:elbarara/feature/quran/presentation/widgets/quran_search_field.d
 import 'package:elbarara/feature/quran/presentation/widgets/reciter_card.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/surah_card.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/surah_download_button.dart';
+import 'package:elbarara/core/injection/injection.dart';
+import 'package:elbarara/feature/topics/data/repo/topics_repo.dart';
+import 'package:elbarara/feature/topics/presentation/widgets/topic_icon.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -187,6 +190,8 @@ class QuranScreen extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
           children: [
             if (query.isNotEmpty) ...[
+              // المواضيع بتتدور محليًا من غير تشكيل: "قلق" تطلع "السكينة والطمأنينة"
+              _TopicMatches(query: query),
               // البحث في الآيات بيكلم الـ API فبنخليه بزرار
               _SearchAyatTile(
                 query: query,
@@ -361,6 +366,50 @@ class _SearchAyatTile extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _TopicMatches extends StatelessWidget {
+  const _TopicMatches({required this.query});
+  final String query;
+
+  @override
+  Widget build(BuildContext context) {
+    final topics = Injection.getIt<TopicsRepo>().search(query);
+    if (topics.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: Wrap(
+        spacing: 8.w,
+        runSpacing: 8.h,
+        children: [
+          for (final topic in topics.take(4))
+            ActionChip(
+              avatar: Icon(
+                topicIcon(topic.icon),
+                size: 16.sp,
+                color: context.colors.gold,
+              ),
+              label: Text(
+                "آيات عن ${topic.title}",
+                style: TextStyle(
+                  fontFamily: AppFonts.cairoFont,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.bold,
+                  color: context.colors.text,
+                ),
+              ),
+              backgroundColor: context.colors.card,
+              side: BorderSide(color: context.colors.border),
+              onPressed: () => AppNavigation.push(
+                context,
+                AppRoutes.topicDetails,
+                extra: topic.id,
+              ),
+            ),
+        ],
       ),
     );
   }
