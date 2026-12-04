@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:elbarara/core/utils/arabic_normalize.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/models/allah_name_meaning.dart';
 import 'package:flutter/services.dart';
 
@@ -44,10 +45,6 @@ class AsmaMeaningsRepo {
     return number == null ? null : _byNumber[number];
   }
 
-  // بنشيل التشكيل والمسافات ونوحّد أشكال الألف عشان المقارنة
-  static String normalize(String text) => text
-      .replaceAll(RegExp('[ً-ٰٟـ]'), '')
-      .replaceAll(RegExp('[أإآٱ]'), 'ا')
-      .replaceAll('ى', 'ي')
-      .replaceAll(RegExp(r'\s+'), '');
+  static String normalize(String text) =>
+      normalizeArabic(text, removeSpaces: true);
 }

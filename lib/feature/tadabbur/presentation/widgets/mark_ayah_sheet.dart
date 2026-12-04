@@ -17,6 +17,10 @@ Future<bool> showMarkAyahSheet(
   required int ayah,
   required String surahName,
   required String ayahText,
+  // تاج بنختاره تلقائي لو الآية لسه مش متعلّمة (زي اسم الموضوع)
+  String? suggestedTag,
+  // ملاحظة مبدئية (زي سؤال التدبر اللي المستخدم بيجاوبه)
+  String? initialNote,
 }) async {
   final changed = await showModalBottomSheet<bool>(
     context: context,
@@ -30,6 +34,8 @@ Future<bool> showMarkAyahSheet(
       ayah: ayah,
       surahName: surahName,
       ayahText: ayahText,
+      suggestedTag: suggestedTag,
+      initialNote: initialNote,
     ),
   );
   return changed ?? false;
@@ -42,7 +48,11 @@ class MarkAyahSheet extends StatefulWidget {
     required this.ayah,
     required this.surahName,
     required this.ayahText,
+    this.suggestedTag,
+    this.initialNote,
   });
+  final String? suggestedTag;
+  final String? initialNote;
   final int surah;
   final int ayah;
   final String surahName;
@@ -66,11 +76,20 @@ class _MarkAyahSheetState extends State<MarkAyahSheet> {
     _existing = _repo.markOf(widget.surah, widget.ayah);
     _tags = _repo.getTags();
     _selected = {...?_existing?.tags};
+    final suggested = widget.suggestedTag;
+    if (_existing == null && suggested != null && suggested.isNotEmpty) {
+      _selected.add(suggested);
+    }
     // تاجز على الآية اتمسحت من القايمة؟ نظهرها برضه
     for (final tag in _selected) {
       if (!_tags.contains(tag)) _tags.add(tag);
     }
-    _noteController = TextEditingController(text: _existing?.note ?? "");
+    // لو فيه ملاحظة قديمة والمستخدم بيجاوب سؤال جديد، بنضيف السؤال تحتها
+    final note = _existing?.note ?? "";
+    final extra = widget.initialNote ?? "";
+    _noteController = TextEditingController(
+      text: [note, extra].where((part) => part.isNotEmpty).join("\n\n"),
+    );
   }
 
   @override

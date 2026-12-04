@@ -13,6 +13,7 @@ import 'package:elbarara/feature/quran/presentation/widgets/tafsir_tab.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/word_meanings_tab.dart';
 import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 import 'package:elbarara/feature/tadabbur/presentation/widgets/mark_ayah_sheet.dart';
+import 'package:elbarara/feature/topics/presentation/widgets/tadabbur_tab.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -191,7 +192,7 @@ class AyahDetailsSheet extends StatelessWidget {
                 return Column(
                   children: [
                     SegmentedTabs(
-                      tabs: const ["التفسير", "معاني الكلمات", "المتشابهات"],
+                      tabs: const ["التفسير", "الكلمات", "المتشابهات", "تدبّر"],
                       currentIndex: cubit.currentTab,
                       onChanged: cubit.changeTab,
                     ),
@@ -199,7 +200,13 @@ class AyahDetailsSheet extends StatelessWidget {
                     switch (cubit.currentTab) {
                       0 => TafsirTab(state: state),
                       1 => WordMeaningsTab(state: state),
-                      _ => AyahMutashabihatTab(state: state),
+                      2 => AyahMutashabihatTab(state: state),
+                      _ => TadabburTab(
+                        surah: cubit.surah,
+                        ayah: cubit.ayah,
+                        surahName: surahName,
+                        ayahText: ayahText,
+                      ),
                     },
                   ],
                 );

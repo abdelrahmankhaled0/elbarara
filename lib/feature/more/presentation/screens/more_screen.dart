@@ -28,6 +28,12 @@ class MoreScreen extends StatelessWidget {
         route: AppRoutes.tadabbur,
       ),
       (
+        title: "آيات حسب الموضوع",
+        subtitle: "صبر، رزق، قلق...",
+        icon: Icons.topic_outlined,
+        route: AppRoutes.topics,
+      ),
+      (
         title: "ليه؟",
         subtitle: "الحكمة من العبادات",
         icon: Icons.help_outline_rounded,
