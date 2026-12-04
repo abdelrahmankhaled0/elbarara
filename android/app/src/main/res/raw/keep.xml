@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- نسخة الـ release بتشيل الصور اللي شايفاها مش مستخدمة، وأيقونة الإشعار
-     وصوت الأذان مستخدمين من الكود بالاسم بس، فلازم نقول لـ Android يسيبهم -->
+     وصوت الأذان مستخدمين من الكود بالاسم بس، فلازم نقول لـ Android يسيبهم.
+     audio_service_*: أيقونات زراير إشعار التلاوة (تشغيل/إيقاف/التالية...)،
+     المكتبة بتدور عليها بالاسم وقت التشغيل، ولو اتشالت الإشعار مش بيظهر -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_notification,@mipmap/ic_launcher,@raw/adhan" />
+    tools:keep="@drawable/ic_notification,@mipmap/ic_launcher,@raw/adhan,@drawable/audio_service_*" />
