@@ -1,6 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_meanings_repo.dart';
+import 'package:elbarara/feature/why/data/repo/why_repo.dart';
+import 'package:elbarara/feature/why/presentation/widgets/why_link.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/allah_name.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
@@ -9,8 +13,8 @@ import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
-void showAllahNameDetailsSheet(BuildContext context, AllahName name) {
-  showModalBottomSheet(
+Future<void> showAllahNameDetailsSheet(BuildContext context, AllahName name) {
+  return showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: context.colors.card,
@@ -36,8 +40,13 @@ class AllahNameDetailsSheet extends StatelessWidget {
         border: Border.all(color: context.colors.gold.withValues(alpha: 0.6)),
       ),
     );
+    final arabicMeaning = Injection.getIt<AsmaMeaningsRepo>().meaningOf(
+      number: name.number,
+      arabic: name.arabic,
+    );
+    // الشيت بيعمل scroll عشان المعنى والأثر ممكن يطوّلوا على الشاشات الصغيرة
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 20.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -106,49 +115,31 @@ class AllahNameDetailsSheet extends StatelessWidget {
                 color: context.colors.text,
               ),
             ),
-            Gap(12.h),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(16.r),
-              decoration: BoxDecoration(
-                color: context.colors.tint,
-                borderRadius: BorderRadius.circular(20.r),
+            if (arabicMeaning != null) ...[
+              Gap(12.h),
+              _InfoBlock(
+                icon: Icons.lightbulb_outline_rounded,
+                title: "المعنى",
+                text: arabicMeaning.meaning,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.lightbulb_outline_rounded,
-                        size: 18.sp,
-                        color: context.colors.gold,
-                      ),
-                      Gap(6.w),
-                      Text(
-                        "المعنى",
-                        style: TextStyle(
-                          fontFamily: AppFonts.cairoFont,
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w800,
-                          color: context.colors.gold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Gap(6.h),
-                  Text(
-                    name.meaning ?? "",
-                    textDirection: TextDirection.ltr,
-                    style: TextStyle(
-                      fontFamily: AppFonts.cairoFont,
-                      fontSize: 13.sp,
-                      height: 1.8,
-                      color: context.colors.text,
-                    ),
-                  ),
-                ],
+              Gap(10.h),
+              _InfoBlock(
+                icon: Icons.favorite_outline_rounded,
+                title: "أثر الاسم في حياتك",
+                text: arabicMeaning.effect,
               ),
+            ],
+            Gap(10.h),
+            _InfoBlock(
+              icon: Icons.translate_rounded,
+              title: "بالإنجليزية",
+              text: name.meaning ?? "",
+              isLtr: true,
+            ),
+            Gap(6.h),
+            const WhyLink(
+              label: "ليه أتعلم أسماء الله الحسنى؟",
+              articleId: WhyRepo.asmaId,
             ),
             Gap(16.h),
             OutlinedButton.icon(
@@ -156,7 +147,7 @@ class AllahNameDetailsSheet extends StatelessWidget {
                 Clipboard.setData(
                   ClipboardData(
                     text:
-                        "${name.arabic}\n${name.transliteration} - ${name.english}\n${name.meaning}",
+                        "${name.arabic}\n${arabicMeaning?.meaning ?? ''}\n${name.transliteration} - ${name.english}\n${name.meaning}",
                   ),
                 );
                 ScaffoldMessenger.of(context)
@@ -190,6 +181,62 @@ class AllahNameDetailsSheet extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _InfoBlock extends StatelessWidget {
+  const _InfoBlock({
+    required this.icon,
+    required this.title,
+    required this.text,
+    this.isLtr = false,
+  });
+  final IconData icon;
+  final String title;
+  final String text;
+  final bool isLtr;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: context.colors.tint,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18.sp, color: context.colors.gold),
+              Gap(6.w),
+              Text(
+                title,
+                style: TextStyle(
+                  fontFamily: AppFonts.cairoFont,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w800,
+                  color: context.colors.gold,
+                ),
+              ),
+            ],
+          ),
+          Gap(6.h),
+          Text(
+            text,
+            textDirection: isLtr ? TextDirection.ltr : null,
+            style: TextStyle(
+              fontFamily: AppFonts.cairoFont,
+              fontSize: isLtr ? 12.sp : 14.sp,
+              height: 1.8,
+              color: isLtr ? context.colors.muted : context.colors.text,
+            ),
+          ),
+        ],
       ),
     );
   }

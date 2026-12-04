@@ -23,11 +23,15 @@ class AyahDetailsCubit extends Cubit<AyahDetailsStates> {
   // التفاسير العربي المتاحة في الـ API (key: الاسم)
   static const Map<String, String> tafsirSources = {
     "muyassar": "التفسير الميسر",
+    "saadi": "تفسير السعدي",
     "ibn_kathir_ar": "تفسير ابن كثير",
   };
 
   int currentTab = 0;
-  String selectedTafsirKey = "muyassar";
+  late String selectedTafsirKey =
+      tafsirSources.containsKey(quranRepo.preferredTafsir)
+      ? quranRepo.preferredTafsir!
+      : "muyassar";
   Tafsir? tafsir;
   List<Word>? words;
   int selectedWordIndex = 0;
@@ -47,7 +51,10 @@ class AyahDetailsCubit extends Cubit<AyahDetailsStates> {
   }
 
   Future<void> getTafsir([String? tafsirKey]) async {
-    selectedTafsirKey = tafsirKey ?? selectedTafsirKey;
+    if (tafsirKey != null && tafsirKey != selectedTafsirKey) {
+      selectedTafsirKey = tafsirKey;
+      quranRepo.setPreferredTafsir(tafsirKey);
+    }
     emit(AyahDetailsGetTafsirLoadingState());
     try {
       final response = await quranRepo.getTafsir(

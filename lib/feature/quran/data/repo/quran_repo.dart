@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:elbarara/core/services/audio_download_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
+import 'package:elbarara/core/utils/html_to_text.dart';
 import 'package:elbarara/feature/mutashabihat/data/models/ayah_mutashabihat/response/ayah_mutashabihat_response/ayah_mutashabihat_response.dart';
 import 'package:elbarara/feature/quran/data/models/ayah_words/response/ayah_words_response/ayah_words_response.dart';
 import 'package:elbarara/feature/quran/data/models/juz/response/juz_response/juz_response.dart';
@@ -12,6 +13,8 @@ import 'package:elbarara/feature/quran/data/models/surah_audio/response/surah_au
 import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/surah_details_response.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surah_info.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surahs_response.dart';
+import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir.dart';
+import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_data.dart';
 import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_response.dart';
 
 class QuranRepo {
@@ -117,11 +120,36 @@ class QuranRepo {
 
   Future<void> clearReadingMark() => userSettingsService.clearReadingMark();
 
+  // التفاسير اللي بتيجي من quran.com (key عندنا → رقمها هناك)
+  static const Map<String, int> quranComTafsirIds = {"saadi": 91};
+
   Future<TafsirResponse> getTafsir({
     required String tafsir,
     required int surah,
     required int ayah,
   }) async {
+    final quranComId = quranComTafsirIds[tafsir];
+    if (quranComId != null) {
+      final data = await webService.getQuranComTafsir(
+        id: quranComId,
+        verseKey: "$surah:$ayah",
+      );
+      final text = data.tafsir?.text;
+      if (text == null || text.trim().isEmpty) {
+        throw Exception("No tafsir for $surah:$ayah");
+      }
+      return TafsirResponse(
+        success: true,
+        data: TafsirData(
+          verseKey: "$surah:$ayah",
+          tafsir: Tafsir(
+            key: tafsir,
+            language: "arabic",
+            text: htmlToText(text),
+          ),
+        ),
+      );
+    }
     final response = await webService.getTafsir(
       tafsir: tafsir,
       surah: surah,
@@ -129,6 +157,12 @@ class QuranRepo {
     );
     return response;
   }
+
+  // آخر تفسير اختاره المستخدم بيفضل هو الافتراضي
+  String? get preferredTafsir => userSettingsService.preferredTafsir;
+
+  Future<void> setPreferredTafsir(String key) =>
+      userSettingsService.setPreferredTafsir(key);
 
   Future<AyahWordsResponse> getAyahWords({
     required int surah,

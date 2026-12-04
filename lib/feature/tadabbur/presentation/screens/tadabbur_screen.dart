@@ -12,6 +12,8 @@ import 'package:elbarara/feature/tadabbur/presentation/cubit/tadabbur_states.dar
 import 'package:elbarara/feature/tadabbur/presentation/widgets/ayah_mark_card.dart';
 import 'package:elbarara/feature/tadabbur/presentation/widgets/mark_ayah_sheet.dart';
 import 'package:elbarara/feature/tadabbur/presentation/widgets/tag_name_dialog.dart';
+import 'package:elbarara/feature/why/data/repo/why_repo.dart';
+import 'package:elbarara/feature/why/presentation/widgets/why_link.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -107,6 +109,18 @@ class TadabburScreen extends StatelessWidget {
                   title: "تدبراتي",
                   subtitle:
                       "${toArabicDigits(cubit.totalCount.toString())} آية معلّمة",
+                  trailing: IconButton(
+                    tooltip: "ليه أتدبر القرآن؟",
+                    onPressed: () => AppNavigation.push(
+                      context,
+                      AppRoutes.whyArticle,
+                      extra: WhyRepo.tadabburId,
+                    ),
+                    icon: Icon(
+                      Icons.help_outline_rounded,
+                      color: context.colors.primary,
+                    ),
+                  ),
                 ),
                 SizedBox(
                   height: 44.h,
@@ -134,10 +148,20 @@ class TadabburScreen extends StatelessWidget {
                 Gap(8.h),
                 Expanded(
                   child: marks.isEmpty
-                      ? EmptyMessage(
-                          message: cubit.totalCount == 0
-                              ? "لسه مفيش آيات معلّمة\nافتح أي آية في المصحف ودوس \"علّم للتدبر\""
-                              : "مفيش آيات على التاج ده",
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            EmptyMessage(
+                              message: cubit.totalCount == 0
+                                  ? "لسه مفيش آيات معلّمة\nافتح أي آية في المصحف ودوس \"علّم للتدبر\""
+                                  : "مفيش آيات على التاج ده",
+                            ),
+                            if (cubit.totalCount == 0)
+                              const WhyLink(
+                                label: "ليه أتدبر القرآن؟",
+                                articleId: WhyRepo.tadabburId,
+                              ),
+                          ],
                         )
                       : ListView.separated(
                           padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 24.h),

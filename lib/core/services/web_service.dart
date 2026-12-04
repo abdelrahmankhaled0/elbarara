@@ -26,6 +26,7 @@ import 'package:elbarara/feature/quran/data/models/reciters/response/reciters_re
 import 'package:elbarara/feature/quran/data/models/surah_audio/response/surah_audio_response/surah_audio_response.dart';
 import 'package:elbarara/feature/quran/data/models/surah_details/response/surah_details_response/surah_details_response.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surahs_response.dart';
+import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_data.dart';
 import 'package:elbarara/feature/quran/data/models/tafsir/response/tafsir_response/tafsir_response.dart';
 import 'package:elbarara/feature/zakat/data/models/agriculture_zakat/request/agriculture_zakat_request.dart';
 import 'package:elbarara/feature/zakat/data/models/agriculture_zakat/response/agriculture_zakat_response/agriculture_zakat_response.dart';
@@ -118,6 +119,14 @@ abstract class WebService {
     @Path('tafsir') required String tafsir,
     @Path('surah') required int surah,
     @Path('ayah') required int ayah,
+  });
+
+  // تفاسير مش موجودة في ummahapi (زي السعدي) من API موقع quran.com المجاني
+  // الرد شكله {"tafsir": {"text": "<p>...</p>", ...}} فبنستخدم نفس TafsirData
+  @GET('https://api.quran.com/api/v4/tafsirs/{id}/by_ayah/{verseKey}')
+  Future<TafsirData> getQuranComTafsir({
+    @Path('id') required int id,
+    @Path('verseKey') required String verseKey,
   });
 
   @GET('api/quran/words/{surah}/{ayah}')

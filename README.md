@@ -118,6 +118,15 @@ and rebuild. If the file is missing, adhan notifications fall back to the defaul
 notification sound and the "تشغيل صوت الأذان" option is hidden. Use a recording
 you have the rights to distribute. On iOS the default notification sound is used.
 
+### Religious content (needs review before release)
+Some content ships inside the app as JSON so it is free and works offline:
+- `assets/data/asma_ul_husna_ar.json` — short Arabic meaning + "أثر الاسم" for the 99 names, drafted from «تفسير أسماء الله الحسنى» (السعدي) and «فقه الأسماء الحسنى» (عبد الرزاق البدر).
+- `assets/data/why_articles.json` — the «ليه؟» articles, citing only ayat and well-known authentic hadith with references.
+
+Both files are marked `"status": "draft"`: have them reviewed by a trusted student of knowledge before publishing. Editing the JSON is enough, no code changes needed.
+
+Tafsir al-Sa'di is loaded from the free quran.com API (`api.quran.com/api/v4/tafsirs/91/...`) and cached for offline use like the other tafsirs.
+
 ## Author
 
 **Abdelrahman Khaled**, Flutter developer · [Portfolio](https://abdelrahman-khaled-dev.vercel.app) · [GitHub](https://github.com/abdelrahmankhaled0) · [LinkedIn](https://www.linkedin.com/in/3bdelra7man-khaled)

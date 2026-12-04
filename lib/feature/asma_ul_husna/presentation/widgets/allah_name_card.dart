@@ -1,4 +1,6 @@
+import 'package:elbarara/core/injection/injection.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
+import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_meanings_repo.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/feature/home/data/models/random_allah_name/response/random_allah_name_response/allah_name.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
@@ -9,6 +11,12 @@ class AllahNameCard extends StatelessWidget {
   const AllahNameCard({super.key, required this.name, required this.onTap});
   final AllahName name;
   final VoidCallback onTap;
+
+  String? get _shortMeaning => Injection.getIt<AsmaMeaningsRepo>()
+      .meaningOf(number: name.number, arabic: name.arabic)
+      ?.meaning
+      .split(RegExp('[،,.]'))
+      .first;
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +67,13 @@ class AllahNameCard extends StatelessWidget {
                 ),
               ),
             ),
+            // المعنى بالعربي (أول جملة) ولو مش موجود الإنجليزي
             Text(
-              name.english ?? "",
+              _shortMeaning ?? name.english ?? "",
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.center,
+              textDirection: _shortMeaning == null ? TextDirection.ltr : null,
               style: TextStyle(
                 fontFamily: AppFonts.cairoFont,
                 fontSize: 11.sp,
