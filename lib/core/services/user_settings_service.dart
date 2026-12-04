@@ -83,8 +83,25 @@ class UserSettingsService {
   }
 
   // آخر آية المستخدم وقف عندها (surah, ayah)
-  ({int surah, int ayah})? get lastRead {
-    final value = localStorageService.getString(AppConstants.lastReadKey);
+  ({int surah, int ayah})? get lastRead =>
+      _parseAyahKey(localStorageService.getString(AppConstants.lastReadKey));
+
+  // علامة "وقفت هنا": بتتحط وتتشال بإيد المستخدم بس
+  ({int surah, int ayah})? get readingMark =>
+      _parseAyahKey(localStorageService.getString(AppConstants.readingMarkKey));
+
+  Future<void> setReadingMark(int surah, int ayah) async {
+    await localStorageService.setString(
+      AppConstants.readingMarkKey,
+      "$surah:$ayah",
+    );
+  }
+
+  Future<void> clearReadingMark() async {
+    await localStorageService.remove(AppConstants.readingMarkKey);
+  }
+
+  ({int surah, int ayah})? _parseAyahKey(String? value) {
     final parts = value?.split(":");
     if (parts == null || parts.length != 2) return null;
     final surah = int.tryParse(parts[0]);

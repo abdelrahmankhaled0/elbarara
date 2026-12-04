@@ -1,125 +1,114 @@
+import 'dart:math' as math;
+
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
+import 'package:elbarara/feature/onboarding/widgets/onboarding_page_layout.dart';
 import 'package:elbarara/feature/onboarding/widgets/tasbih_ring_painter.dart';
 import 'package:flutter_gap/flutter_gap.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SecondOnboardingScreen extends StatelessWidget {
   const SecondOnboardingScreen({
     super.key,
-    this.size = 200,
     this.number = '٣٣',
     this.label = 'سبحان الله',
   });
 
-  final double size;
   final String number, label;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(12).r,
-
-      child: Column(
-        children: [
-          SizedBox(
-            width: size,
-            height: size,
-            child: CustomPaint(
-              painter: TasbihRingPainter(
-                borderColor: context.colors.border,
-                goldColor: context.colors.gold,
+    return OnboardingPageLayout(
+      title: "الأذكار والأدعية والسنن",
+      description: "ورد يومي يرافقك، مع مسبحة إلكترونية ومكتبة أحاديث موثقة من أمهات كتب السنة.",
+      illustrationBuilder: (context, maxWidth, maxHeight) {
+        final scale = (maxWidth / 360).clamp(0.8, 1.3);
+        // المسبحة على قد المساحة: مش أكبر من نص العرض ولا من نص الطول المتاح
+        final ringSize = math.min(maxWidth * 0.55, maxHeight * 0.55);
+        return Column(
+          children: [
+            SizedBox(
+              width: ringSize,
+              height: ringSize,
+              child: CustomPaint(
+                painter: TasbihRingPainter(
+                  borderColor: context.colors.border,
+                  goldColor: context.colors.gold,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      number,
+                      style: TextStyle(
+                        fontFamily: AppFonts.cairoFont,
+                        color: context.colors.primary,
+                        fontSize: ringSize * 0.22,
+                        fontWeight: FontWeight.bold,
+                        height: 1.3,
+                      ),
+                    ),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontFamily: AppFonts.amiriFont,
+                        color: context.colors.muted,
+                        fontSize: ringSize * 0.09,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+            ),
+            Gap(20 * scale),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 14 * scale,
+                vertical: 14 * scale,
+              ),
+              decoration: BoxDecoration(
+                color: context.colors.card,
+                border: Border.all(color: context.colors.border),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
                 children: [
-                  Text(
-                    number,
-                    style: TextStyle(
-                      fontFamily: AppFonts.cairoFont,
-                      color: context.colors.primary,
-                      fontSize: size * 0.25.sp,
-                      fontWeight: FontWeight.bold,
+                  CircleAvatar(
+                    radius: 18 * scale,
+                    backgroundColor: const Color(0XFFF4EDDC),
+                    child: Icon(
+                      Icons.format_quote_rounded,
+                      size: 16 * scale,
+                      color: context.colors.gold,
                     ),
                   ),
-
+                  Gap(12 * scale),
+                  Expanded(
+                    child: Text(
+                      "ٱلْكَلِمَةُ ٱلطَّيِّبَةُ صَدَقَةٌ",
+                      style: TextStyle(
+                        fontFamily: AppFonts.amiriFont,
+                        fontSize: 20 * scale,
+                        color: context.colors.text,
+                      ),
+                    ),
+                  ),
+                  Gap(8 * scale),
                   Text(
-                    label,
+                    "البخاري",
                     style: TextStyle(
-                      fontFamily: AppFonts.amiriFont,
-                      fontWeight: FontWeight.normal,
-                      color: context.colors.muted,
-                      fontSize: 18.sp,
+                      fontFamily: AppFonts.cairoFont,
+                      fontSize: 12 * scale,
+                      fontWeight: FontWeight.bold,
+                      color: context.colors.primary,
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-          Spacer(flex: 1),
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 16),
-            decoration: BoxDecoration(
-              color: context.colors.card,
-              border: Border.all(color: context.colors.border),
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: Color(0XFFF4EDDC),
-                child: Icon(
-                  Icons.format_quote_rounded,
-                  size: 16.r,
-
-                  color: context.colors.gold,
-                ),
-              ),
-              title: Text(
-                "ٱلْكَلِمَةُ ٱلطَّيِّبَةُ صَدَقَةٌ",
-                style: TextStyle(
-                  fontFamily: AppFonts.amiriFont,
-                  fontSize: 21.sp,
-                  fontWeight: FontWeight.normal,
-                  color: context.colors.text,
-                ),
-              ),
-              trailing: Text(
-                "البخاري",
-                style: TextStyle(
-                  fontFamily: AppFonts.cairoFont,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.bold,
-                  color: context.colors.primary,
-                ),
-              ),
-            ),
-          ),
-          Spacer(flex: 4),
-          Text(
-            "الأذكار والأدعية والسنن",
-            style: TextStyle(
-              fontFamily: AppFonts.cairoFont,
-              fontSize: 26.sp,
-              fontWeight: FontWeight.bold,
-              color: context.colors.text,
-            ),
-          ),
-          Gap(8),
-          Text(
-            textAlign: TextAlign.center,
-            "ورد يومي يرافقك، مع مسبحة إلكترونية ومكتبة أحاديث موثقة من أمهات كتب السنة.",
-            style: TextStyle(
-              color: context.colors.muted,
-              fontFamily: AppFonts.cairoFont,
-              fontWeight: FontWeight.normal,
-              fontSize: 15.sp,
-              height: 1.5,
-            ),
-          ),
-          Spacer(flex: 2),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

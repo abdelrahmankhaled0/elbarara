@@ -19,6 +19,11 @@ class AppConstants {
   static const String prayerMethodKey = "prayer_method";
   static const String reciterIdKey = "reciter_id";
   static const String lastReadKey = "last_read"; // "surah:ayah"
+  // علامة "وقفت هنا" اللي المستخدم بيحطها بنفسه (مش بتتغير لوحدها)
+  static const String readingMarkKey = "reading_mark"; // "surah:ayah"
+  // آيات التدبر المعلّمة (JSON) والتاجز بتاعتها
+  static const String ayahMarksKey = "ayah_marks";
+  static const String tadabburTagsKey = "tadabbur_tags";
   static const String adhanEnabledKey = "adhan_notifications_enabled";
   static const String adhanPrayersKey = "adhan_notifications_prayers";
   static const String adhanSoundKey = "adhan_sound_enabled";

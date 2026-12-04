@@ -3,7 +3,6 @@ import 'package:elbarara/core/services/local_storage_service.dart';
 import 'package:elbarara/core/services/user_settings_service.dart';
 import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/core/utils/today_prayer_times.dart';
-import 'package:elbarara/core/utils/app_constants.dart';
 import 'package:elbarara/core/utils/prayer_methods.dart';
 import 'package:elbarara/feature/home/data/models/hijri_date/response/hijri_date_response/hijri_date_response.dart';
 import 'package:elbarara/feature/home/data/models/prayer_times/response/prayer_times_response/prayer_times_response.dart';
@@ -11,18 +10,21 @@ import 'package:elbarara/feature/home/data/models/random_allah_name/response/ran
 import 'package:elbarara/feature/home/data/models/random_ayah/response/random_ayah_response/random_ayah_response.dart';
 import 'package:elbarara/feature/home/data/models/random_dua/response/random_dua_response/random_dua_response.dart';
 import 'package:elbarara/feature/home/data/models/random_hadith/response/random_hadith_response/random_hadith_response.dart';
+import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 
 class HomeRepo {
   final WebService webService;
   final LocalStorageService localStorageService;
   final UserSettingsService userSettingsService;
   final AdhanSchedulerService adhanSchedulerService;
+  final TadabburRepo tadabburRepo;
 
   HomeRepo({
     required this.webService,
     required this.localStorageService,
     required this.userSettingsService,
     required this.adhanSchedulerService,
+    required this.tadabburRepo,
   });
 
   String get cityName => userSettingsService.location.cityName;
@@ -76,28 +78,6 @@ class HomeRepo {
     return response;
   }
 
-  // ---------------- Bookmarks (محفوظة على الجهاز) ----------------
-  bool isAyahBookmarked(String verseKey) {
-    return localStorageService
-        .getStringList(AppConstants.bookmarksKey)
-        .contains(verseKey);
-  }
-
-  // بترجع true لو الآية اتحفظت و false لو اتشالت
-  Future<bool> toggleAyahBookmark(String verseKey) async {
-    final bookmarks = localStorageService.getStringList(
-      AppConstants.bookmarksKey,
-    );
-    final isBookmarked = bookmarks.contains(verseKey);
-    if (isBookmarked) {
-      bookmarks.remove(verseKey);
-    } else {
-      bookmarks.add(verseKey);
-    }
-    await localStorageService.setStringList(
-      AppConstants.bookmarksKey,
-      bookmarks,
-    );
-    return !isBookmarked;
-  }
+  // ---------------- آية اليوم في "تدبراتي" ----------------
+  bool isAyahMarked(int surah, int ayah) => tadabburRepo.isMarked(surah, ayah);
 }

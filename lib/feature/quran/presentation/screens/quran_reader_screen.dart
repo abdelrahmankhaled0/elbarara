@@ -66,15 +66,18 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
     return selected?.surah == surah ? selected?.ayah : null;
   }
 
-  void _openAyah(ReaderSurahGroup group, QuranVerse verse) {
-    QuranReaderCubit.get(context).selectAyah(group.surah, verse.ayah ?? 1);
-    showAyahDetailsSheet(
+  Future<void> _openAyah(ReaderSurahGroup group, QuranVerse verse) async {
+    final cubit = QuranReaderCubit.get(context);
+    cubit.selectAyah(group.surah, verse.ayah ?? 1);
+    await showAyahDetailsSheet(
       context,
       surah: group.surah,
       ayah: verse.ayah ?? 1,
       surahName: group.name,
       ayahText: verse.arabic?.trim() ?? "",
     );
+    // ممكن يكون حط "وقفت هنا" أو علّمها للتدبر
+    cubit.refreshMarks();
   }
 
   void _playFrom(ReaderSurahGroup group, int ayah) {
@@ -173,6 +176,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
               ? MushafView(
                   groups: cubit.groups,
                   highlightOf: _highlightOf,
+                  readingMarkOf: cubit.readingMarkOf,
                   onAyahTap: _openAyah,
                   chunkKeyOf: _keyOf,
                 )
@@ -191,6 +195,12 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                           surahName: group.name,
                           isHighlighted:
                               _highlightOf(group.surah) == verse.ayah,
+                          isReadingMark:
+                              cubit.readingMarkOf(group.surah) == verse.ayah,
+                          isTadabburMarked: cubit.isTadabburMarked(
+                            group.surah,
+                            verse.ayah ?? 0,
+                          ),
                           onPlay: () => QuranAudioCubit.get(context).playAyahs(
                             group.surah,
                             group.name,

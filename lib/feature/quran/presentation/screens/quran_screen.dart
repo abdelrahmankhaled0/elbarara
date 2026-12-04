@@ -5,6 +5,7 @@ import 'package:elbarara/core/utils/app_fonts.dart';
 import 'package:elbarara/core/widgets/empty_message.dart';
 import 'package:elbarara/core/widgets/error_retry_widget.dart';
 import 'package:elbarara/core/widgets/segmented_tabs.dart';
+import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
 import 'package:elbarara/feature/quran/data/juz_starts.dart';
 import 'package:elbarara/feature/quran/data/models/surahs/response/surahs_response/surah_info.dart';
 import 'package:elbarara/feature/quran/data/quran_reader_args.dart';
@@ -95,6 +96,7 @@ class QuranScreen extends StatelessWidget {
           },
           builder: (context, state) {
             final lastRead = cubit.lastRead;
+            final readingMark = cubit.readingMark;
             return Column(
               children: [
                 Padding(
@@ -111,6 +113,22 @@ class QuranScreen extends StatelessWidget {
                                   initialAyah: lastRead.ayah,
                                 ),
                               ),
+                        readingMarkLabel: readingMark == null
+                            ? null
+                            : "سورة ${cubit.surahName(readingMark.surah)} · الآية ${toArabicDigits(readingMark.ayah.toString())}",
+                        onOpenReadingMark: readingMark == null
+                            ? null
+                            : () => _openReader(
+                                context,
+                                QuranReaderArgs.surah(
+                                  readingMark.surah,
+                                  initialAyah: readingMark.ayah,
+                                ),
+                              ),
+                        onOpenTadabbur: () async {
+                          await AppNavigation.push(context, AppRoutes.tadabbur);
+                          cubit.refreshLastRead();
+                        },
                       ),
                       Gap(12.h),
                       QuranSearchField(

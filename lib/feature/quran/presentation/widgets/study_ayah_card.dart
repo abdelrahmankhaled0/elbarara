@@ -14,12 +14,16 @@ class StudyAyahCard extends StatelessWidget {
     required this.verse,
     required this.surahName,
     required this.isHighlighted,
+    this.isReadingMark = false,
+    this.isTadabburMarked = false,
     required this.onPlay,
     required this.onDetails,
   });
   final QuranVerse verse;
   final String surahName;
   final bool isHighlighted;
+  final bool isReadingMark;
+  final bool isTadabburMarked;
   final VoidCallback onPlay;
   final VoidCallback onDetails;
 
@@ -61,6 +65,22 @@ class StudyAyahCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (isReadingMark) ...[
+                Gap(6.w),
+                Icon(
+                  Icons.where_to_vote_rounded,
+                  size: 18.sp,
+                  color: context.colors.gold,
+                ),
+              ],
+              if (isTadabburMarked) ...[
+                Gap(4.w),
+                Icon(
+                  Icons.bookmark_rounded,
+                  size: 16.sp,
+                  color: context.colors.gold,
+                ),
+              ],
               const Spacer(),
               _action(context, Icons.play_arrow_rounded, onPlay),
               _action(context, Icons.menu_book_outlined, onDetails),

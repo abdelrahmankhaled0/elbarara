@@ -14,12 +14,15 @@ class MushafView extends StatelessWidget {
     super.key,
     required this.groups,
     required this.highlightOf,
+    required this.readingMarkOf,
     required this.onAyahTap,
     required this.chunkKeyOf,
   });
   final List<ReaderSurahGroup> groups;
   // بترجع رقم الآية الملوّنة في السورة دي (أو null)
   final int? Function(int surah) highlightOf;
+  // رقم الآية اللي عليها علامة "وقفت هنا" في السورة دي (أو null)
+  final int? Function(int surah) readingMarkOf;
   final void Function(ReaderSurahGroup group, QuranVerse verse) onAyahTap;
   // key لكل جزء من النص عشان نقدر نعمل scroll للآية
   final GlobalKey Function(int surah, int ayah) chunkKeyOf;
@@ -64,6 +67,7 @@ class MushafView extends StatelessWidget {
                       child: MushafAyatText(
                         verses: chunk,
                         highlightedAyah: highlightOf(group.surah),
+                        readingMarkAyah: readingMarkOf(group.surah),
                         onAyahTap: (verse) => onAyahTap(group, verse),
                       ),
                     );

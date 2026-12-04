@@ -74,19 +74,23 @@ class HomeCubit extends Cubit<HomeStates> {
       hadithResponse = results[1] as RandomHadithResponse;
       duaResponse = results[2] as RandomDuaResponse;
       allahNameResponse = results[3] as RandomAllahNameResponse;
-      final verseKey = ayahResponse?.data?.verse?.verseKey;
-      isAyahBookmarked =
-          verseKey != null && homeRepo.isAyahBookmarked(verseKey);
+      _updateAyahMarked();
       emit(HomeGetDailyTouchesSuccessState());
     } on Exception catch (e) {
       emit(HomeGetDailyTouchesErrorState(error: e.toString()));
     }
   }
 
-  Future<void> toggleAyahBookmark() async {
-    final verseKey = ayahResponse?.data?.verse?.verseKey;
-    if (verseKey == null) return;
-    isAyahBookmarked = await homeRepo.toggleAyahBookmark(verseKey);
+  void _updateAyahMarked() {
+    final surah = ayahResponse?.data?.surah?.number;
+    final ayah = ayahResponse?.data?.verse?.ayah;
+    isAyahBookmarked =
+        surah != null && ayah != null && homeRepo.isAyahMarked(surah, ayah);
+  }
+
+  // بعد ما المستخدم يعلّم آية اليوم (أو يشيل علامتها) من شيت التدبر
+  void refreshAyahBookmark() {
+    _updateAyahMarked();
     emit(HomeToggleAyahBookmarkState(isBookmarked: isAyahBookmarked));
   }
 

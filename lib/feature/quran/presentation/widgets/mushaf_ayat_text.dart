@@ -13,10 +13,12 @@ class MushafAyatText extends StatefulWidget {
     super.key,
     required this.verses,
     required this.highlightedAyah,
+    this.readingMarkAyah,
     required this.onAyahTap,
   });
   final List<QuranVerse> verses;
   final int? highlightedAyah;
+  final int? readingMarkAyah;
   final ValueChanged<QuranVerse> onAyahTap;
 
   @override
@@ -60,6 +62,22 @@ class _MushafAyatTextState extends State<MushafAyatText> {
               : null,
         ),
       );
+      // علامة "وقفت هنا" بعد رقم الآية
+      if (verse.ayah == widget.readingMarkAyah) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(end: 4.w),
+              child: Icon(
+                Icons.where_to_vote_rounded,
+                size: 20.sp,
+                color: context.colors.gold,
+              ),
+            ),
+          ),
+        );
+      }
     }
     return Text.rich(
       TextSpan(children: spans),

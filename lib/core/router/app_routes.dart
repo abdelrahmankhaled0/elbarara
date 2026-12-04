@@ -46,6 +46,9 @@ import 'package:elbarara/feature/quran/presentation/cubit/quran_reader_cubit.dar
 import 'package:elbarara/feature/quran/presentation/screens/quran_reader_screen.dart';
 import 'package:elbarara/feature/quran/presentation/screens/quran_screen.dart';
 import 'package:elbarara/feature/splash/splash_screen.dart';
+import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
+import 'package:elbarara/feature/tadabbur/presentation/cubit/tadabbur_cubit.dart';
+import 'package:elbarara/feature/tadabbur/presentation/screens/tadabbur_screen.dart';
 import 'package:elbarara/feature/zakat/data/repo/zakat_repo.dart';
 import 'package:elbarara/feature/zakat/presentation/cubit/zakat_cubit.dart';
 import 'package:elbarara/feature/zakat/presentation/screens/zakat_screen.dart';
@@ -72,6 +75,7 @@ class AppRoutes {
   static const String hadithReader = "/hadith-reader";
   static const String notificationSettings = "/notification-settings";
   static const String storage = "/storage";
+  static const String tadabbur = "/tadabbur";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -103,6 +107,7 @@ class AppRoutes {
         builder: (context, state) => BlocProvider(
           create: (context) => QuranReaderCubit(
             quranRepo: Injection.getIt<QuranRepo>(),
+            tadabburRepo: Injection.getIt<TadabburRepo>(),
             args: state.extra as QuranReaderArgs,
           )..load(),
           child: const QuranReaderScreen(),
@@ -162,6 +167,16 @@ class AppRoutes {
             quranRepo: Injection.getIt<QuranRepo>(),
           )..load(),
           child: const StorageScreen(),
+        ),
+      ),
+      GoRoute(
+        path: tadabbur,
+        builder: (context, state) => BlocProvider(
+          create: (context) => TadabburCubit(
+            tadabburRepo: Injection.getIt<TadabburRepo>(),
+            quranRepo: Injection.getIt<QuranRepo>(),
+          )..load(),
+          child: const TadabburScreen(),
         ),
       ),
       // الـ extra لازم يبقى Hadith

@@ -26,6 +26,8 @@ class QuranIndexCubit extends Cubit<QuranIndexStates> {
   List<SearchResult>? ayatResults;
 
   ({int surah, int ayah})? lastRead;
+  // علامة "وقفت هنا" اللي المستخدم حطها بنفسه
+  ({int surah, int ayah})? readingMark;
 
   String surahName(int number) =>
       surahs.where((s) => s.number == number).firstOrNull?.nameArabic ?? "";
@@ -56,6 +58,7 @@ class QuranIndexCubit extends Cubit<QuranIndexStates> {
 
   Future<void> getSurahs() async {
     lastRead = quranRepo.lastRead;
+    readingMark = quranRepo.readingMark;
     emit(QuranIndexGetSurahsLoadingState());
     try {
       surahs = await quranRepo.getCachedSurahs();
@@ -82,6 +85,7 @@ class QuranIndexCubit extends Cubit<QuranIndexStates> {
 
   void refreshLastRead() {
     lastRead = quranRepo.lastRead;
+    readingMark = quranRepo.readingMark;
     emit(QuranIndexLastReadChangedState());
   }
 

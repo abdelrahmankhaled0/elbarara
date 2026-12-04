@@ -1,3 +1,5 @@
+import 'package:elbarara/core/router/app_navigation.dart';
+import 'package:elbarara/core/router/app_routes.dart';
 import 'package:elbarara/core/widgets/app_skeleton.dart';
 import 'package:elbarara/core/utils/app_colors_extension.dart';
 import 'package:elbarara/core/utils/app_fonts.dart';
@@ -6,7 +8,9 @@ import 'package:elbarara/feature/home/presentation/cubit/home_states.dart';
 import 'package:elbarara/feature/home/presentation/widgets/daily_touch_card.dart';
 import 'package:elbarara/feature/home/presentation/widgets/hadith_collection_name.dart';
 import 'package:elbarara/feature/home/presentation/widgets/to_arabic_digits.dart';
+import 'package:elbarara/feature/home/presentation/widgets/full_text_sheet.dart';
 import 'package:elbarara/feature/quran/presentation/widgets/ayah_details_sheet.dart';
+import 'package:elbarara/feature/tadabbur/presentation/widgets/mark_ayah_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gap/flutter_gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -53,6 +57,18 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
         final dua = cubit.duaResponse?.data;
         final allahName = cubit.allahNameResponse?.data?.name;
 
+        final duaSubtitle = (dua?.repeat ?? 1) > 1
+            ? "يُكرر ${toArabicDigits(dua!.repeat.toString())} مرة"
+            : "";
+        void openHadith() =>
+            AppNavigation.push(context, AppRoutes.hadithReader, extra: hadith);
+        void openDua() => showFullTextSheet(
+          context,
+          title: "دعاء اليوم",
+          text: dua?.arabic ?? "",
+          subtitle: duaSubtitle,
+        );
+
         final cards = [
           DailyTouchCard(
             title: "آية اليوم",
@@ -61,35 +77,34 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
             subtitle:
                 "سورة ${ayah?.surah?.nameArabic ?? 'الشرح'} · الآية ${toArabicDigits((ayah?.verse?.ayah ?? 6).toString())}",
             actionLabel: "تفسير",
-            onActionTap: () {
+            onActionTap: () async {
               if (ayah?.surah?.number == null || ayah?.verse?.ayah == null) {
                 return;
               }
-              showAyahDetailsSheet(
+              await showAyahDetailsSheet(
                 context,
                 surah: ayah!.surah!.number!,
                 ayah: ayah.verse!.ayah!,
                 surahName: ayah.surah?.nameArabic ?? "",
                 ayahText: ayah.verse?.arabic ?? "",
               );
+              // ممكن يكون علّمها للتدبر من جوّه الشيت
+              cubit.refreshAyahBookmark();
             },
             isBookmarked: cubit.isAyahBookmarked,
+            // العلامة بتروح "تدبراتي" بالتاجز والملاحظة
             onBookmarkTap: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              await cubit.toggleAyahBookmark();
-              messenger
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      cubit.isAyahBookmarked
-                          ? "تم حفظ الآية"
-                          : "تم إزالة الآية من المحفوظات",
-                      style: TextStyle(fontFamily: AppFonts.cairoFont),
-                    ),
-                    duration: const Duration(seconds: 1),
-                  ),
-                );
+              if (ayah?.surah?.number == null || ayah?.verse?.ayah == null) {
+                return;
+              }
+              final changed = await showMarkAyahSheet(
+                context,
+                surah: ayah!.surah!.number!,
+                ayah: ayah.verse!.ayah!,
+                surahName: ayah.surah?.nameArabic ?? "",
+                ayahText: ayah.verse?.arabic ?? "",
+              );
+              if (changed) cubit.refreshAyahBookmark();
             },
           ),
           DailyTouchCard(
@@ -99,15 +114,22 @@ class _DailyTouchesSectionState extends State<DailyTouchesSection> {
             textMaxLines: 3,
             subtitle:
                 "${hadithCollectionName(hadith?.collection)} · ${toArabicDigits((hadith?.hadithnumber ?? 1).toString())}",
+            // الحديث ممكن يبقى طويل: بيتفتح كامل في قارئ الحديث
+            actionLabel: "اقرأ كاملًا",
+            actionIcon: Icons.open_in_full_rounded,
+            onActionTap: hadith == null ? null : () => openHadith(),
+            onTextTap: hadith == null ? null : () => openHadith(),
           ),
           DailyTouchCard(
             title: "دعاء اليوم",
             icon: Icons.volunteer_activism_outlined,
             text: dua?.arabic ?? "اللَّهُ أَكْبَرُ",
             textMaxLines: 3,
-            subtitle: (dua?.repeat ?? 1) > 1
-                ? "يُكرر ${toArabicDigits(dua!.repeat.toString())} مرة"
-                : "",
+            subtitle: duaSubtitle,
+            actionLabel: "اقرأ كاملًا",
+            actionIcon: Icons.open_in_full_rounded,
+            onActionTap: dua == null ? null : () => openDua(),
+            onTextTap: dua == null ? null : () => openDua(),
           ),
           DailyTouchCard(
             title: "من أسماء الله الحسنى",
