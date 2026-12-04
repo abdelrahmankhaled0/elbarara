@@ -99,7 +99,13 @@ void main() {
     expect(repo.loadFromJson(bundled), isTrue);
     expect(repo.courses, isNotEmpty);
     for (final course in repo.courses) {
-      expect(repo.scholarById(course.scholarId), isNotNull, reason: course.id);
+      if (course.scholarId.isNotEmpty) {
+        expect(
+          repo.scholarById(course.scholarId),
+          isNotNull,
+          reason: course.id,
+        );
+      }
       expect(repo.categoryTitle(course.category), isNotEmpty);
     }
   });
@@ -121,7 +127,7 @@ void main() {
   });
 
   test('refresh saves the GitHub copy and load prefers it', () async {
-    final (repo, adapter) = await createRepo(remote: remoteJson());
+    final (repo, adapter) = await createRepo(remote: remoteJson(version: 999));
     expect(await repo.refresh(), isTrue);
     expect(adapter.calls, 1);
     expect(repo.courses.single.title, "كورس من GitHub");

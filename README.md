@@ -112,7 +112,9 @@ Internet, fine/coarse location (prayer times and Qibla), exact alarms and boot c
 
 ### Adhan sound
 
-To play the full adhan with the notification, put the recording you want at
+The app ships with Mishary Alafasi's adhan (taken from the unlicensed
+[abodehq/Athan-MP3](https://github.com/abodehq/Athan-MP3) collection; make sure you are
+allowed to distribute it before publishing, or replace it). To use another recording, put it at
 `android/app/src/main/res/raw/adhan.mp3` (the file name must be exactly `adhan`)
 and rebuild. If the file is missing, adhan notifications fall back to the default
 notification sound and the "تشغيل صوت الأذان" option is hidden. Use a recording
@@ -142,8 +144,8 @@ the courses screen, without a new release. The last downloaded copy is saved for
 - Keep the copy in `assets/data/courses.json` (used before the first download) in sync and raise
   `version` when you update it, so the newest copy wins.
 
-The current file only has an example scholar and course: replace them with real ones,
-reviewed by a trusted student of knowledge, before publishing.
+Courses can have an empty `scholarId` when the presenter isn't listed yet. A lesson can be a
+whole YouTube playlist link. Have the list reviewed by a trusted student of knowledge before publishing.
 
 ## Author
 
