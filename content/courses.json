@@ -1,7 +1,7 @@
 {
-  "version": 1,
-  "status": "example",
-  "note": "ملف مثال: غيّر المشايخ والكورسات واللينكات. التعديل هنا على فرع main بيوصل للأبلكيشن من غير نسخة جديدة.",
+  "version": 2,
+  "status": "draft",
+  "note": "التعديل هنا على فرع main بيوصل للأبلكيشن من غير نسخة جديدة. ارفع version مع كل تعديل.",
   "categories": [
     {"id": "aqeedah", "title": "العقيدة"},
     {"id": "fiqh", "title": "الفقه"},
@@ -11,25 +11,39 @@
   ],
   "scholars": [
     {
-      "id": "example-sheikh",
-      "name": "اسم الشيخ (مثال)",
-      "title": "نبذة قصيرة: التخصص أو البلد",
-      "bio": "هنا نبذة عن الشيخ: دراسته ومشايخه وأشهر دروسه. غيّر البيانات دي من ملف content/courses.json على GitHub.",
-      "channelUrl": "https://www.youtube.com"
+      "id": "ahmed-amer",
+      "name": "أحمد عامر",
+      "title": "السيرة النبوية",
+      "bio": ""
     }
   ],
   "courses": [
     {
-      "id": "example-course",
-      "title": "كورس مثال",
-      "scholarId": "example-sheikh",
-      "category": "tazkiyah",
-      "level": "مبتدئ",
-      "description": "وصف قصير للكورس: بيشرح إيه ومناسب لمين. كل درس ليه عنوان ولينك يوتيوب.",
+      "id": "seerah-ahmed-amer",
+      "title": "السيرة النبوية",
+      "scholarId": "ahmed-amer",
+      "category": "seerah",
+      "level": "",
+      "description": "سلسلة في السيرة النبوية وقصص الصحابة مع أحمد عامر. الحلقات بتفتح على يوتيوب بالترتيب.",
       "lessons": [
-        {"title": "الدرس الأول (مثال)", "url": "https://www.youtube.com"},
-        {"title": "الدرس الثاني (مثال)", "url": "https://www.youtube.com"},
-        {"title": "الدرس الثالث (مثال)", "url": "https://www.youtube.com"}
+        {
+          "title": "السلسلة كاملة على يوتيوب",
+          "url": "https://www.youtube.com/watch?v=U_BAOVorAnQ&list=PLx8eSI7UgsiFNFbZ6BlxZjqpGxSvM0Aq_"
+        }
+      ]
+    },
+    {
+      "id": "huda-lilnas",
+      "title": "هدى للناس",
+      "scholarId": "",
+      "category": "tafsir",
+      "level": "",
+      "description": "سلسلة لتعلّم تفسير القرآن. الحلقات بتفتح على يوتيوب بالترتيب.",
+      "lessons": [
+        {
+          "title": "السلسلة كاملة على يوتيوب",
+          "url": "https://www.youtube.com/watch?v=k8CLspkQSEk&list=PLSSxr3Rf2_X2oKwiy4UhzIdj4ACzB6dee"
+        }
       ]
     }
   ]
