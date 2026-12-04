@@ -49,6 +49,9 @@ import 'package:elbarara/feature/splash/splash_screen.dart';
 import 'package:elbarara/feature/tadabbur/data/repo/tadabbur_repo.dart';
 import 'package:elbarara/feature/tadabbur/presentation/cubit/tadabbur_cubit.dart';
 import 'package:elbarara/feature/tadabbur/presentation/screens/tadabbur_screen.dart';
+import 'package:elbarara/feature/courses/presentation/screens/course_details_screen.dart';
+import 'package:elbarara/feature/courses/presentation/screens/courses_screen.dart';
+import 'package:elbarara/feature/courses/presentation/screens/scholar_screen.dart';
 import 'package:elbarara/feature/topics/presentation/screens/topic_details_screen.dart';
 import 'package:elbarara/feature/topics/presentation/screens/topics_screen.dart';
 import 'package:elbarara/feature/why/presentation/screens/why_article_screen.dart';
@@ -84,6 +87,9 @@ class AppRoutes {
   static const String whyArticle = "/why-article";
   static const String topics = "/topics";
   static const String topicDetails = "/topic-details";
+  static const String courses = "/courses";
+  static const String courseDetails = "/course-details";
+  static const String scholar = "/scholar";
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
@@ -189,6 +195,21 @@ class AppRoutes {
       ),
       GoRoute(path: why, builder: (context, state) => const WhyListScreen()),
       GoRoute(path: topics, builder: (context, state) => const TopicsScreen()),
+      GoRoute(
+        path: courses,
+        builder: (context, state) => const CoursesScreen(),
+      ),
+      // الـ extra لازم يبقى id الكورس/الشيخ (String)
+      GoRoute(
+        path: courseDetails,
+        builder: (context, state) =>
+            CourseDetailsScreen(courseId: state.extra as String),
+      ),
+      GoRoute(
+        path: scholar,
+        builder: (context, state) =>
+            ScholarScreen(scholarId: state.extra as String),
+      ),
       // الـ extra لازم يبقى id الموضوع (String)
       GoRoute(
         path: topicDetails,

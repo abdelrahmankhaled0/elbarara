@@ -11,6 +11,7 @@ import 'package:elbarara/core/services/web_service.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_meanings_repo.dart';
 import 'package:elbarara/feature/asma_ul_husna/data/repo/asma_ul_husna_repo.dart';
 import 'package:elbarara/feature/azkar/data/repo/azkar_repo.dart';
+import 'package:elbarara/feature/courses/data/repo/courses_repo.dart';
 import 'package:elbarara/feature/hijri_calendar/data/repo/hijri_calendar_repo.dart';
 import 'package:elbarara/feature/home/data/repo/home_repo.dart';
 import 'package:elbarara/feature/islamic_names/data/repo/islamic_names_repo.dart';
@@ -60,6 +61,12 @@ class Injection {
     getIt.registerSingleton<AsmaMeaningsRepo>(asmaMeaningsRepo);
     getIt.registerSingleton<WhyRepo>(whyRepo);
     getIt.registerSingleton<TopicsRepo>(topicsRepo);
+    // الكورسات: آخر نسخة محفوظة من GitHub أو اللي جوّه الأبلكيشن
+    final coursesRepo = CoursesRepo(
+      localStorageService: getIt<LocalStorageService>(),
+    );
+    await coursesRepo.load();
+    getIt.registerSingleton<CoursesRepo>(coursesRepo);
     getIt.registerSingleton<OfflineCacheService>(offlineCacheService);
     getIt.registerSingleton<AudioDownloadService>(audioDownloadService);
     getIt.registerLazySingleton<Dio>(
